@@ -4,6 +4,7 @@ import { createContext, useState } from 'react';
 import './App.css';
 import { COLORS } from './Colors';
 import { Header } from './Header';
+import { Page } from './Page';
 import { ThemeSwitch } from './ThemeSwitch';
 
 export const ThemeContext = createContext(COLORS.dark);
@@ -14,8 +15,10 @@ const App = () => {
     return (
         <ThemeContext.Provider value={theme}>
             <div className="App">
-                <ThemeSwitch onThemeChange={setTheme} />
-                <Header />
+                <Page selector="header">
+                    <ThemeSwitch onThemeChange={setTheme} />
+                    <Header />
+                </Page>
             </div>
         </ThemeContext.Provider>
     );

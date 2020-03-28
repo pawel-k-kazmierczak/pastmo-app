@@ -21,7 +21,12 @@ const Header = () => {
                 background-color: ${theme.BACKGROUND_COLOR};
             `}
         >
-            <img src={theme.NAME === 'light' ? logoBlue : logoRed} />
+            <img
+                src={theme.NAME === 'light' ? logoBlue : logoRed}
+                css={css`
+                    height: 40vmin;
+                `}
+            />
             <div
                 css={css`
                     color: ${theme.TEXT_COLOR};
