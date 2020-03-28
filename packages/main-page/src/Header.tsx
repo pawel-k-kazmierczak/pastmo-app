@@ -7,9 +7,6 @@ import logoRed from './logo-red.png';
 
 const Header = () => {
     const theme = useContext(ThemeContext);
-    const toggleLayout = () => {
-        // setLayout(layout === THEMES.LIGHT ? THEMES.DARK : THEMES.LIGHT);
-    };
 
     return (
         <header
