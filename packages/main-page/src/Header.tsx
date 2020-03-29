@@ -12,7 +12,6 @@ const Header = () => {
         <header
             className="App-header"
             css={css`
-                min-height: 100vh;
                 display: flex;
                 align-items: center;
                 justify-content: space-around;

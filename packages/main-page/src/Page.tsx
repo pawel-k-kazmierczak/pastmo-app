@@ -1,7 +1,21 @@
 /** @jsx jsx */
-import { jsx } from '@emotion/core';
+import { css, jsx } from '@emotion/core';
 
 const Page = ({ children, selector }: { children: any; selector: string }) => {
-    return <section id={selector}>{children}</section>;
+    return (
+        <section
+            id={selector}
+            css={css`
+                min-height: 100vh;
+                display: flex;
+
+                & > * {
+                    width: 100%;
+                }
+            `}
+        >
+            {children}
+        </section>
+    );
 };
 export { Page };
