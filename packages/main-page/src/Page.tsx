@@ -1,5 +1,6 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
+import { IoIosArrowDown } from 'react-icons/io';
 
 const Page = ({ children, selector }: { children: any; selector: string }) => {
     return (
@@ -8,6 +9,7 @@ const Page = ({ children, selector }: { children: any; selector: string }) => {
             css={css`
                 min-height: 100vh;
                 display: flex;
+                position: relative;
 
                 & > * {
                     width: 100%;
@@ -15,6 +17,20 @@ const Page = ({ children, selector }: { children: any; selector: string }) => {
             `}
         >
             {children}
+            {false && (
+                <div
+                    css={css`
+                        position: absolute;
+                        display: flex;
+                        bottom: 0;
+                        justify-content: center;
+                    `}
+                >
+                    <span>
+                        <IoIosArrowDown />
+                    </span>
+                </div>
+            )}
         </section>
     );
 };

@@ -22,6 +22,7 @@ const ThemeSwitch = ({ onThemeChange }: { onThemeChange: (theme: Theme) => void 
                 right: 0;
                 cursor: pointer;
                 font-size: 24px;
+                z-index: 1;
             `}
         >
             <FaSun

@@ -31,7 +31,6 @@ const Header = () => {
                     color: ${theme.textColor};
                 `}
             >
-                {' '}
                 Profesjonalne usługi IT
             </div>
         </header>
