@@ -3,7 +3,7 @@ import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { FaMoon, FaSun } from 'react-icons/fa';
 import { ThemeContext } from './App';
-import { COLORS, Theme } from './Colors';
+import { COLORS, Theme } from './Style';
 
 const ThemeSwitch = ({ onThemeChange }: { onThemeChange: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);

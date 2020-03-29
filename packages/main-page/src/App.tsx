@@ -2,9 +2,9 @@
 import { jsx } from '@emotion/core';
 import { createContext, useState } from 'react';
 import './App.css';
-import { COLORS } from './Colors';
 import { Header } from './Header';
 import { Page } from './Page';
+import { COLORS } from './Style';
 import { ThemeSwitch } from './ThemeSwitch';
 
 export const ThemeContext = createContext(COLORS.dark);

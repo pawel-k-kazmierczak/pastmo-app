@@ -2,8 +2,8 @@
 import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { ThemeContext } from './App';
-import logoBlue from './logo-blue.png';
-import logoRed from './logo-red.png';
+import logoBlue from './assets/logo-blue.png';
+import logoRed from './assets/logo-red.png';
 
 const Header = () => {
     const theme = useContext(ThemeContext);
