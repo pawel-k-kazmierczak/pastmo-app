@@ -2,9 +2,9 @@
 import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { ThemeContext } from './App';
+import angular from './assets/technology/angular.svg';
 import phpIcon from './assets/technology/PHP-logo.svg';
 import react from './assets/technology/React.svg';
-import angular from './assets/technology/angular.svg';
 
 interface TechnologyItem {
     name: string;
@@ -37,10 +37,6 @@ const Technology = () => {
         <div
             css={css`
                 background-color: ${theme.backgroundColor2};
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-direction: column;
             `}
         >
             <h1>Główne technologie</h1>
