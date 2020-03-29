@@ -1,11 +1,13 @@
 /** @jsx jsx */
 import { jsx } from '@emotion/core';
 import { createContext, useState } from 'react';
-import { About } from './About';
+import { Contact } from './Contact';
+import { Experience } from './Experience';
 import { Header } from './Header';
 import { Menu } from './Menu';
 import { Page } from './Page';
 import { COLORS } from './Style';
+import { Technology } from './Technology';
 
 export const ThemeContext = createContext(COLORS.dark);
 
@@ -19,8 +21,14 @@ const App = () => {
                 <Page selector="header">
                     <Header />
                 </Page>
-                <Page selector="about">
-                    <About />
+                <Page selector="technology">
+                    <Technology />
+                </Page>
+                <Page selector="experience">
+                    <Experience />
+                </Page>
+                <Page selector="contact">
+                    <Contact />
                 </Page>
             </div>
         </ThemeContext.Provider>

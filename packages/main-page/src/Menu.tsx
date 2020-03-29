@@ -4,7 +4,6 @@ import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { ThemeContext } from './App';
 import { Theme } from './Style';
-import { ThemeSwitch } from './ThemeSwitch';
 
 const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
@@ -16,7 +15,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 z-index: 1;
                 width: 100vw;
                 display: flex;
-                justify-content: space-between;
+                justify-content: center;
                 background: ${theme.backgroundColor};
                 height: 32px;
             `}
@@ -37,10 +36,11 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     }
                 `}
             >
-                <a href="#header">Start</a>
-                <a href="#about">O mnie</a>
+                <a href="#header">O mnie</a>
+                <a href="#technology">Technologie</a>
+                <a href="#experience">Doświadczenie</a>
+                <a href="#contact">Kontakt</a>
             </nav>
-            <ThemeSwitch onThemeChange={setTheme} />
         </div>
     );
 };

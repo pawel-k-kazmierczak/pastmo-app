@@ -19,12 +19,6 @@ const Header = () => {
                 background-color: ${theme.backgroundColor};
             `}
         >
-            <img
-                src={pr}
-                css={css`
-                    height: 80vmin;
-                `}
-            />
             <div
                 css={css`
                     color: ${theme.textColor};
@@ -32,8 +26,23 @@ const Header = () => {
                 `}
             >
                 <h1>Paweł Rymsza</h1>
-                <div>Full Stac Developer</div>
+                <div>Full Stack Developer</div>
             </div>
+            <img
+                src={pr}
+                css={css`
+                    height: 80vmin;
+                `}
+            />
+            <p
+                css={css`
+                    font-size: 21px;
+                `}
+            >
+                Od kilku lat zajmuję się tworzeniem systemów CRM/ERP. Bardzo duży nacisk kładę na jakość kodu, staram
+                się tworzyć odpowiednią ilość testów jednostkowych i integracyjnych. Pracowałem zarówno przy dużych jak
+                i przy małych projektach, gdzie dodatkowo zarządzałem pracą zespołu programistów.
+            </p>
         </header>
     );
 };

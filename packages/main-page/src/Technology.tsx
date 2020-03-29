@@ -19,7 +19,7 @@ const technologies: TechnologyItem[] = [
     { name: 'Angular', link: 'https://angular.io/', img: angular, children: [] }
 ];
 
-const About = () => {
+const Technology = () => {
     const theme = useContext(ThemeContext);
 
     const techItems = technologies.map(item => (
@@ -36,22 +36,12 @@ const About = () => {
     return (
         <div
             css={css`
-                background-color: ${theme.backgroundColor2};
+                background-color: ${theme.backgroundColor};
                 color: ${theme.textColor};
-
-                p {
-                    font-size: 21px;
-                }
             `}
         >
-            <div>
-                <p>
-                    Od kilku lat zajmuję się tworzeniem systemów CRM/ERP. Bardzo duży nacisk kładę na jakość kodu,
-                    staram się tworzyć odpowiednią ilość testów jednostkowych i integracyjnych. Pracowałem zarówno przy
-                    dużych jak i przy małych projektach, gdzie dodatkowo zarządzałem pracą zespołu programistów.
-                </p>
-            </div>
-            <h1>Główne technologie</h1>
+            <div></div>
+            <h1>Technologie</h1>
             <div
                 css={css`
                     display: flex;
@@ -66,4 +56,4 @@ const About = () => {
     );
 };
 
-export { About };
+export { Technology };
