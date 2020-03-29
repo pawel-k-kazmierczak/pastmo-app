@@ -17,18 +17,18 @@ const Header = () => {
                 justify-content: space-around;
                 flex-wrap: wrap;
                 font-size: calc(10px + 2vmin);
-                background-color: ${theme.BACKGROUND_COLOR};
+                background-color: ${theme.backgroundColor};
             `}
         >
             <img
-                src={theme.NAME === 'light' ? logoBlue : logoRed}
+                src={theme.name === 'light' ? logoBlue : logoRed}
                 css={css`
                     height: 40vmin;
                 `}
             />
             <div
                 css={css`
-                    color: ${theme.TEXT_COLOR};
+                    color: ${theme.textColor};
                 `}
             >
                 {' '}

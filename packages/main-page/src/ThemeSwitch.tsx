@@ -27,13 +27,13 @@ const ThemeSwitch = ({ onThemeChange }: { onThemeChange: (theme: Theme) => void 
             <FaSun
                 onClick={setLight}
                 css={css`
-                    color: ${theme == COLORS.light ? theme.ACTIVE_COLOR : theme.TEXT_COLOR};
+                    color: ${theme == COLORS.light ? theme.activeColor : theme.textColor};
                 `}
             />
             <FaMoon
                 onClick={setDark}
                 css={css`
-                    color: ${theme == COLORS.dark ? theme.ACTIVE_COLOR : theme.TEXT_COLOR};
+                    color: ${theme == COLORS.dark ? theme.activeColor : theme.textColor};
                 `}
             />
         </div>
