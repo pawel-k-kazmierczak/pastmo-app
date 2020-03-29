@@ -13,7 +13,9 @@ const Page = ({ children, selector }: { children: any; selector: string }) => {
 
                 & > * {
                     width: 100%;
-                    padding: 15px 20px;
+                    padding: 33px 20px;
+                    margin: 0 auto;
+                    max-width: 1100px;
                 }
             `}
         >

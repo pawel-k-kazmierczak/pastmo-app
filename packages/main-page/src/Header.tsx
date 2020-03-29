@@ -25,13 +25,14 @@ const Header = () => {
                     text-align: center;
                 `}
             >
-                <h1>Paweł Rymsza</h1>
+                <h1>mgr inż. Paweł Rymsza</h1>
                 <div>Full Stack Developer</div>
             </div>
             <img
                 src={pr}
                 css={css`
-                    height: 80vmin;
+                    height: 60vmin;
+                    border-radius: 50%;
                 `}
             />
             <p
