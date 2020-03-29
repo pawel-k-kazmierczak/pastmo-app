@@ -19,7 +19,7 @@ const technologies: TechnologyItem[] = [
     { name: 'Angular', link: 'https://angular.io/', img: angular, children: [] }
 ];
 
-const Technology = () => {
+const About = () => {
     const theme = useContext(ThemeContext);
 
     const techItems = technologies.map(item => (
@@ -57,4 +57,4 @@ const Technology = () => {
     );
 };
 
-export { Technology };
+export { About };

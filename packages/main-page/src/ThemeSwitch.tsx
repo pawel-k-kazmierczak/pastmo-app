@@ -18,11 +18,9 @@ const ThemeSwitch = ({ onThemeChange }: { onThemeChange: (theme: Theme) => void 
     return (
         <div
             css={css`
-                position: absolute;
-                right: 0;
                 cursor: pointer;
                 font-size: 24px;
-                z-index: 1;
+                padding: 0px 20px;
             `}
         >
             <FaSun
