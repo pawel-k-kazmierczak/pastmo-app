@@ -23,20 +23,23 @@ const Technology = () => {
     const theme = useContext(ThemeContext);
 
     const techItems = technologies.map(item => (
-        <img
-            src={item.img}
-            title={item.name}
-            css={css`
-                max-height: 30vh;
-                max-width: 100%;
-            `}
-        />
+        <a href={item.link} target="_blank">
+            <img
+                src={item.img}
+                title={item.name}
+                css={css`
+                    height: 30vh;
+                    max-width: 100%;
+                `}
+            />
+        </a>
     ));
 
     return (
         <div
             css={css`
                 background-color: ${theme.backgroundColor2};
+                color: ${theme.textColor};
             `}
         >
             <h1>Główne technologie</h1>
