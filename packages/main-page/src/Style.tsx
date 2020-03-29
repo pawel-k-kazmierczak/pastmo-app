@@ -10,6 +10,7 @@ export interface Theme {
 const ColorsVariable = {
     white: '#fff',
     navyBlue: '#282c34',
+    darkerBlue: '#636ce4',
     lightBlue: '#bbbff3',
     yellow: '#fbff00',
     blue: '#61dafb',
@@ -20,7 +21,7 @@ const COLORS = {
     light: {
         name: 'light',
         backgroundColor: ColorsVariable.white,
-        backgroundColor2: ColorsVariable.lightBlue,
+        backgroundColor2: ColorsVariable.darkerBlue,
         changeButton: ColorsVariable.navyBlue,
         textColor: ColorsVariable.navyBlue,
         activeColor: ColorsVariable.yellow

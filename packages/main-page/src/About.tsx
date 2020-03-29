@@ -23,16 +23,14 @@ const About = () => {
     const theme = useContext(ThemeContext);
 
     const techItems = technologies.map(item => (
-        <a href={item.link} target="_blank">
-            <img
-                src={item.img}
-                title={item.name}
-                css={css`
-                    height: 30vh;
-                    max-width: 100%;
-                `}
-            />
-        </a>
+        <img
+            src={item.img}
+            title={item.name}
+            css={css`
+                height: 30vh;
+                max-width: 100%;
+            `}
+        />
     ));
 
     return (
@@ -40,8 +38,19 @@ const About = () => {
             css={css`
                 background-color: ${theme.backgroundColor2};
                 color: ${theme.textColor};
+
+                p {
+                    font-size: 21px;
+                }
             `}
         >
+            <div>
+                <p>
+                    Od kilku lat zajmuję się tworzeniem systemów CRM/ERP. Bardzo duży nacisk kładę na jakość kodu,
+                    staram się tworzyć odpowiednią ilość testów jednostkowych i integracyjnych. Pracowałem zarówno przy
+                    dużych jak i przy małych projektach, gdzie dodatkowo zarządzałem pracą zespołu programistów.
+                </p>
+            </div>
             <h1>Główne technologie</h1>
             <div
                 css={css`

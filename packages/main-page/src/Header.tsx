@@ -2,8 +2,7 @@
 import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { ThemeContext } from './App';
-import logoBlue from './assets/logo-blue.png';
-import logoRed from './assets/logo-red.png';
+import pr from './assets/pr.png';
 
 const Header = () => {
     const theme = useContext(ThemeContext);
@@ -21,17 +20,19 @@ const Header = () => {
             `}
         >
             <img
-                src={theme.name === 'light' ? logoBlue : logoRed}
+                src={pr}
                 css={css`
-                    height: 40vmin;
+                    height: 80vmin;
                 `}
             />
             <div
                 css={css`
                     color: ${theme.textColor};
+                    text-align: center;
                 `}
             >
-                Profesjonalne usługi IT
+                <h1>Paweł Rymsza</h1>
+                <div>Full Stac Developer</div>
             </div>
         </header>
     );
