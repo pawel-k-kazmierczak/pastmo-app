@@ -3,8 +3,21 @@ import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { ThemeContext } from './App';
 import angular from './assets/technology/angular.svg';
+import cypress from './assets/technology/cypress.svg';
+import docker from './assets/technology/docker-logo-svg-vector.svg';
+import git from './assets/technology/git.svg';
+import jasmine from './assets/technology/jasmine.svg';
+import jquery from './assets/technology/jquery-icon.svg';
+import karma from './assets/technology/karma.svg';
+import mysql from './assets/technology/mysql.svg';
 import phpIcon from './assets/technology/PHP-logo.svg';
+import phpunit from './assets/technology/PHPUnit_Logo.svg';
+import postgresql from './assets/technology/Postgresql_elephant.svg';
 import react from './assets/technology/React.svg';
+import redis from './assets/technology/redis.svg';
+import redux from './assets/technology/redux.svg';
+import symfony from './assets/technology/symfony_black_03.svg';
+import zend from './assets/technology/zf-logo-mark.png';
 
 interface TechnologyItem {
     name: string;
@@ -20,16 +33,15 @@ const technologies: TechnologyItem[] = [
         children: [
             {
                 name: 'PHP',
-                link: 'https://www.php.net/',
                 img: phpIcon
             },
-            { name: 'Zend' },
-            { name: 'Symfony' },
-            { name: 'MySQL' },
-            { name: 'PostgreSQL' },
-            { name: 'Redis' },
-            { name: 'Git' },
-            { name: 'Docker' }
+            { name: 'Zend', img: zend },
+            { name: 'Symfony', img: symfony },
+            { name: 'MySQL', img: mysql },
+            { name: 'PostgreSQL', img: postgresql },
+            { name: 'Redis', img: redis },
+            { name: 'Git', img: git },
+            { name: 'Docker', img: docker }
         ]
     },
     {
@@ -37,19 +49,18 @@ const technologies: TechnologyItem[] = [
         children: [
             {
                 name: 'React',
-                link: 'https://reactjs.org/',
                 img: react
             },
             {
-                name: 'Redux'
+                name: 'Redux',
+                img: redux
             },
             {
-                name: 'AnRegular',
-                link: 'https://angular.io/',
+                name: 'Angular',
                 img: angular
             },
 
-            { name: 'JQuery' }
+            { name: 'JQuery', img: jquery }
         ]
     },
 
@@ -57,11 +68,12 @@ const technologies: TechnologyItem[] = [
         name: 'Testy',
         children: [
             {
-                name: 'PHPUnit'
+                name: 'PHPUnit',
+                img: phpunit
             },
-            { name: 'Jasmine' },
-            { name: 'Karma' },
-            { name: 'Cypress' }
+            { name: 'Jasmine', img: jasmine },
+            { name: 'Karma', img: karma },
+            { name: 'Cypress', img: cypress }
         ]
     }
 ];
