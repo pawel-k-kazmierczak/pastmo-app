@@ -116,8 +116,12 @@ const Technology = () => {
 
                 <div
                     css={css`
+                        margin: 10px;
                         display: flex;
                         flex-wrap: wrap;
+                        -moz-box-shadow: 0px 0px 6px -1px black;
+                        -webkit-box-shadow: 0px 0px 6px -1px black;
+                        box-shadow: 0px 0px 6px -1px black;
                     `}
                 >
                     {children}
@@ -135,12 +139,8 @@ const Technology = () => {
                 key={itemKey}
                 css={css`
                     margin: 5px;
-                    -moz-box-shadow: 0px 0px 6px -1px black;
-                    -webkit-box-shadow: 0px 0px 6px -1px black;
-                    box-shadow: 0px 0px 6px -1px black;
-
                     height: 15vh;
-                    max-width: 100%;
+                    max-width: calc(100% - 10px);
                 `}
                 src={item.img}
                 title={item.name}
