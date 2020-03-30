@@ -140,7 +140,12 @@ const Technology = () => {
         const itemKey = item.name + key;
 
         return (
-            <div key={itemKey}>
+            <div
+                key={itemKey}
+                css={css`
+                    margin: 0 auto;
+                `}
+            >
                 {item.img ? (
                     <img
                         src={item.img}
@@ -152,7 +157,12 @@ const Technology = () => {
                     />
                 ) : (
                     <span
-                        css={containerStyle}
+                        css={[
+                            containerStyle,
+                            css`
+                                padding: 0px 15px;
+                            `
+                        ]}
                         onClick={() => {
                             toogleChild(itemKey);
                         }}
@@ -166,6 +176,14 @@ const Technology = () => {
                             position: absolute;
                             display: flex;
                             flex-wrap: wrap;
+                            z-index: 1;
+                            background: ${theme.backgroundColor};
+
+                            @media only screen and (max-width: 500px) {
+                                width: 100vw;
+                                left: 0;
+                                flex-direction: column;
+                            }
                         `}
                     >
                         {children}
