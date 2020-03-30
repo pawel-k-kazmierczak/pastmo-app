@@ -8,6 +8,7 @@ import docker from './assets/technology/docker-logo-svg-vector.svg';
 import git from './assets/technology/git.svg';
 import jasmine from './assets/technology/jasmine.svg';
 import jquery from './assets/technology/jquery-icon.svg';
+import jsTs from './assets/technology/js-ts.svg';
 import karma from './assets/technology/karma.svg';
 import mysql from './assets/technology/mysql.svg';
 import phpIcon from './assets/technology/PHP-logo.svg';
@@ -48,16 +49,20 @@ const technologies: TechnologyItem[] = [
         name: 'Frontend',
         children: [
             {
+                name: 'Javascript/Typescript',
+                img: jsTs
+            },
+            {
                 name: 'React',
                 img: react
             },
             {
-                name: 'Redux',
-                img: redux
-            },
-            {
                 name: 'Angular',
                 img: angular
+            },
+            {
+                name: 'Redux',
+                img: redux
             },
 
             { name: 'JQuery', img: jquery }
@@ -122,37 +127,24 @@ const Technology = () => {
     };
 
     const secondLevel = (item: TechnologyItem, key: number) => {
-        const containerStyle = css`
-            height: 15vh;
-            max-width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        `;
+        const containerStyle = css``;
         const itemKey = item.name + key;
 
         return (
-            <div
+            <img
                 key={itemKey}
                 css={css`
-                    display: flex;
+                    margin: 5px;
+                    -moz-box-shadow: 0px 0px 6px -1px black;
+                    -webkit-box-shadow: 0px 0px 6px -1px black;
+                    box-shadow: 0px 0px 6px -1px black;
+
+                    height: 15vh;
+                    max-width: 100%;
                 `}
-            >
-                {item.img ? (
-                    <img src={item.img} title={item.name} css={containerStyle} />
-                ) : (
-                    <span
-                        css={[
-                            containerStyle,
-                            css`
-                                padding: 0px 15px;
-                            `
-                        ]}
-                    >
-                        {item.name}
-                    </span>
-                )}
-            </div>
+                src={item.img}
+                title={item.name}
+            />
         );
     };
 
