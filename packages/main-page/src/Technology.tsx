@@ -3,7 +3,6 @@ import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { ThemeContext } from './App';
 import angular from './assets/technology/angular.svg';
-import jsTs from './assets/technology/js-ts.svg';
 import phpIcon from './assets/technology/PHP-logo.svg';
 import react from './assets/technology/React.svg';
 
@@ -12,89 +11,57 @@ interface TechnologyItem {
     link?: string;
     img?: string;
     showChild?: boolean;
-    children: TechnologyItem[];
+    children?: TechnologyItem[];
 }
 
 const technologies: TechnologyItem[] = [
     {
-        name: 'PHP',
-        link: 'https://www.php.net/',
-        img: phpIcon,
+        name: 'Backend',
         children: [
             {
-                name: 'Frameworki',
-                children: [
-                    { name: 'Zend', children: [] },
-                    { name: 'Symfony', children: [] },
-                    { name: 'CodeIgniter', children: [] },
-                    { name: 'Wordpress', children: [] }
-                ]
+                name: 'PHP',
+                link: 'https://www.php.net/',
+                img: phpIcon
             },
-            {
-                name: 'Bazy Danych',
-                children: [
-                    { name: 'MySQL', children: [] },
-                    { name: 'PostgreSQL', children: [] },
-                    { name: 'Redis', children: [] }
-                ]
-            },
-            {
-                name: 'Biblioteki',
-                children: [
-                    { name: 'PHPUnit', children: [] },
-                    { name: 'Composer', children: [] },
-                    { name: 'Dompdf', children: [] },
-                    { name: 'Doctrine', children: [] }
-                ]
-            }
+            { name: 'Zend' },
+            { name: 'Symfony' },
+            { name: 'MySQL' },
+            { name: 'PostgreSQL' },
+            { name: 'Redis' },
+            { name: 'Git' },
+            { name: 'Docker' }
         ]
     },
     {
-        name: 'JavaScript/TypeScript',
-        link: 'https://www.php.net/',
-        img: jsTs,
+        name: 'Frontend',
         children: [
             {
                 name: 'React',
                 link: 'https://reactjs.org/',
-                img: react,
-                children: [
-                    { name: 'EmotionJs', children: [] },
-                    { name: 'Jest', children: [] }
-                ]
+                img: react
             },
             {
-                name: 'Angular',
+                name: 'Redux'
+            },
+            {
+                name: 'AnRegular',
                 link: 'https://angular.io/',
-                img: angular,
-                children: [
-                    { name: 'Ng-bootstrap', children: [] },
-                    { name: 'NGRX', children: [] },
-                    { name: 'RxJS', children: [] },
-                    { name: 'Angular Material', children: [] },
-                    { name: 'Jasmine', children: [] },
-                    { name: 'Karma', children: [] }
-                ]
+                img: angular
             },
-            {
-                name: 'Inne',
-                children: [
-                    { name: 'JQuery', children: [] },
-                    { name: 'Cypress', children: [] }
-                ]
-            }
+
+            { name: 'JQuery' }
         ]
     },
+
     {
-        name: 'Narzędzia',
+        name: 'Testy',
         children: [
             {
-                name: '',
-                children: [
-                    { name: 'Git', children: [] },
-                    { name: 'Docker', children: [] }
-                ]
-            }
+                name: 'PHPUnit'
+            },
+            { name: 'Jasmine' },
+            { name: 'Karma' },
+            { name: 'Cypress' }
         ]
     }
 ];
@@ -103,7 +70,7 @@ const Technology = () => {
     const theme = useContext(ThemeContext);
 
     const printTechnology = (item: TechnologyItem, key: number) => {
-        const children = item.children.map(secondLevel);
+        const children = item.children ? item.children.map(secondLevel) : [];
 
         const containerStyle = css`
             height: 15vh;
@@ -116,27 +83,24 @@ const Technology = () => {
                 key={itemKey}
                 css={css`
                     margin-top: 25px;
+                    flex: 1;
                 `}
             >
-                {item.img ? (
-                    <img src={item.img} title={item.name} css={containerStyle} />
-                ) : (
-                    <span
-                        css={[
-                            containerStyle,
-                            css`
-                                padding: 0px 15px;
-                            `
-                        ]}
-                    >
-                        {item.name}
-                    </span>
-                )}
+                <span
+                    css={[
+                        containerStyle,
+                        css`
+                            padding: 0px 15px;
+                        `
+                    ]}
+                >
+                    {item.name}
+                </span>
+
                 <div
                     css={css`
                         display: flex;
                         flex-wrap: wrap;
-                        flex-direction: column;
                     `}
                 >
                     {children}
@@ -146,15 +110,12 @@ const Technology = () => {
     };
 
     const secondLevel = (item: TechnologyItem, key: number) => {
-        const children = item.children.map(thirdLevel);
-
         const containerStyle = css`
-            max-height: 15vh;
+            height: 15vh;
             max-width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            flex: 0.2;
         `;
         const itemKey = item.name + key;
 
@@ -165,45 +126,6 @@ const Technology = () => {
                     display: flex;
                 `}
             >
-                {item.img ? (
-                    <img src={item.img} title={item.name} css={containerStyle} />
-                ) : (
-                    <span
-                        css={[
-                            containerStyle,
-                            css`
-                                padding: 0px 15px;
-                            `
-                        ]}
-                    >
-                        {item.name}
-                    </span>
-                )}
-                <div
-                    css={css`
-                        display: flex;
-                        background: ${theme.backgroundColor};
-                        flex: 0.8;
-                        align-items: center;
-                    `}
-                >
-                    {children}
-                </div>
-            </div>
-        );
-    };
-
-    const thirdLevel = (item: TechnologyItem, key: number) => {
-        const containerStyle = css`
-            max-width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        `;
-        const itemKey = item.name + key;
-
-        return (
-            <div key={itemKey}>
                 {item.img ? (
                     <img src={item.img} title={item.name} css={containerStyle} />
                 ) : (
@@ -233,7 +155,15 @@ const Technology = () => {
         >
             <div></div>
             <h1>Technologie</h1>
-            <div>{techItems}</div>
+            <div
+                css={css`
+                    display: flex;
+                    justify-content: space-around;
+                    flex-wrap: wrap;
+                `}
+            >
+                {techItems}
+            </div>
         </div>
     );
 };
