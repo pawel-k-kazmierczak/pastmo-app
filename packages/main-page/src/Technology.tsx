@@ -1,6 +1,6 @@
 /**@jsx jsx */
 import { css, jsx } from '@emotion/core';
-import { useContext, useState } from 'react';
+import { useContext } from 'react';
 import { ThemeContext } from './App';
 import angular from './assets/technology/angular.svg';
 import jsTs from './assets/technology/js-ts.svg';
@@ -46,18 +46,6 @@ const technologies: TechnologyItem[] = [
                     { name: 'Dompdf', children: [] },
                     { name: 'Doctrine', children: [] }
                 ]
-            },
-            {
-                name: 'Integracje',
-                children: [
-                    { name: 'Sevdesk.de', children: [] },
-                    { name: 'Przelewy24', children: [] },
-                    { name: 'DHL', children: [] },
-                    { name: 'Nylas', children: [] },
-                    { name: 'IMAP', children: [] },
-                    { name: 'Gmail', children: [] },
-                    { name: 'Microsoft Graph', children: [] }
-                ]
             }
         ]
     },
@@ -100,24 +88,8 @@ const technologies: TechnologyItem[] = [
     {
         name: 'Narzędzia',
         children: [
-            { name: 'Visual Studio Code', children: [] },
-            { name: 'Netbeans', children: [] },
             { name: 'Git', children: [] },
-            { name: 'Linux', children: [] },
-            { name: 'Docker', children: [] },
-            { name: 'Mikroserwisy', children: [] },
-            { name: 'Bitbucket', children: [] },
-            { name: 'Gitlab', children: [] },
-            { name: 'Amazon Web Service', children: [] }
-        ]
-    },
-    {
-        name: 'Metodyki',
-        children: [
-            { name: 'SOLID', children: [] },
-            { name: 'Clean code', children: [] },
-            { name: 'TDD', children: [] },
-            { name: 'Scrum', children: [] }
+            { name: 'Docker', children: [] }
         ]
     }
 ];
@@ -125,17 +97,12 @@ const technologies: TechnologyItem[] = [
 const Technology = () => {
     const theme = useContext(ThemeContext);
 
-    const [enableChildren, setEnableChildren] = useState([] as string[]);
-
     const printTechnology = (item: TechnologyItem, key: number) => {
-        const children = item.children.map(printTechnology);
+        const children = item.children.map(secondLevel);
+
         const containerStyle = css`
             height: 15vh;
             max-width: 100%;
-            cursor: ${item.children.length > 0 ? 'pointer' : 'normal'};
-            display: flex;
-            justify-content: center;
-            align-items: center;
         `;
         const itemKey = item.name + key;
 
@@ -143,18 +110,11 @@ const Technology = () => {
             <div
                 key={itemKey}
                 css={css`
-                    margin: 0 auto;
+                    margin-top: 25px;
                 `}
             >
                 {item.img ? (
-                    <img
-                        src={item.img}
-                        title={item.name}
-                        css={containerStyle}
-                        onClick={() => {
-                            toogleChild(itemKey);
-                        }}
-                    />
+                    <img src={item.img} title={item.name} css={containerStyle} />
                 ) : (
                     <span
                         css={[
@@ -163,46 +123,98 @@ const Technology = () => {
                                 padding: 0px 15px;
                             `
                         ]}
-                        onClick={() => {
-                            toogleChild(itemKey);
-                        }}
                     >
                         {item.name}
                     </span>
                 )}
-                {enableChildren.includes(itemKey) && (
-                    <div
-                        css={css`
-                            position: absolute;
-                            display: flex;
-                            flex-wrap: wrap;
-                            z-index: 1;
-                            background: ${theme.backgroundColor};
-
-                            @media only screen and (max-width: 500px) {
-                                width: 100vw;
-                                left: 0;
-                                flex-direction: column;
-                            }
-                        `}
-                    >
-                        {children}
-                    </div>
-                )}
+                <div
+                    css={css`
+                        display: flex;
+                        flex-wrap: wrap;
+                        flex-direction: column;
+                    `}
+                >
+                    {children}
+                </div>
             </div>
         );
     };
 
-    const toogleChild = (itemKey: string) => {
-        console.log('toogle child');
+    const secondLevel = (item: TechnologyItem, key: number) => {
+        const children = item.children.map(thirdLevel);
 
-        if (enableChildren.includes(itemKey)) {
-            const newTable = [...enableChildren.filter(key => key !== itemKey)];
-            setEnableChildren(newTable);
-        } else {
-            const newTable = [...enableChildren, itemKey];
-            setEnableChildren(newTable);
-        }
+        const containerStyle = css`
+            max-height: 15vh;
+            max-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 0.2;
+        `;
+        const itemKey = item.name + key;
+
+        return (
+            <div
+                key={itemKey}
+                css={css`
+                    display: flex;
+                `}
+            >
+                {item.img ? (
+                    <img src={item.img} title={item.name} css={containerStyle} />
+                ) : (
+                    <span
+                        css={[
+                            containerStyle,
+                            css`
+                                padding: 0px 15px;
+                            `
+                        ]}
+                    >
+                        {item.name}
+                    </span>
+                )}
+                <div
+                    css={css`
+                        display: flex;
+                        background: ${theme.backgroundColor};
+                        flex: 0.8;
+                        align-items: center;
+                    `}
+                >
+                    {children}
+                </div>
+            </div>
+        );
+    };
+
+    const thirdLevel = (item: TechnologyItem, key: number) => {
+        const containerStyle = css`
+            max-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        `;
+        const itemKey = item.name + key;
+
+        return (
+            <div key={itemKey}>
+                {item.img ? (
+                    <img src={item.img} title={item.name} css={containerStyle} />
+                ) : (
+                    <span
+                        css={[
+                            containerStyle,
+                            css`
+                                padding: 0px 15px;
+                            `
+                        ]}
+                    >
+                        {item.name}
+                    </span>
+                )}
+            </div>
+        );
     };
 
     const techItems = technologies.map(printTechnology);
@@ -216,16 +228,7 @@ const Technology = () => {
         >
             <div></div>
             <h1>Technologie</h1>
-            <div
-                css={css`
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-around;
-                    flex-wrap: wrap;
-                `}
-            >
-                {techItems}
-            </div>
+            <div>{techItems}</div>
         </div>
     );
 };
