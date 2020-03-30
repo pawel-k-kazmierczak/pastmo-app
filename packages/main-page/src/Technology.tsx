@@ -88,8 +88,13 @@ const technologies: TechnologyItem[] = [
     {
         name: 'Narzędzia',
         children: [
-            { name: 'Git', children: [] },
-            { name: 'Docker', children: [] }
+            {
+                name: '',
+                children: [
+                    { name: 'Git', children: [] },
+                    { name: 'Docker', children: [] }
+                ]
+            }
         ]
     }
 ];
