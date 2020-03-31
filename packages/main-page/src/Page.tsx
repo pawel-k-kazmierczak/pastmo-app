@@ -8,7 +8,7 @@ const Page = ({ children, selector }: { children: any; selector: string }) => {
         <section
             id={selector}
             css={css`
-                min-height: 65vh;
+                margin-bottom: 150px;
                 display: flex;
                 position: relative;
 

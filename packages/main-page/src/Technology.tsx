@@ -98,11 +98,15 @@ const Technology = () => {
                 key={itemKey}
                 css={css`
                     margin-top: 25px;
-                    padding: 13px;
+                    padding: 50px;
                     margin: 10px;
                     -moz-box-shadow: 0px 0px 6px -1px black;
                     -webkit-box-shadow: 0px 0px 6px -1px black;
                     box-shadow: 0px 0px 6px -1px black;
+
+                    @media (max-width: 700px) {
+                        padding: 20px;
+                    }
                 `}
             >
                 <span
@@ -121,7 +125,7 @@ const Technology = () => {
                     css={css`
                         display: flex;
                         flex-wrap: wrap;
-                        margin-top: 10px;
+                        margin-top: 45px;
 
                         justify-content: space-between;
                     `}
@@ -170,6 +174,13 @@ const Technology = () => {
             >
                 Technologie
             </h1>
+            <hr
+                css={css`
+                    max-width: ${StandarSectionMaxWith};
+                    margin-left: auto;
+                    margin-right: auto;
+                `}
+            />
             <div
                 css={css`
                     display: flex;

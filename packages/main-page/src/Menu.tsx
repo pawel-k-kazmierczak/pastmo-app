@@ -10,6 +10,8 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
     const [expanded, setExpanded] = useState(true);
 
+    const smartMenu = 832;
+
     const spanStyle = css`
         text-align: center;
         padding: 6px 16px;
@@ -24,10 +26,10 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 display: flex;
                 justify-content: center;
                 background: ${theme.backgroundColor};
-                height: 32px;
+                height: 43px;
                 border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 
-                @media (max-width: 760px) {
+                @media (max-width: ${smartMenu}px) {
                     height: auto;
                 }
             `}
@@ -35,8 +37,9 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
             {expanded && (
                 <nav
                     css={css`
-                        @media (max-width: 760px) {
-                            display: flex;
+                        display: flex;
+
+                        @media (max-width: ${smartMenu}px) {
                             flex-direction: column;
                         }
 
@@ -64,7 +67,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                         css={[
                             spanStyle,
                             css`
-                                @media (min-width: 760px) {
+                                @media (min-width: ${smartMenu}px) {
                                     display: none;
                                 }
                             `

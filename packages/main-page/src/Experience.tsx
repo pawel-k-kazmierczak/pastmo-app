@@ -168,6 +168,7 @@ const Experience = () => {
     return (
         <div>
             <h1 className="section-title">Doświadczenie</h1>
+            <hr />
             <div
                 css={css`
                     display: flex;

@@ -10,11 +10,13 @@ const Header = () => {
     return (
         <header
             className="App-header"
-            css={css` display: flex;
+            css={css` 
+            display: flex;
             align-items: center;
             justify-content: space-around;
             flex-wrap: wrap;
             font-size: calc(10px + 2vmin);
+            padding-top:70px;
 
             background-color: $ {
                 theme.backgroundColor
@@ -40,7 +42,7 @@ const Header = () => {
                     width: 60vmin;
                     height: 60vmin;
                     object-fit: cover;
-
+                    object-position: 0 10%;
                     border-radius: 50%;
                 `}
             />

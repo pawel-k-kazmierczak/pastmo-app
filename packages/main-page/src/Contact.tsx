@@ -5,10 +5,11 @@ import linkedinIcon from './assets/contact/Linkedin_icon.svg';
 const Contact = () => (
     <div
         css={css`
-            min-height: calc(100vh - 60px);
+            min-height: calc(100vh - 210px);
         `}
     >
         <h1 className="section-title">Kontakt</h1>
+        <hr />
         <div
             css={css`
                 display: flex;

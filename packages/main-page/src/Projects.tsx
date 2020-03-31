@@ -48,7 +48,12 @@ const Projects = () => {
                 css={css`
                     display: flex;
                     flex-direction: column;
-                    margin-bottom: 100px;
+
+                    margin-top: 120px;
+
+                    &:first-child {
+                        margin-bottom: 100px;
+                    }
                 `}
             >
                 {' '}
@@ -100,7 +105,9 @@ const Projects = () => {
     return (
         <div>
             {' '}
-            <h1 className="section-title">Przykładowe Projekty</h1> <div> {projects}</div>{' '}
+            <h1 className="section-title">Przykładowe Projekty</h1>
+            <hr />
+            <div> {projects}</div>
         </div>
     );
 };
