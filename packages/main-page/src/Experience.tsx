@@ -5,6 +5,7 @@ import betterit from './assets/experience/betterit.png';
 import glasso from './assets/experience/glasso.png';
 import livespace from './assets/experience/livespace.svg';
 import pastmo from './assets/experience/pastmo.png';
+import sensortech from './assets/experience/sensortech.png';
 import sygnity from './assets/experience/sygnity.svg';
 import talentAlpha from './assets/experience/talent-alpha.svg';
 
@@ -76,12 +77,21 @@ const expData: ExpType[] = [
         description: 'Własna działalność gospodarcza- wykonywanie aplikacji w językach Java, PHP, C++, C#, JavaScript'
     },
     {
-        date: '07.2013-11.2014',
+        date: '07.2013 - 11.2014',
         company: 'Sygnity',
         logo: sygnity,
         role: 'Programista JEE',
         mainTechnology: 'JEE, PrimeFace, Weblogic, SVN',
         description: 'programista JEE- tworzenie systemu bankowości elektronicznej'
+    },
+    {
+        date: '07.2013 - 11.2014',
+        company: 'SensorTech SA',
+        logo: sensortech,
+        role: 'Projektant Układów Elektroniki',
+        mainTechnology: 'C, C++, Eagle',
+        description:
+            'Tworzenie aplikacji na sterowniki cyfrowe. Tworzenie aplikacji desktopowych wspomagających działanie produkcji. Tworzenie makiet testowych'
     }
 ];
 
