@@ -37,7 +37,7 @@ const expData: ExpType[] = [
             'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar'
     },
     {
-        date: '05.2016 - 03-2020',
+        date: '05.2016 -',
         company: 'Grupa Glasso',
         logo: glasso,
         role: 'FullStack Developer',
