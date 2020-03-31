@@ -37,7 +37,10 @@ const Header = () => {
             <img
                 src={pr}
                 css={css`
+                    width: 60vmin;
                     height: 60vmin;
+                    object-fit: cover;
+
                     border-radius: 50%;
                 `}
             />

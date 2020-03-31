@@ -142,6 +142,7 @@ const Experience = () => {
                     <span
                         css={css`
                             max-width: 600px;
+                            font-style: italic;
                         `}
                     >
                         {exp.role}

@@ -18,6 +18,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 justify-content: center;
                 background: ${theme.backgroundColor};
                 height: 32px;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.2);
             `}
         >
             <nav
@@ -28,6 +29,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                         text-decoration: none;
                         color: ${theme.textColor};
                         font-size: 20px;
+                        text-transform: uppercase;
 
                         &:hover {
                             color: ${theme.backgroundColor};

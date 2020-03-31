@@ -3,7 +3,11 @@ import { css, jsx } from '@emotion/core';
 import linkedinIcon from './assets/contact/Linkedin_icon.svg';
 
 const Contact = () => (
-    <div>
+    <div
+        css={css`
+            min-height: calc(100vh - 60px);
+        `}
+    >
         <h1 className="section-title">Kontakt</h1>
         <div
             css={css`

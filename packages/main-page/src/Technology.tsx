@@ -19,6 +19,7 @@ import redis from './assets/technology/redis.svg';
 import redux from './assets/technology/redux.svg';
 import symfony from './assets/technology/symfony_black_03.svg';
 import zend from './assets/technology/zf-logo-mark.png';
+import { StandarSectionMaxWith } from './Page';
 
 interface TechnologyItem {
     name: string;
@@ -155,11 +156,20 @@ const Technology = () => {
             css={css`
                 background-color: ${theme.backgroundColor};
                 color: ${theme.textColor};
-                max-width: 1500px;
+                max-width: 1300px;
             `}
         >
             <div></div>
-            <h1 className="section-title">Technologie</h1>
+            <h1
+                className="section-title"
+                css={css`
+                    max-width: ${StandarSectionMaxWith};
+                    margin-left: auto;
+                    margin-right: auto;
+                `}
+            >
+                Technologie
+            </h1>
             <div
                 css={css`
                     display: flex;

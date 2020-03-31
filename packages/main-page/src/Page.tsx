@@ -2,12 +2,13 @@
 import { css, jsx } from '@emotion/core';
 import { IoIosArrowDown } from 'react-icons/io';
 
+const StandarSectionMaxWith = '1100px';
 const Page = ({ children, selector }: { children: any; selector: string }) => {
     return (
         <section
             id={selector}
             css={css`
-                min-height: 100vh;
+                min-height: 65vh;
                 display: flex;
                 position: relative;
 
@@ -15,7 +16,7 @@ const Page = ({ children, selector }: { children: any; selector: string }) => {
                     width: 100%;
                     padding: 33px 20px;
                     margin: 0 auto;
-                    max-width: 1100px;
+                    max-width: ${StandarSectionMaxWith};
                 }
             `}
         >
@@ -37,4 +38,4 @@ const Page = ({ children, selector }: { children: any; selector: string }) => {
         </section>
     );
 };
-export { Page };
+export { Page, StandarSectionMaxWith };

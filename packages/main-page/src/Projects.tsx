@@ -18,6 +18,7 @@ interface ProjectType {
     technology: string;
     repoLink?: string;
 }
+
 const projectsData: ProjectType[] = [
     {
         name: 'Podejmij Decyzje',
@@ -25,6 +26,7 @@ const projectsData: ProjectType[] = [
         imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
         repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje'
     },
+
     {
         name: 'Cremini',
         technology: 'PHP, Zend3, JQuery',
@@ -35,7 +37,11 @@ const projectsData: ProjectType[] = [
 
 const Projects = () => {
     const projects = projectsData.map(data => {
-        const images = data.imgs.map(img => ({ original: img, thumbnail: img }));
+        const images = data.imgs.map(img => ({
+            original: img,
+            thumbnail: img
+        }));
+
         return (
             <div
                 key={data.name}
@@ -45,24 +51,22 @@ const Projects = () => {
                     margin-bottom: 100px;
                 `}
             >
+                {' '}
                 <div
                     css={css`
                         margin-bottom: 30px;
                     `}
                 >
+                    {' '}
                     <span>
-                        <strong>{data.name} </strong>
-                        <a
-                            css={css`
-                                color: gray;
-                            `}
-                            href={data.repoLink}
-                            target="_blank"
-                        >
-                            (Repozytorium)
-                        </a>
-                    </span>
-                </div>
+                        {' '}
+                        <strong> {data.name}</strong>{' '}
+                        <a href={data.repoLink} target="_blank">
+                            {' '}
+                            (Repozytorium){' '}
+                        </a>{' '}
+                    </span>{' '}
+                </div>{' '}
                 <div
                     css={css`
                         @media (min-width: 1200px) {
@@ -76,16 +80,27 @@ const Projects = () => {
                         }
                     `}
                 >
-                    <ImageGallery items={images} showThumbnails={false} />
-                </div>
+                    <div
+                        css={css`
+                            width: 80%;
+                            margin: 0 auto;
+
+                            @media (max-width: 400px) {
+                                width: 100%;
+                            }
+                        `}
+                    >
+                        <ImageGallery items={images} showThumbnails={false} />{' '}
+                    </div>
+                </div>{' '}
             </div>
         );
     });
 
     return (
         <div>
-            <h1 className="section-title">Przykładowe Projekty</h1>
-            <div>{projects}</div>
+            {' '}
+            <h1 className="section-title">Przykładowe Projekty</h1> <div> {projects}</div>{' '}
         </div>
     );
 };
