@@ -20,7 +20,7 @@ const App = () => {
         <ThemeContext.Provider value={theme}>
             <div className="App">
                 <Menu setTheme={setTheme} />
-                <Page selector="header">
+                <Page selector="header" marginBottom="70px">
                     <Header />
                 </Page>
                 <Page selector="technology">

@@ -3,12 +3,20 @@ import { css, jsx } from '@emotion/core';
 import { IoIosArrowDown } from 'react-icons/io';
 
 const StandarSectionMaxWith = '1100px';
-const Page = ({ children, selector }: { children: any; selector: string }) => {
+const Page = ({
+    children,
+    selector,
+    marginBottom = '150px'
+}: {
+    children: any;
+    selector: string;
+    marginBottom?: string;
+}) => {
     return (
         <section
             id={selector}
             css={css`
-                margin-bottom: 150px;
+                margin-bottom: ${marginBottom};
                 display: flex;
                 position: relative;
 
