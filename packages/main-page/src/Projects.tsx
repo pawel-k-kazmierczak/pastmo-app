@@ -2,7 +2,12 @@
 
 import { css, jsx } from '@emotion/core';
 import ImageGallery from 'react-image-gallery';
-import cremini from './assets/projects/cremini-moduly.png';
+import creminiFaktury from './assets/projects/cremini-faktury.png';
+import creminiKalendarz from './assets/projects/cremini-kalendarz.png';
+import creminiKlienci from './assets/projects/cremini-klienci1.png';
+import creminiPoczta from './assets/projects/cremini-poczta2.png';
+import creminiPulpit from './assets/projects/cremini-pulpit.png';
+import creminiZlecenia from './assets/projects/cremini-zleceniab.png';
 import podejmijdecyzje3 from './assets/projects/podejmijdecyzje-opis.png';
 import podejmijdecyzje2 from './assets/projects/podejmijdecyzje-z wynikiem.png';
 import podejmijdecyzje from './assets/projects/podejmijdecyzje.png';
@@ -26,7 +31,7 @@ const projectsData: ProjectType[] = [
     {
         name: 'Cremini',
         technology: 'PHP, Zend3, JQuery',
-        imgs: [cremini],
+        imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
         description:
             'Czyli mini system CRM. Pomysł pojawił się z doświadczenia wziętego w tworzeniu podobnych systemów dla zewnętrznych firm. W planie była rozbudowa o dodatkowe moduły.',
         repoLink: 'https://bitbucket.org/pastmo/cremini'
