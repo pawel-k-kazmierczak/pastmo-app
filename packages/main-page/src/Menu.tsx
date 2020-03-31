@@ -1,7 +1,7 @@
 /** @jsx jsx */
 
 import { css, jsx } from '@emotion/core';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import { ThemeContext } from './App';
 import { Theme } from './Style';
@@ -9,6 +9,7 @@ import { Theme } from './Style';
 const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
     const [expanded, setExpanded] = useState(true);
+    const [isOnTop, setIsOnTop] = useState(window.scrollY === 0);
 
     const smartMenu = 832;
 
@@ -16,6 +17,18 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
         text-align: center;
         padding: 6px 16px;
     `;
+
+    useEffect(() => {
+        window.addEventListener('scroll', handleScroll);
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    });
+
+    const handleScroll = () => {
+        setIsOnTop(window.scrollY === 0);
+    };
 
     return (
         <div
@@ -27,7 +40,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 justify-content: center;
                 background: ${theme.backgroundColor};
                 height: 43px;
-                border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+                border-bottom: ${isOnTop ? 'none' : '1px solid rgba(0, 0, 0, 0.2)'};
 
                 @media (max-width: ${smartMenu}px) {
                     height: auto;
