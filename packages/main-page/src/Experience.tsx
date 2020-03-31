@@ -25,7 +25,7 @@ const expData: ExpType[] = [
         logo: talentAlpha,
         role: 'Frontend Developer',
         mainTechnology: 'Angular, React',
-        description: 'Konsultacja designów z UX Designerami, Implementacja otrzymanych designów, Dbanie o jakość kodu'
+        description: 'Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i core review'
     },
     {
         date: '08.2018 - 08.2019',
@@ -34,7 +34,7 @@ const expData: ExpType[] = [
         role: 'programista PHP',
         mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
         description:
-            'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, Poprawa istniejących funkcjonalności'
+            'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar'
     },
     {
         date: '05.2016 - 03-2020',
@@ -42,11 +42,11 @@ const expData: ExpType[] = [
         logo: glasso,
         role: 'FullStack Developer',
         mainTechnology:
-            'Angular7, PHP7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
+            'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
         description: 'Tworzenie dedykowanego systemu CRM/ERP, zarządzanie pracą zespołu programistów, Zend3/Angular7'
     },
     {
-        date: '09.2015  -02.2016',
+        date: '09.2015 - 02.2016',
         company: 'Arubico',
         logo: arubico,
         role: 'programista PHP/JavaScript',
@@ -73,8 +73,8 @@ const expData: ExpType[] = [
         company: 'Pastmo',
         logo: pastmo,
         mainTechnology: 'Java, PHP, C++, C#, JavaScript',
-        role: 'Właściciel',
-        description: 'Własna działalność gospodarcza- wykonywanie aplikacji w językach Java, PHP, C++, C#, JavaScript'
+        role: 'Programista Full Stack',
+        description: 'Wykonywanie aplikacji w językach Java, PHP, C++, C#, JavaScript'
     },
     {
         date: '07.2013 - 11.2014',

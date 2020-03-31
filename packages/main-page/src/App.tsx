@@ -6,6 +6,7 @@ import { Experience } from './Experience';
 import { Header } from './Header';
 import { Menu } from './Menu';
 import { Page } from './Page';
+import { Projects } from './Projects';
 import { COLORS } from './Style';
 import { Technology } from './Technology';
 
@@ -26,6 +27,9 @@ const App = () => {
                 </Page>
                 <Page selector="experience">
                     <Experience />
+                </Page>
+                <Page selector="projects">
+                    <Projects />
                 </Page>
                 <Page selector="contact">
                     <Contact />

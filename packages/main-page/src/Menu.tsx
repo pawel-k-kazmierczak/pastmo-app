@@ -39,6 +39,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 <a href="#header">O mnie</a>
                 <a href="#technology">Technologie</a>
                 <a href="#experience">Doświadczenie</a>
+                <a href="#projects">Przykładowe Projekty</a>
                 <a href="#contact">Kontakt</a>
             </nav>
         </div>
