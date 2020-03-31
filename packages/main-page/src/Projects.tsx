@@ -43,12 +43,37 @@ const Projects = () => {
                     flex-direction: column;
                 `}
             >
-                <div css={css``}>
+                <div
+                    css={css`
+                        margin-bottom: 15px;
+                    `}
+                >
                     <span>
-                        <strong>{data.name}</strong> <a href={data.repoLink}>(Repozytorium)</a>
+                        <strong>{data.name} </strong>
+                        <a
+                            css={css`
+                                color: gray;
+                            `}
+                            href={data.repoLink}
+                            target="_blank"
+                        >
+                            (Repozytorium)
+                        </a>
                     </span>
                 </div>
-                <div css={css``}>
+                <div
+                    css={css`
+                        @media (min-width: 1200px) {
+                            .image-gallery-left-nav {
+                                left: -80px;
+                            }
+
+                            .image-gallery-right-nav {
+                                right: -80px;
+                            }
+                        }
+                    `}
+                >
                     <ImageGallery items={images} showThumbnails={false} />
                 </div>
             </div>
