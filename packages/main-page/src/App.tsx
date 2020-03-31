@@ -1,6 +1,7 @@
 /** @jsx jsx */
 import { jsx } from '@emotion/core';
 import { createContext, useState } from 'react';
+import './App.css';
 import { Contact } from './Contact';
 import { Experience } from './Experience';
 import { Header } from './Header';

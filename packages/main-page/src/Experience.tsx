@@ -29,9 +29,9 @@ const expData: ExpType[] = [
     },
     {
         date: '08.2018 - 08.2019',
-        company: 'Livespace Sp. z o.o. (livespace.io)',
+        company: 'Livespace Sp. z o.o.',
         logo: livespace,
-        role: 'programista PHP',
+        role: 'Programista PHP',
         mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
         description:
             'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar'
@@ -49,14 +49,14 @@ const expData: ExpType[] = [
         date: '09.2015 - 02.2016',
         company: 'Arubico',
         logo: arubico,
-        role: 'programista PHP/JavaScript',
+        role: 'Programista PHP/JavaScript',
         mainTechnology: 'JavaScript, PHP, Virtualbox',
         description: 'Tworzenie aplikacji ERP w technologii php/javascript'
     },
     {
         date: '06.2015 - 09.2016',
         company: 'Mediatech Sp. z o.o.',
-        role: 'programista PHP/JavaScript',
+        role: 'Programista PHP/JavaScript',
         mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop',
         description: 'Tworzenie gry przeglądarkowej'
     },
@@ -64,7 +64,7 @@ const expData: ExpType[] = [
         date: '03.2015 - 07.2015',
         company: 'BetterIT',
         logo: betterit,
-        role: 'programista PHP/JavaScript',
+        role: 'Programista PHP/JavaScript',
         mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
         description: 'Tworzenie stron opartych na Wordpresie. Integracja systemów SuiteCRM, Redmine'
     },

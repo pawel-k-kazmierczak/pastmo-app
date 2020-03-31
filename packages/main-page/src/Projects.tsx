@@ -1,11 +1,11 @@
 /**@jsx jsx */
 
 import { css, jsx } from '@emotion/core';
+import ImageGallery from 'react-image-gallery';
 import cremini from './assets/projects/cremini-moduly.png';
 import podejmijdecyzje3 from './assets/projects/podejmijdecyzje-opis.png';
 import podejmijdecyzje2 from './assets/projects/podejmijdecyzje-z wynikiem.png';
 import podejmijdecyzje from './assets/projects/podejmijdecyzje.png';
-import portfolio from './assets/projects/portfolio.png';
 
 interface ProjectType {
     imgs: string[];
@@ -30,49 +30,27 @@ const projectsData: ProjectType[] = [
         description:
             'Czyli mini system CRM. Pomysł pojawił się z doświadczenia wziętego w tworzeniu podobnych systemów dla zewnętrznych firm. W planie była rozbudowa o dodatkowe moduły.',
         repoLink: 'https://bitbucket.org/pastmo/cremini'
-    },
-    {
-        name: 'Strona z portfolio',
-        technology: 'React, EmotionJS',
-        imgs: [portfolio],
-        description: 'Czyli bieżąca strona, realizowana z silnym ukierunkowaniem na "Time to Market"',
-        repoLink: 'https://bitbucket.org/pastmo/pastmo-app/src/master/packages/main-page/'
     }
 ];
 
 const Projects = () => {
     const projects = projectsData.map(data => {
-        const images = data.imgs.map(img => (
-            <img
-                css={css`
-                    max-width: 100%;
-                `}
-                src={img}
-            />
-        ));
+        const images = data.imgs.map(img => ({ original: img, thumbnail: img }));
         return (
             <div
                 css={css`
                     display: flex;
+                    flex-direction: column;
                 `}
             >
-                <div
-                    css={css`
-                        flex: 0.5;
-                    `}
-                >
+                <div css={css``}>
                     <strong>{data.name}</strong>
-                    <div>{data.description}</div>
                     <div>
                         <a href={data.repoLink}>Repozytorium</a>
                     </div>
                 </div>
-                <div
-                    css={css`
-                        flex: 0.5;
-                    `}
-                >
-                    {images}
+                <div css={css``}>
+                    <ImageGallery items={images} showThumbnails={false} />
                 </div>
             </div>
         );

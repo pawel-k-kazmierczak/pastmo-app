@@ -40,9 +40,9 @@ const Header = () => {
                     font-size: 21px;
                 `}
             >
-                Od kilku lat zajmuję się tworzeniem systemów CRM/ERP. Bardzo duży nacisk kładę na jakość kodu, staram
-                się tworzyć odpowiednią ilość testów jednostkowych i integracyjnych. Pracowałem zarówno przy dużych jak
-                i przy małych projektach, gdzie dodatkowo zarządzałem pracą zespołu programistów.
+                Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które szczególnie
+                mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu projektów, od prostych
+                stron internetowych aż do dużych aplikacji biznesowych.
             </p>
         </header>
     );
