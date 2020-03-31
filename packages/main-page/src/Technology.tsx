@@ -77,8 +77,8 @@ const technologies: TechnologyItem[] = [
                 img: phpunit
             },
             { name: 'Jasmine', img: jasmine },
-            { name: 'Karma', img: karma },
-            { name: 'Cypress', img: cypress }
+            { name: 'Cypress', img: cypress },
+            { name: 'Karma', img: karma }
         ]
     }
 ];
@@ -89,10 +89,7 @@ const Technology = () => {
     const printTechnology = (item: TechnologyItem, key: number) => {
         const children = item.children ? item.children.map(secondLevel) : [];
 
-        const containerStyle = css`
-            height: 15vh;
-            max-width: 100%;
-        `;
+        const containerStyle = css``;
         const itemKey = item.name + key;
 
         return (
@@ -100,7 +97,6 @@ const Technology = () => {
                 key={itemKey}
                 css={css`
                     margin-top: 25px;
-                    flex: 1;
                 `}
             >
                 <span
@@ -108,6 +104,7 @@ const Technology = () => {
                         containerStyle,
                         css`
                             padding: 0px 15px;
+                            text-transform: uppercase;
                         `
                     ]}
                 >
@@ -122,6 +119,7 @@ const Technology = () => {
                         -moz-box-shadow: 0px 0px 6px -1px black;
                         -webkit-box-shadow: 0px 0px 6px -1px black;
                         box-shadow: 0px 0px 6px -1px black;
+                        justify-content: space-between;
                     `}
                 >
                     {children}
@@ -131,15 +129,14 @@ const Technology = () => {
     };
 
     const secondLevel = (item: TechnologyItem, key: number) => {
-        const containerStyle = css``;
         const itemKey = item.name + key;
 
         return (
             <img
                 key={itemKey}
                 css={css`
-                    margin: 5px;
-                    height: 15vh;
+                    margin: 3px;
+                    height: 75px;
                     max-width: calc(100% - 10px);
                 `}
                 src={item.img}
@@ -155,6 +152,7 @@ const Technology = () => {
             css={css`
                 background-color: ${theme.backgroundColor};
                 color: ${theme.textColor};
+                max-width: 1500px;
             `}
         >
             <div></div>
@@ -163,7 +161,12 @@ const Technology = () => {
                 css={css`
                     display: flex;
                     justify-content: space-around;
-                    flex-wrap: wrap;
+                    align-items: stretch !important;
+                    text-align: center;
+
+                    @media (max-width: 400px) {
+                        flex-wrap: wrap;
+                    }
                 `}
             >
                 {techItems}
