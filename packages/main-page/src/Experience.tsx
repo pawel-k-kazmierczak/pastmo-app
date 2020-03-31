@@ -1,31 +1,86 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
+import arubico from './assets/experience/arubico.jpg';
+import betterit from './assets/experience/betterit.png';
+import glasso from './assets/experience/glasso.png';
+import livespace from './assets/experience/livespace.svg';
+import pastmo from './assets/experience/pastmo.png';
+import sygnity from './assets/experience/sygnity.svg';
+import talentAlpha from './assets/experience/talent-alpha.svg';
 
 interface ExpType {
     date: string;
     company: string;
+    logo?: string;
+    mainTechnology: string;
+    role: string;
     description: string;
 }
 
 const expData: ExpType[] = [
-    { date: '06.2019 -', company: 'Talent Alpha Sp. z o.o.', description: 'Frontend Developer (Angular, React)' },
-    { date: '08.2018 - 08.2019', company: 'Livespace Sp. z o.o. (livespace.io)', description: 'programista PHP' },
+    {
+        date: '06.2019 -',
+        company: 'Talent Alpha Sp. z o.o.',
+        logo: talentAlpha,
+        role: 'Frontend Developer',
+        mainTechnology: 'Angular, React',
+        description: 'Konsultacja designów z UX Designerami, Implementacja otrzymanych designów, Dbanie o jakość kodu'
+    },
+    {
+        date: '08.2018 - 08.2019',
+        company: 'Livespace Sp. z o.o. (livespace.io)',
+        logo: livespace,
+        role: 'programista PHP',
+        mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
+        description:
+            'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, Poprawa istniejących funkcjonalności'
+    },
     {
         date: '05.2016 - 03-2020',
         company: 'Grupa Glasso',
-        description: 'tworzenie dedykowanego systemu CRM/ERP, zarządzanie pracą zespołu programistów, Zend3/Angular7'
+        logo: glasso,
+        role: 'FullStack Developer',
+        mainTechnology:
+            'Angular7, PHP7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
+        description: 'Tworzenie dedykowanego systemu CRM/ERP, zarządzanie pracą zespołu programistów, Zend3/Angular7'
     },
-    { date: '09.2015  -02.2016', company: 'Arubico', description: 'programista PHP/JavaScript' },
-    { date: '06.2015 - 09.2016', company: 'Mediatech Sp. z o.o.', description: 'programista PHP/JavaScript' },
-    { date: '03.2015 - 07.2015', company: 'BetterIT', description: 'programista PHP/JavaScript' },
+    {
+        date: '09.2015  -02.2016',
+        company: 'Arubico',
+        logo: arubico,
+        role: 'programista PHP/JavaScript',
+        mainTechnology: 'JavaScript, PHP, Virtualbox',
+        description: 'Tworzenie aplikacji ERP w technologii php/javascript'
+    },
+    {
+        date: '06.2015 - 09.2016',
+        company: 'Mediatech Sp. z o.o.',
+        role: 'programista PHP/JavaScript',
+        mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop',
+        description: 'Tworzenie gry przeglądarkowej'
+    },
+    {
+        date: '03.2015 - 07.2015',
+        company: 'BetterIT',
+        logo: betterit,
+        role: 'programista PHP/JavaScript',
+        mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
+        description: 'Tworzenie stron opartych na Wordpresie. Integracja systemów SuiteCRM, Redmine'
+    },
     {
         date: '10.2013 - 08-2019',
         company: 'Pastmo',
+        logo: pastmo,
+        mainTechnology: 'Java, PHP, C++, C#, JavaScript',
+        role: 'Właściciel',
         description: 'Własna działalność gospodarcza- wykonywanie aplikacji w językach Java, PHP, C++, C#, JavaScript'
     },
     {
         date: '07.2013-11.2014',
         company: 'Sygnity',
+        logo: sygnity,
+        role: 'Programista JEE',
+        mainTechnology: 'JEE, PrimeFace, Weblogic, SVN',
         description: 'programista JEE- tworzenie systemu bankowości elektronicznej'
     }
 ];
@@ -40,6 +95,7 @@ const Experience = () => {
             <div
                 css={css`
                     flex: 0.2;
+                    padding: 25px 0;
                 `}
             >
                 {exp.date}
@@ -48,11 +104,53 @@ const Experience = () => {
                 css={css`
                     flex: 0.8;
                     display: flex;
-                    flex-direction: column;
+                    border-left: 2px solid black;
+                    padding: 25px;
+                    flex-wrap: wrap;
                 `}
             >
-                <strong>{exp.company}</strong>
-                <span>{exp.description}</span>
+                <div
+                    css={css`
+                        width: 100px;
+                        height: 50px;
+                        background: url(${exp.logo ? exp.logo : ''}) no-repeat center;
+                        background-size: 100% auto;
+                        margin-right: 20px;
+                    `}
+                ></div>
+                <div
+                    css={css`
+                        display: flex;
+                        flex-direction: column;
+
+                        p {
+                            margin-bottom: 0;
+                        }
+                    `}
+                >
+                    <strong>{exp.company}</strong>
+                    <span
+                        css={css`
+                            max-width: 600px;
+                        `}
+                    >
+                        {exp.role}
+                    </span>
+                    <p
+                        css={css`
+                            max-width: 600px;
+                        `}
+                    >
+                        {exp.mainTechnology}
+                    </p>
+                    <p
+                        css={css`
+                            max-width: 600px;
+                        `}
+                    >
+                        {exp.description}
+                    </p>
+                </div>
             </div>
         </div>
     ));
