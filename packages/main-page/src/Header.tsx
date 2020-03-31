@@ -40,9 +40,12 @@ const Header = () => {
                     font-size: 21px;
                 `}
             >
-                Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które szczególnie
-                mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu projektów, od prostych
-                stron internetowych aż do dużych aplikacji biznesowych.
+                <div>Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.</div>
+                <div>
+                    Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które
+                    szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu
+                    projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.
+                </div>
             </p>
         </header>
     );

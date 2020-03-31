@@ -13,11 +13,14 @@ const Contact = () => (
                 flex-wrap: wrap;
             `}
         >
-            <a href="https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/" target="_blank">
-                <img src={linkedinIcon} />
-            </a>
-
-            <div>Email: pawel.rymsza[at]pastmo.pl</div>
+            <div>
+                <a href="https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/" target="_blank">
+                    <img src={linkedinIcon} />
+                </a>
+            </div>
+            <div>
+                Email: <a href="mailto:pr@pastmo.pl">pr@pastmo.pl</a>
+            </div>
         </div>
     </div>
 );
