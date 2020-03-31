@@ -10,23 +10,29 @@ const Header = () => {
     return (
         <header
             className="App-header"
-            css={css`
-                display: flex;
-                align-items: center;
-                justify-content: space-around;
-                flex-wrap: wrap;
-                font-size: calc(10px + 2vmin);
-                background-color: ${theme.backgroundColor};
+            css={css` display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            font-size: calc(10px + 2vmin);
+
+            background-color: $ {
+                theme.backgroundColor
+            }
+
+            ;
             `}
         >
             <div
-                css={css`
-                    color: ${theme.textColor};
-                    text-align: center;
-                `}
+                css={css` color: $ {
+                theme.textColor
+            }
+
+            ;
+            text-align: center;
+            `}
             >
-                <h1>mgr inż. Paweł Rymsza</h1>
-                <div>Full Stack Developer</div>
+                <h1>mgr inż. Paweł Rymsza</h1> <div>Full Stack Developer</div>
             </div>
             <img
                 src={pr}

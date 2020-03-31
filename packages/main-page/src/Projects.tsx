@@ -38,14 +38,16 @@ const Projects = () => {
         const images = data.imgs.map(img => ({ original: img, thumbnail: img }));
         return (
             <div
+                key={data.name}
                 css={css`
                     display: flex;
                     flex-direction: column;
+                    margin-bottom: 100px;
                 `}
             >
                 <div
                     css={css`
-                        margin-bottom: 15px;
+                        margin-bottom: 30px;
                     `}
                 >
                     <span>
@@ -82,7 +84,7 @@ const Projects = () => {
 
     return (
         <div>
-            <h1>Przykładowe Projekty</h1>
+            <h1 className="section-title">Przykładowe Projekty</h1>
             <div>{projects}</div>
         </div>
     );

@@ -97,6 +97,11 @@ const Technology = () => {
                 key={itemKey}
                 css={css`
                     margin-top: 25px;
+                    padding: 13px;
+                    margin: 10px;
+                    -moz-box-shadow: 0px 0px 6px -1px black;
+                    -webkit-box-shadow: 0px 0px 6px -1px black;
+                    box-shadow: 0px 0px 6px -1px black;
                 `}
             >
                 <span
@@ -113,12 +118,10 @@ const Technology = () => {
 
                 <div
                     css={css`
-                        margin: 10px;
                         display: flex;
                         flex-wrap: wrap;
-                        -moz-box-shadow: 0px 0px 6px -1px black;
-                        -webkit-box-shadow: 0px 0px 6px -1px black;
-                        box-shadow: 0px 0px 6px -1px black;
+                        margin-top: 10px;
+
                         justify-content: space-between;
                     `}
                 >
@@ -156,7 +159,7 @@ const Technology = () => {
             `}
         >
             <div></div>
-            <h1>Technologie</h1>
+            <h1 className="section-title">Technologie</h1>
             <div
                 css={css`
                     display: flex;
@@ -164,7 +167,7 @@ const Technology = () => {
                     align-items: stretch !important;
                     text-align: center;
 
-                    @media (max-width: 400px) {
+                    @media (max-width: 700px) {
                         flex-wrap: wrap;
                     }
                 `}

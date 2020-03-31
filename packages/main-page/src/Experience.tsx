@@ -166,7 +166,7 @@ const Experience = () => {
     ));
     return (
         <div>
-            <h1>Doświadczenie</h1>
+            <h1 className="section-title">Doświadczenie</h1>
             <div
                 css={css`
                     display: flex;

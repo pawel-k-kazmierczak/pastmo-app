@@ -4,7 +4,7 @@ import linkedinIcon from './assets/contact/Linkedin_icon.svg';
 
 const Contact = () => (
     <div>
-        <h1>Kontakt</h1>
+        <h1 className="section-title">Kontakt</h1>
         <div
             css={css`
                 display: flex;
