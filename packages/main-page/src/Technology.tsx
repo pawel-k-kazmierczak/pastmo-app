@@ -77,9 +77,9 @@ const technologies: TechnologyItem[] = [
                 name: 'PHPUnit',
                 img: phpunit
             },
+            { name: 'Karma', img: karma },
             { name: 'Jasmine', img: jasmine },
-            { name: 'Cypress', img: cypress },
-            { name: 'Karma', img: karma }
+            { name: 'Cypress', img: cypress }
         ]
     }
 ];
@@ -160,7 +160,7 @@ const Technology = () => {
             css={css`
                 background-color: ${theme.backgroundColor};
                 color: ${theme.textColor};
-                max-width: 1300px;
+                max-width: 1317px;
             `}
         >
             <div></div>
