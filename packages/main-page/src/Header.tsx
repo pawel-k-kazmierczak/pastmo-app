@@ -69,8 +69,8 @@ const Header = () => {
                 </p>
                 <p>
                     Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów,
-                    które tworzę w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych testów
-                    w przeglądarce.
+                    które wprowadzam w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych
+                    testów w przeglądarce.
                 </p>
                 <p>Pracowałem zarówno samodzielnie jak i w zespołach- maksymalnie kilkudziesięcioosobowych.</p>
             </div>

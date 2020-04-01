@@ -17,7 +17,9 @@ interface ProjectType {
     name: string;
     technology: string;
     repoLink?: string;
-    demoLink?: string;
+    demoLink: string;
+    login: string;
+    password: string;
 }
 
 const projectsData: ProjectType[] = [
@@ -26,14 +28,19 @@ const projectsData: ProjectType[] = [
         technology: 'PHP, Zend3, JQuery',
         imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
         repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
-        demoLink: 'http://podejmijdecyzje.pastmo.pl/'
+        demoLink: 'http://podejmijdecyzje.pastmo.pl/',
+        login: 'test@pastmo.pl',
+        password: 'testoweKonto654!'
     },
 
     {
         name: 'Cremini',
         technology: 'PHP, Zend3, JQuery',
         imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
-        repoLink: 'https://bitbucket.org/pastmo/cremini'
+        repoLink: 'https://bitbucket.org/pastmo/cremini',
+        demoLink: 'http://cremini.pastmo.pl/',
+        login: 'test@pastmo.pl',
+        password: 'testoweKonto76!'
     }
 ];
 
@@ -68,17 +75,17 @@ const Projects = () => {
                 >
                     {' '}
                     <span>
+                        <a href={data.demoLink} target="_blank">
+                            {' '}
+                            {data.demoLink}
+                        </a>
+                        <small>
+                            (Konto demo: login: {data.login} hasło: {data.password})
+                        </small>
                         <a href={data.repoLink} target="_blank">
                             {' '}
                             Repozytorium
                         </a>
-                        {', '}
-                        {data.demoLink && (
-                            <a href={data.demoLink} target="_blank">
-                                {' '}
-                                {data.demoLink}
-                            </a>
-                        )}
                     </span>{' '}
                 </div>{' '}
                 <div
