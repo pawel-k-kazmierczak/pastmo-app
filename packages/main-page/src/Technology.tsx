@@ -26,6 +26,7 @@ interface TechnologyItem {
     link?: string;
     img?: string;
     showChild?: boolean;
+    hideText?: boolean;
     children?: TechnologyItem[];
 }
 
@@ -75,7 +76,8 @@ const technologies: TechnologyItem[] = [
         children: [
             {
                 name: 'PHPUnit',
-                img: phpunit
+                img: phpunit,
+                hideText: true
             },
             { name: 'Karma', img: karma },
             { name: 'Jasmine', img: jasmine },
@@ -126,6 +128,7 @@ const Technology = () => {
                         display: flex;
                         flex-wrap: wrap;
                         margin-top: 45px;
+                        height: 77%;
 
                         justify-content: space-around;
                     `}
@@ -140,16 +143,24 @@ const Technology = () => {
         const itemKey = item.name + key;
 
         return (
-            <img
+            <div
                 key={itemKey}
                 css={css`
-                    margin: 11px;
-                    height: 75px;
-                    max-width: calc(100% - 10px);
+                    display: flex;
+                    flex-direction: column;
                 `}
-                src={item.img}
-                title={item.name}
-            />
+            >
+                <img
+                    css={css`
+                        margin: 11px;
+                        height: 75px;
+                        max-width: calc(100% - 10px);
+                    `}
+                    src={item.img}
+                    title={item.name}
+                />
+                {!item.hideText && <span>{item.name}</span>}
+            </div>
         );
     };
 
