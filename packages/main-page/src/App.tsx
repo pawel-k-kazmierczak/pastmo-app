@@ -1,5 +1,6 @@
 /** @jsx jsx */
 import { jsx } from '@emotion/core';
+import 'animate.css/animate.min.css';
 import { createContext, useState } from 'react';
 import './App.css';
 import { Contact } from './Contact';

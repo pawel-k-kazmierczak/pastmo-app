@@ -1,7 +1,7 @@
 /** @jsx jsx */
 
 import { css, jsx } from '@emotion/core';
-import { useContext, useEffect, useState } from 'react';
+import { RefObject, useContext, useEffect, useRef, useState } from 'react';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import { ThemeContext } from './App';
 import { Theme } from './Style';
@@ -10,6 +10,12 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
     const [expanded, setExpanded] = useState(true);
     const [isOnTop, setIsOnTop] = useState(window.scrollY === 0);
+
+    const header = useRef(null);
+    const projects = useRef(null);
+    const technology = useRef(null);
+    const experience = useRef(null);
+    const contact = useRef(null);
 
     const smartMenu = 832;
 
@@ -29,6 +35,9 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const handleScroll = () => {
         setIsOnTop(window.scrollY === 0);
     };
+
+    const scrollToRef = (ref: RefObject<HTMLLinkElement>) =>
+        window.scrollTo(0, ref.current ? ref.current.offsetTop : 0);
 
     return (
         <div
@@ -71,11 +80,21 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                         }
                     `}
                 >
-                    <a href="#header">O mnie</a>
-                    <a href="#technology">Technologie</a>
-                    <a href="#experience">Doświadczenie</a>
-                    <a href="#projects">Przykładowe Projekty</a>
-                    <a href="#contact">Kontakt</a>
+                    <a ref={header} href="#header" onClick={() => scrollToRef(header)}>
+                        O mnie
+                    </a>
+                    <a ref={technology} href="#technology" onClick={() => scrollToRef(technology)}>
+                        Technologie
+                    </a>
+                    <a ref={experience} href="#experience" onClick={() => scrollToRef(experience)}>
+                        Doświadczenie
+                    </a>
+                    <a ref={projects} href="#projects" onClick={() => scrollToRef(projects)}>
+                        Przykładowe Projekty
+                    </a>
+                    <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
+                        Kontakt
+                    </a>
                     <span
                         css={[
                             spanStyle,
