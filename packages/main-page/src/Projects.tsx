@@ -26,7 +26,7 @@ const projectsData: ProjectType[] = [
         technology: 'PHP, Zend3, JQuery',
         imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
         repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
-        demoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje'
+        demoLink: 'http://podejmijdecyzje.pastmo.pl/'
     },
 
     {
