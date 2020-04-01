@@ -39,25 +39,41 @@ const Header = () => {
             <img
                 src={pr}
                 css={css`
-                    width: 60vmin;
-                    height: 60vmin;
+                    width: 55vmin;
+                    height: 55vmin;
                     object-fit: cover;
                     object-position: 0 10%;
                     border-radius: 50%;
                 `}
             />
-            <p
+            <div
                 css={css`
                     font-size: 21px;
+                    text-indent: 50px;
+
+                    p {
+                        margin: 0;
+                    }
                 `}
             >
-                <div>Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.</div>
-                <div>
-                    Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które
-                    szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu
-                    projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.
-                </div>
-            </p>
+                <p>
+                    <span>
+                        Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.
+                    </span>
+                    <br />
+                    <span>
+                        Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które
+                        szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu
+                        projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.
+                    </span>
+                </p>
+                <p>
+                    Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów,
+                    które tworzę w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych testów
+                    w przeglądarce.
+                </p>
+                <p>Pracowałem zarówno samodzielnie jak i w zespołach- maksymalnie kilkudziesięcioosobowych.</p>
+            </div>
         </header>
     );
 };

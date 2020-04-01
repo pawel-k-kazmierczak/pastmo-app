@@ -38,7 +38,7 @@ const technologies: TechnologyItem[] = [
                 name: 'PHP',
                 img: phpIcon
             },
-            { name: 'Zend', img: zend },
+            { name: 'Zend Framework', img: zend },
             { name: 'Symfony', img: symfony },
             { name: 'MySQL', img: mysql },
             { name: 'PostgreSQL', img: postgresql },

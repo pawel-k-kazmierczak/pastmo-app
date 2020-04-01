@@ -17,6 +17,7 @@ interface ProjectType {
     name: string;
     technology: string;
     repoLink?: string;
+    demoLink?: string;
 }
 
 const projectsData: ProjectType[] = [
@@ -24,7 +25,8 @@ const projectsData: ProjectType[] = [
         name: 'Podejmij Decyzje',
         technology: 'PHP, Zend3, JQuery',
         imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
-        repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje'
+        repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
+        demoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje'
     },
 
     {
@@ -69,7 +71,14 @@ const Projects = () => {
                         <a href={data.repoLink} target="_blank">
                             {' '}
                             Repozytorium
-                        </a>{' '}
+                        </a>
+                        {', '}
+                        {data.demoLink && (
+                            <a href={data.demoLink} target="_blank">
+                                {' '}
+                                {data.demoLink}
+                            </a>
+                        )}
                     </span>{' '}
                 </div>{' '}
                 <div
