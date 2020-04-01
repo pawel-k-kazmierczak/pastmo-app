@@ -39,6 +39,10 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const scrollToRef = (ref: RefObject<HTMLLinkElement>) =>
         window.scrollTo(0, ref.current ? ref.current.offsetTop : 0);
 
+    const boxShadow = ` -moz-box-shadow: 0px 0px 20px -8px black;
+        -webkit-box-shadow: 0px 0px 20px -8px black;
+        box-shadow: 0px 0px 20px -8px black;`;
+
     return (
         <div
             css={css`
@@ -48,8 +52,11 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 display: flex;
                 justify-content: center;
                 background: ${theme.backgroundColor};
-                height: 43px;
+                height: 60px;
                 border-bottom: ${isOnTop ? 'none' : '1px solid rgba(0, 0, 0, 0.2)'};
+
+                ${!isOnTop ? boxShadow : ''}
+            }
 
                 @media (max-width: ${smartMenu}px) {
                     height: auto;
@@ -67,7 +74,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
 
                         > a {
                             text-align: center;
-                            padding: 6px 16px;
+                            padding: 18px 16px;
                             text-decoration: none;
                             color: ${theme.textColor};
                             font-size: 20px;

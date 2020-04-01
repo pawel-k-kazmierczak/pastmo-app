@@ -114,6 +114,7 @@ const Technology = () => {
                         css`
                             padding: 0px 15px;
                             text-transform: uppercase;
+                            font-size: 23px;
                         `
                     ]}
                 >

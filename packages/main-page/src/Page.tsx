@@ -7,7 +7,7 @@ const StandarSectionMaxWith = '1100px';
 const Page = ({
     children,
     selector,
-    marginBottom = '150px'
+    marginBottom = '90px'
 }: {
     children: any;
     selector: string;
@@ -24,7 +24,7 @@ const Page = ({
 
                     & > * {
                         width: 100%;
-                        padding: 33px 20px;
+                        padding: 73px 20px 0 20px;
                         margin: 0 auto;
                         max-width: ${StandarSectionMaxWith};
                     }

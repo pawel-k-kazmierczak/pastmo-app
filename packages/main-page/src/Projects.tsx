@@ -60,15 +60,15 @@ const Projects = () => {
                 <div
                     css={css`
                         margin-bottom: 30px;
+                        display: flex;
+                        justify-content: center;
                     `}
                 >
                     {' '}
                     <span>
-                        {' '}
-                        <strong> {data.name}</strong>{' '}
                         <a href={data.repoLink} target="_blank">
                             {' '}
-                            (Repozytorium){' '}
+                            Repozytorium
                         </a>{' '}
                     </span>{' '}
                 </div>{' '}
