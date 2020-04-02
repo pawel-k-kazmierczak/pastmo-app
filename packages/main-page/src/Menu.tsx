@@ -7,6 +7,7 @@ import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import { FiPrinter } from 'react-icons/fi';
 import ReactToPrint from 'react-to-print';
 import { ThemeContext } from './App';
+import { DEFAULT_LANG } from './i18n';
 import { PrintComponent } from './PrintComponent';
 import { Theme } from './Style';
 
@@ -14,6 +15,8 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
     const [expanded, setExpanded] = useState(true);
     const [isOnTop, setIsOnTop] = useState(window.scrollY === 0);
+
+    const [lang, setLang] = useState(DEFAULT_LANG);
 
     const { t, i18n } = useTranslation();
 
@@ -140,6 +143,50 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     >
                         <PrintComponent />
                     </div>
+
+                    <span
+                        css={css`
+                            text-align: center;
+                            display: flex;
+                            justify-content: center;
+
+                            span {
+                                font-size: 20px;
+                                cursor: pointer;
+                                padding: 17px 16px;
+
+                                &:hover {
+                                    color: ${theme.backgroundColor};
+                                    background: ${theme.textColor};
+                                }
+                                &.selected {
+                                    color: ${theme.backgroundColor};
+                                    background: rgba(40, 44, 52, 0.25);
+                                    cursor: default;
+                                }
+                            }
+                        `}
+                    >
+                        <span
+                            className={lang == 'pl' ? 'selected' : ''}
+                            onClick={() => {
+                                i18n.changeLanguage('pl');
+                                setLang('pl');
+                            }}
+                        >
+                            PL
+                        </span>
+                        <span
+                            className={lang == 'en' ? 'selected' : ''}
+                            css={css``}
+                            onClick={() => {
+                                i18n.changeLanguage('en');
+                                setLang('en');
+                            }}
+                        >
+                            EN
+                        </span>
+                    </span>
 
                     <span
                         css={[

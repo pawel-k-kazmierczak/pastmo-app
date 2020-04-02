@@ -10,10 +10,12 @@ const resources = {
     }
 };
 
+export const DEFAULT_LANG: string = 'en';
+
 i18n.use(initReactI18next) // passes i18n down to react-i18next
     .init({
         resources,
-        lng: 'en',
+        lng: DEFAULT_LANG,
 
         keySeparator: false, // we do not use keys in form messages.welcome
 
