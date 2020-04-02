@@ -2,6 +2,7 @@
 
 import { css, jsx } from '@emotion/core';
 import { RefObject, useContext, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import { FiPrinter } from 'react-icons/fi';
 import ReactToPrint from 'react-to-print';
@@ -13,6 +14,8 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
     const [expanded, setExpanded] = useState(true);
     const [isOnTop, setIsOnTop] = useState(window.scrollY === 0);
+
+    const { t, i18n } = useTranslation();
 
     const header = useRef(null);
     const projects = useRef(null);
@@ -99,19 +102,19 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     `}
                 >
                     <a ref={header} href="#header" onClick={() => scrollToRef(header)}>
-                        O mnie
+                        {t('O mnie')}
                     </a>
                     <a ref={technology} href="#technology" onClick={() => scrollToRef(technology)}>
-                        Technologie
+                        {t('Technologie')}
                     </a>
                     <a ref={experience} href="#experience" onClick={() => scrollToRef(experience)}>
-                        Doświadczenie
+                        {t('Doświadczenie')}
                     </a>
                     <a ref={projects} href="#projects" onClick={() => scrollToRef(projects)}>
-                        Przykładowe Projekty
+                        {t('Przykładowe Projekty')}
                     </a>
                     <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
-                        Kontakt
+                        {t('Kontakt')}
                     </a>
                     <ReactToPrint
                         trigger={() => (

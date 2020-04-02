@@ -1,5 +1,6 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
+import { useTranslation } from 'react-i18next';
 import linkedinIcon from './assets/contact/Linkedin_icon.svg';
 import { DisplayMode } from './DisplayMode';
 
@@ -9,13 +10,15 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
     const email = 'pr@pastmo.pl';
 
+    const { t, i18n } = useTranslation();
+
     return (
         <div
             css={css`
                 min-height: calc(100vh - 210px);
             `}
         >
-            <h1 className="section-title">Kontakt</h1>
+            <h1 className="section-title">{t('Kontakt')}</h1>
             <hr />
             {!isPrinting ? (
                 <div

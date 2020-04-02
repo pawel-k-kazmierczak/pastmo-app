@@ -1,6 +1,7 @@
 /**@jsx jsx */
 import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ThemeContext } from './App';
 import angular from './assets/technology/angular.svg';
 import cypress from './assets/technology/cypress.svg';
@@ -30,64 +31,65 @@ interface TechnologyItem {
     children?: TechnologyItem[];
 }
 
-const technologies: TechnologyItem[] = [
-    {
-        name: 'Backend',
-        children: [
-            {
-                name: 'PHP',
-                img: phpIcon
-            },
-            { name: 'Zend Framework', img: zend },
-            { name: 'Symfony', img: symfony },
-            { name: 'MySQL', img: mysql },
-            { name: 'PostgreSQL', img: postgresql },
-            { name: 'Redis', img: redis },
-            { name: 'Git', img: git },
-            { name: 'Docker', img: docker }
-        ]
-    },
-    {
-        name: 'Frontend',
-        children: [
-            {
-                name: 'Javascript/Typescript',
-                img: jsTs
-            },
-            {
-                name: 'React',
-                img: react
-            },
-            {
-                name: 'Angular',
-                img: angular
-            },
-            {
-                name: 'Redux',
-                img: redux
-            },
-
-            { name: 'JQuery', img: jquery }
-        ]
-    },
-
-    {
-        name: 'Testy',
-        children: [
-            {
-                name: 'PHPUnit',
-                img: phpunit,
-                hideText: true
-            },
-            { name: 'Karma', img: karma },
-            { name: 'Jasmine', img: jasmine },
-            { name: 'Cypress', img: cypress }
-        ]
-    }
-];
-
 const Technology = () => {
     const theme = useContext(ThemeContext);
+    const { t, i18n } = useTranslation();
+
+    const technologies: TechnologyItem[] = [
+        {
+            name: 'Backend',
+            children: [
+                {
+                    name: 'PHP',
+                    img: phpIcon
+                },
+                { name: 'Zend Framework', img: zend },
+                { name: 'Symfony', img: symfony },
+                { name: 'MySQL', img: mysql },
+                { name: 'PostgreSQL', img: postgresql },
+                { name: 'Redis', img: redis },
+                { name: 'Git', img: git },
+                { name: 'Docker', img: docker }
+            ]
+        },
+        {
+            name: 'Frontend',
+            children: [
+                {
+                    name: 'Javascript/Typescript',
+                    img: jsTs
+                },
+                {
+                    name: 'React',
+                    img: react
+                },
+                {
+                    name: 'Angular',
+                    img: angular
+                },
+                {
+                    name: 'Redux',
+                    img: redux
+                },
+
+                { name: 'JQuery', img: jquery }
+            ]
+        },
+
+        {
+            name: t('Testy'),
+            children: [
+                {
+                    name: 'PHPUnit',
+                    img: phpunit,
+                    hideText: true
+                },
+                { name: 'Karma', img: karma },
+                { name: 'Jasmine', img: jasmine },
+                { name: 'Cypress', img: cypress }
+            ]
+        }
+    ];
 
     const printTechnology = (item: TechnologyItem, key: number) => {
         const children = item.children ? item.children.map(secondLevel) : [];
@@ -183,7 +185,7 @@ const Technology = () => {
                     margin-right: auto;
                 `}
             >
-                Technologie
+                {t('Technologie')}
             </h1>
             <hr
                 css={css`

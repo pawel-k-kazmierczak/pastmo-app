@@ -1,6 +1,7 @@
 /**@jsx jsx */
 
 import { css, jsx } from '@emotion/core';
+import { useTranslation } from 'react-i18next';
 import ImageGallery from 'react-image-gallery';
 import creminiFaktury from './assets/projects/cremini-faktury.png';
 import creminiKalendarz from './assets/projects/cremini-kalendarz.png';
@@ -23,30 +24,31 @@ interface ProjectType {
     password: string;
 }
 
-const projectsData: ProjectType[] = [
-    {
-        name: 'Podejmij Decyzje',
-        technology: 'PHP, Zend3, JQuery',
-        imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
-        repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
-        demoLink: 'http://podejmijdecyzje.pastmo.pl/',
-        login: 'test@pastmo.pl',
-        password: 'testoweKonto654!'
-    },
-
-    {
-        name: 'Cremini',
-        technology: 'PHP, Zend3, JQuery',
-        imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
-        repoLink: 'https://bitbucket.org/pastmo/cremini',
-        demoLink: 'http://cremini.pastmo.pl/',
-        login: 'test@pastmo.pl',
-        password: 'testoweKonto76!'
-    }
-];
-
 const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
+    const { t, i18n } = useTranslation();
+
+    const projectsData: ProjectType[] = [
+        {
+            name: t('Podejmij Decyzje'),
+            technology: 'PHP, Zend3, JQuery',
+            imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
+            repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
+            demoLink: 'http://podejmijdecyzje.pastmo.pl/',
+            login: 'test@pastmo.pl',
+            password: 'testoweKonto654!'
+        },
+
+        {
+            name: 'Cremini',
+            technology: 'PHP, Zend3, JQuery',
+            imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
+            repoLink: 'https://bitbucket.org/pastmo/cremini',
+            demoLink: 'http://cremini.pastmo.pl/',
+            login: 'test@pastmo.pl',
+            password: 'testoweKonto76!'
+        }
+    ];
 
     const projects = projectsData.map(data => {
         const images = data.imgs.map(img => ({
@@ -89,11 +91,11 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                                         font-size: 12px;
                                     `}
                                 >
-                                    (Konto demo: login: {data.login} hasło: {data.password})
+                                    ({t('Konto demo')}: login: {data.login} {t('hasło')}: {data.password})
                                 </small>
                                 <a href={data.repoLink} target="_blank">
                                     {' '}
-                                    Repozytorium
+                                    {t('Repozytorium')}
                                 </a>
                             </span>{' '}
                         </div>{' '}
@@ -147,7 +149,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     >
                         <h4>{data.name}</h4>
                         <div className="project-row">
-                            <div className="label">Repozytorium:</div>
+                            <div className="label">{t('Repozytorium')}:</div>
                             <div className="value">
                                 <a href={data.repoLink} target="_blank">
                                     {data.repoLink}
@@ -167,7 +169,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                             <div className="value">{data.login}</div>
                         </div>
                         <div className="project-row">
-                            <div className="label">Hasło:</div>
+                            <div className="label">{t('Hasło')}:</div>
                             <div className="value">{data.password}</div>
                         </div>
                     </div>
@@ -179,7 +181,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     return (
         <div>
             {' '}
-            <h1 className="section-title">Przykładowe Projekty</h1>
+            <h1 className="section-title">{t('Przykładowe Projekty')}</h1>
             <hr />
             <div> {projects}</div>
         </div>

@@ -1,5 +1,6 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
+import { useTranslation } from 'react-i18next';
 import arubico from './assets/experience/arubico.jpg';
 import betterit from './assets/experience/betterit.png';
 import glasso from './assets/experience/glasso.png';
@@ -16,80 +17,6 @@ interface ExpType {
     role: string;
     description: string;
 }
-
-const expData: ExpType[][] = [
-    [
-        {
-            date: '06.2019 -',
-            company: 'Talent Alpha Sp. z o.o.',
-            logo: talentAlpha,
-            role: 'Frontend Developer',
-            mainTechnology: 'Angular, React',
-            description: 'Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i core review'
-        },
-        {
-            date: '08.2018 - 08.2019',
-            company: 'Livespace Sp. z o.o.',
-            logo: livespace,
-            role: 'Programista PHP',
-            mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
-            description:
-                'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar'
-        },
-        {
-            date: '05.2016 -',
-            company: 'Grupa Glasso',
-            logo: glasso,
-            role: 'FullStack Developer',
-            mainTechnology:
-                'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
-            description:
-                'Tworzenie dedykowanego systemu CRM/ERP, zarządzanie pracą zespołu programistów, Zend3/Angular7'
-        },
-        {
-            date: '09.2015 - 02.2016',
-            company: 'Arubico',
-            logo: arubico,
-            role: 'Programista PHP/JavaScript',
-            mainTechnology: 'JavaScript, PHP, Virtualbox',
-            description: 'Tworzenie aplikacji ERP w technologii php/javascript'
-        }
-    ],
-    [
-        {
-            date: '06.2015 - 09.2016',
-            company: 'Mediatech Sp. z o.o.',
-            role: 'Programista PHP/JavaScript',
-            mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop',
-            description: 'Tworzenie gry przeglądarkowej'
-        },
-        {
-            date: '03.2015 - 07.2015',
-            company: 'BetterIT',
-            logo: betterit,
-            role: 'Programista PHP/JavaScript',
-            mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
-            description: 'Tworzenie stron opartych na Wordpresie. Integracja systemów SuiteCRM, Redmine'
-        },
-        {
-            date: '07.2013 - 11.2014',
-            company: 'Sygnity',
-            logo: sygnity,
-            role: 'Programista JEE',
-            mainTechnology: 'JEE, PrimeFace, Weblogic, SVN',
-            description: 'programista JEE- tworzenie systemu bankowości elektronicznej'
-        },
-        {
-            date: '07.2013 - 11.2014',
-            company: 'SensorTech SA',
-            logo: sensortech,
-            role: 'Projektant Układów Elektroniki',
-            mainTechnology: 'C, C++, Eagle',
-            description:
-                'Tworzenie aplikacji na sterowniki cyfrowe. Tworzenie aplikacji desktopowych wspomagających działanie produkcji. Tworzenie makiet testowych'
-        }
-    ]
-];
 
 const printPage = (pageData: ExpType[]) =>
     pageData.map(exp => (
@@ -177,6 +104,83 @@ const printPage = (pageData: ExpType[]) =>
     ));
 
 const Experience = () => {
+    const { t, i18n } = useTranslation();
+
+    const expData: ExpType[][] = [
+        [
+            {
+                date: '06.2019 -',
+                company: 'Talent Alpha Sp. z o.o.',
+                logo: talentAlpha,
+                role: 'Frontend Developer',
+                mainTechnology: 'Angular, React',
+                description: t('Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i code review')
+            },
+            {
+                date: '08.2018 - 08.2019',
+                company: 'Livespace Sp. z o.o.',
+                logo: livespace,
+                role: t('Programista PHP'),
+                mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
+                description: t(
+                    'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar'
+                )
+            },
+            {
+                date: '05.2016 -',
+                company: t('Grupa Glasso'),
+                logo: glasso,
+                role: 'FullStack Developer',
+                mainTechnology:
+                    'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
+                description: t('Tworzenie dedykowanego systemu CRM/ERP, zarządzanie pracą zespołu programistów')
+            },
+            {
+                date: '09.2015 - 02.2016',
+                company: 'Arubico',
+                logo: arubico,
+                role: t('Programista PHP/JavaScript'),
+                mainTechnology: 'JavaScript, PHP, Virtualbox',
+                description: t('Tworzenie aplikacji ERP w technologii php/javascript')
+            }
+        ],
+        [
+            {
+                date: '06.2015 - 09.2016',
+                company: 'Mediatech Sp. z o.o.',
+                role: t('Programista PHP/JavaScript'),
+                mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop',
+                description: t('Tworzenie gry przeglądarkowej')
+            },
+            {
+                date: '03.2015 - 07.2015',
+                company: 'BetterIT',
+                logo: betterit,
+                role: t('Programista PHP/JavaScript'),
+                mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
+                description: t('Tworzenie stron opartych na Wordpressie. Integracja systemów SuiteCRM, Redmine')
+            },
+            {
+                date: '07.2013 - 11.2014',
+                company: 'Sygnity',
+                logo: sygnity,
+                role: 'Programista JEE',
+                mainTechnology: t('JEE, PrimeFace, Weblogic, SVN'),
+                description: t('Tworzenie systemu bankowości elektronicznej')
+            },
+            {
+                date: '07.2013 - 11.2014',
+                company: 'SensorTech SA',
+                logo: sensortech,
+                role: t('Projektant Układów Elektroniki'),
+                mainTechnology: 'C, C++, Eagle',
+                description: t(
+                    'Tworzenie aplikacji na sterowniki cyfrowe. Tworzenie aplikacji desktopowych wspomagających działanie produkcji. Tworzenie makiet testowych'
+                )
+            }
+        ]
+    ];
+
     const data1 = expData.map(page => (
         <div
             css={css`
@@ -195,7 +199,7 @@ const Experience = () => {
     const data2 = printPage(expData[1]);
     return (
         <div>
-            <h1 className="section-title">Doświadczenie</h1>
+            <h1 className="section-title">{t('Doświadczenie')}</h1>
             <hr />
             {data1}
         </div>
