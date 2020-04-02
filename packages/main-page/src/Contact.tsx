@@ -1,32 +1,92 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
 import linkedinIcon from './assets/contact/Linkedin_icon.svg';
+import { DisplayMode } from './DisplayMode';
 
-const Contact = () => (
-    <div
-        css={css`
-            min-height: calc(100vh - 210px);
-        `}
-    >
-        <h1 className="section-title">Kontakt</h1>
-        <hr />
+const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
+    const isPrinting = mode === DisplayMode.Print;
+
+    const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
+    const email = 'pr@pastmo.pl';
+
+    return (
         <div
             css={css`
-                display: flex;
-                justify-content: space-around;
-                align-items: center;
-                flex-wrap: wrap;
+                min-height: calc(100vh - 210px);
             `}
         >
-            <div>
-                <a href="https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/" target="_blank">
-                    <img src={linkedinIcon} />
-                </a>
-            </div>
-            <div>
-                Email: <a href="mailto:pr@pastmo.pl">pr@pastmo.pl</a>
-            </div>
+            <h1 className="section-title">Kontakt</h1>
+            <hr />
+            {!isPrinting ? (
+                <div
+                    css={css`
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        @media print {
+                            flex-direction: column;
+                            align-items: start;
+                        }
+                    `}
+                >
+                    <div
+                        css={css`
+                            margin-bottom: 50px;
+                        `}
+                    >
+                        <a href={linkedin} target="_blank">
+                            <img
+                                src={linkedinIcon}
+                                css={css`
+                                    @media print {
+                                        max-width: 70px;
+                                    }
+                                `}
+                            />
+                        </a>
+                    </div>
+                    <div>
+                        Email: <a href={'mailto:' + email}>{email}</a>
+                    </div>
+                </div>
+            ) : (
+                <div
+                    css={css`
+                        display: flex;
+                        flex-direction: column;
+                        margin-bottom: 30px;
+
+                        .project-row {
+                            display: flex;
+
+                            .label {
+                                flex: 0.3;
+                            }
+
+                            .value {
+                                flex: 0.7;
+                            }
+                        }
+                    `}
+                >
+                    <div className="project-row">
+                        <div className="label">Email:</div>
+                        <div className="value">
+                            <a href={'mailto:' + email}>{email}</a>
+                        </div>
+                    </div>
+                    <div className="project-row">
+                        <div className="label">Linkedin:</div>
+                        <div className="value">
+                            <a href={linkedin} target="_blank">
+                                {linkedin}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
-    </div>
-);
+    );
+};
 export { Contact };

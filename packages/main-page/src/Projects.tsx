@@ -148,11 +148,19 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         <h4>{data.name}</h4>
                         <div className="project-row">
                             <div className="label">Repozytorium:</div>
-                            <div className="value">{data.repoLink}</div>
+                            <div className="value">
+                                <a href={data.repoLink} target="_blank">
+                                    {data.repoLink}
+                                </a>
+                            </div>
                         </div>
                         <div className="project-row">
                             <div className="label">Demo:</div>
-                            <div className="value">{data.demoLink}</div>
+                            <div className="value">
+                                <a href={data.demoLink} target="_blank">
+                                    {data.demoLink}
+                                </a>
+                            </div>
                         </div>
                         <div className="project-row">
                             <div className="label">Login:</div>

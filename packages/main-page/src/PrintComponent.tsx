@@ -24,7 +24,7 @@ const PrintComponent = () => {
                 <Projects mode={DisplayMode.Print} />
             </PagePrint>
             <PagePrint>
-                <Contact />
+                <Contact mode={DisplayMode.Print} />
             </PagePrint>
         </div>
     );
