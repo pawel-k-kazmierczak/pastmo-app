@@ -55,72 +55,115 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         }));
 
         return (
-            <div
-                key={data.name}
-                css={css`
-                    display: flex;
-                    flex-direction: column;
-
-                    margin-top: 120px;
-
-                    &:first-of-type {
-                        margin-bottom: 100px;
-                    }
-                `}
-            >
-                {' '}
-                <div
-                    css={css`
-                        margin-bottom: 30px;
-                        display: flex;
-                        justify-content: center;
-                    `}
-                >
-                    {' '}
-                    <span>
-                        <a href={data.demoLink} target="_blank">
-                            {' '}
-                            {data.demoLink}
-                        </a>
-                        <small
-                            css={css`
-                                font-size: 12px;
-                            `}
-                        >
-                            (Konto demo: login: {data.login} hasło: {data.password})
-                        </small>
-                        <a href={data.repoLink} target="_blank">
-                            {' '}
-                            Repozytorium
-                        </a>
-                    </span>{' '}
-                </div>{' '}
-                <div
-                    css={css`
-                        @media (min-width: 1200px) {
-                            .image-gallery-left-nav {
-                                left: -80px;
-                            }
-
-                            .image-gallery-right-nav {
-                                right: -80px;
-                            }
-                        }
-                    `}
-                >
+            <div>
+                {!isPrinting ? (
                     <div
+                        key={data.name}
                         css={css`
-                            width: 80%;
-                            margin: 0 auto;
+                            display: flex;
+                            flex-direction: column;
 
-                            @media (max-width: 400px) {
-                                width: 100%;
+                            margin-top: 120px;
+
+                            &:first-of-type {
+                                margin-bottom: 100px;
                             }
                         `}
                     >
-                        {!isPrinting ? <ImageGallery items={images} showThumbnails={false} /> : ''}{' '}
+                        {' '}
+                        <div
+                            css={css`
+                                margin-bottom: 30px;
+                                display: flex;
+                                justify-content: center;
+                            `}
+                        >
+                            {' '}
+                            <span>
+                                <a href={data.demoLink} target="_blank">
+                                    {' '}
+                                    {data.demoLink}
+                                </a>
+                                <small
+                                    css={css`
+                                        font-size: 12px;
+                                    `}
+                                >
+                                    (Konto demo: login: {data.login} hasło: {data.password})
+                                </small>
+                                <a href={data.repoLink} target="_blank">
+                                    {' '}
+                                    Repozytorium
+                                </a>
+                            </span>{' '}
+                        </div>{' '}
+                        <div
+                            css={css`
+                                @media (min-width: 1200px) {
+                                    .image-gallery-left-nav {
+                                        left: -80px;
+                                    }
+
+                                    .image-gallery-right-nav {
+                                        right: -80px;
+                                    }
+                                }
+                            `}
+                        >
+                            <div
+                                css={css`
+                                    width: 80%;
+                                    margin: 0 auto;
+
+                                    @media (max-width: 400px) {
+                                        width: 100%;
+                                    }
+                                `}
+                            >
+                                <ImageGallery items={images} showThumbnails={false} />{' '}
+                            </div>
+                        </div>{' '}
                     </div>
-                </div>{' '}
+                ) : (
+                    <div
+                        key={data.name}
+                        css={css`
+                            display: flex;
+                            flex-direction: column;
+                            margin-bottom: 30px;
+
+                            .project-row {
+                                display: flex;
+
+                                .label {
+                                    flex: 0.3;
+                                }
+
+                                .value {
+                                    flex: 0.7;
+                                }
+                            }
+                        `}
+                    >
+                        <h4>{data.name}</h4>
+                        <div className="project-row">
+                            <div className="label">Repozytorium:</div>
+                            <div className="value">{data.repoLink}</div>
+                        </div>
+                        <div className="project-row">
+                            <div className="label">Demo:</div>
+                            <div className="value">{data.demoLink}</div>
+                        </div>
+                        <div className="project-row">
+                            <div className="label">Login:</div>
+                            <div className="value">{data.login}</div>
+                        </div>
+                        <div className="project-row">
+                            <div className="label">Hasło:</div>
+                            <div className="value">{data.password}</div>
+                        </div>
+                    </div>
+                )}
             </div>
         );
     });
