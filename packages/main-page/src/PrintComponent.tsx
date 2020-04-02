@@ -20,10 +20,10 @@ const PrintComponent = () => {
             <PagePrint>
                 <Experience />
             </PagePrint>
-            <PagePrint>
+            <PagePrint newLineAfter={false}>
                 <Projects mode={DisplayMode.Print} />
             </PagePrint>
-            <PagePrint>
+            <PagePrint newLineAfter={false}>
                 <Contact mode={DisplayMode.Print} />
             </PagePrint>
         </div>

@@ -1,13 +1,13 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
 
-const PagePrint = ({ children }: { children: any }) => {
+const PagePrint = ({ children, newLineAfter = true }: { children: any; newLineAfter?: boolean }) => {
     return (
         <section
             css={css`
                 display: flex;
                 position: relative;
-                page-break-after: always;
+                page-break-after: ${newLineAfter ? 'always' : 'never'};
 
                 hr {
                     margin-bottom: 50px;
@@ -17,7 +17,7 @@ const PagePrint = ({ children }: { children: any }) => {
                     width: 100%;
                     padding: 20px 50px;
                     margin: 0 auto;
-                    min-height: calc(100vh - 70px);
+                    min-height: ${newLineAfter ? 'calc(100vh - 70px)' : 'none'};
                 }
             `}
         >

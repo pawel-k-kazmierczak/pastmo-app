@@ -9,13 +9,16 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
 
     const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
     const email = 'pr@pastmo.pl';
+    const phone = '(+48) 730774798';
 
     const { t, i18n } = useTranslation();
 
     return (
         <div
             css={css`
-                min-height: calc(100vh - 210px);
+                @media not print {
+                    min-height: calc(100vh - 210px);
+                }
             `}
         >
             <h1 className="section-title">{t('Kontakt')}</h1>
@@ -50,7 +53,14 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         </a>
                     </div>
                     <div>
-                        Email: <a href={'mailto:' + email}>{email}</a>
+                        <div>
+                            {' '}
+                            Email: <a href={'mailto:' + email}>{email}</a>
+                        </div>
+                        <div>
+                            {' '}
+                            {t('Tel.')}: {phone}
+                        </div>
                     </div>
                 </div>
             ) : (
@@ -73,6 +83,10 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         }
                     `}
                 >
+                    <div className="project-row">
+                        <div className="label">{t('Tel.')}:</div>
+                        <div className="value">{phone}</div>
+                    </div>
                     <div className="project-row">
                         <div className="label">Email:</div>
                         <div className="value">
