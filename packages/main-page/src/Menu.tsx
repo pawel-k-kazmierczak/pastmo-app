@@ -3,7 +3,10 @@
 import { css, jsx } from '@emotion/core';
 import { RefObject, useContext, useEffect, useRef, useState } from 'react';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
+import { FiPrinter } from 'react-icons/fi';
+import ReactToPrint from 'react-to-print';
 import { ThemeContext } from './App';
+import { PrintComponent } from './PrintComponent';
 import { Theme } from './Style';
 
 const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
@@ -16,12 +19,23 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const technology = useRef(null);
     const experience = useRef(null);
     const contact = useRef(null);
+    const printRef = useRef(null);
 
     const smartMenu = 832;
 
-    const spanStyle = css`
+    const buttonStyle = `
         text-align: center;
         padding: 6px 16px;
+        text-align: center;
+        padding: 18px 16px;
+        text-decoration: none;
+        font-size: 20px;
+        cursor:pointer;
+
+        &:hover {
+            color: ${theme.backgroundColor};
+            background: ${theme.textColor};
+        }
     `;
 
     useEffect(() => {
@@ -46,6 +60,10 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     return (
         <div
             css={css`
+            @media print{
+                display:none
+            }
+
                 position: fixed;
                 z-index: 10;
                 width: 100vw;
@@ -73,17 +91,10 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                         }
 
                         > a {
-                            text-align: center;
-                            padding: 18px 16px;
-                            text-decoration: none;
                             color: ${theme.textColor};
-                            font-size: 20px;
                             text-transform: uppercase;
 
-                            &:hover {
-                                color: ${theme.backgroundColor};
-                                background: ${theme.textColor};
-                            }
+                            ${buttonStyle}
                         }
                     `}
                 >
@@ -102,9 +113,36 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
                         Kontakt
                     </a>
+                    <ReactToPrint
+                        trigger={() => (
+                            <span
+                                css={css`
+                                    ${buttonStyle}
+                                `}
+                            >
+                                {' '}
+                                <FiPrinter />
+                            </span>
+                        )}
+                        content={() => printRef.current}
+                    />
+
+                    <div
+                        ref={printRef}
+                        css={css`
+                            @media not print {
+                                display: none;
+                            }
+                        `}
+                    >
+                        <PrintComponent />
+                    </div>
+
                     <span
                         css={[
-                            spanStyle,
+                            css`
+                                ${buttonStyle}
+                            `,
                             css`
                                 @media (min-width: ${smartMenu}px) {
                                     display: none;
@@ -122,7 +160,9 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
 
             {!expanded && (
                 <span
-                    css={spanStyle}
+                    css={css`
+                        ${buttonStyle}
+                    `}
                     onClick={() => {
                         setExpanded(true);
                     }}

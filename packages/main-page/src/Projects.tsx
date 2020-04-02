@@ -11,6 +11,7 @@ import creminiZlecenia from './assets/projects/cremini-zleceniab.png';
 import podejmijdecyzje3 from './assets/projects/podejmijdecyzje-opis.png';
 import podejmijdecyzje2 from './assets/projects/podejmijdecyzje-z wynikiem.png';
 import podejmijdecyzje from './assets/projects/podejmijdecyzje.png';
+import { DisplayMode } from './DisplayMode';
 
 interface ProjectType {
     imgs: string[];
@@ -44,7 +45,9 @@ const projectsData: ProjectType[] = [
     }
 ];
 
-const Projects = () => {
+const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
+    const isPrinting = mode === DisplayMode.Print;
+
     const projects = projectsData.map(data => {
         const images = data.imgs.map(img => ({
             original: img,
@@ -60,7 +63,7 @@ const Projects = () => {
 
                     margin-top: 120px;
 
-                    &:first-child {
+                    &:first-of-type {
                         margin-bottom: 100px;
                     }
                 `}
@@ -79,7 +82,11 @@ const Projects = () => {
                             {' '}
                             {data.demoLink}
                         </a>
-                        <small>
+                        <small
+                            css={css`
+                                font-size: 12px;
+                            `}
+                        >
                             (Konto demo: login: {data.login} hasło: {data.password})
                         </small>
                         <a href={data.repoLink} target="_blank">
@@ -111,7 +118,7 @@ const Projects = () => {
                             }
                         `}
                     >
-                        <ImageGallery items={images} showThumbnails={false} />{' '}
+                        {!isPrinting ? <ImageGallery items={images} showThumbnails={false} /> : ''}{' '}
                     </div>
                 </div>{' '}
             </div>

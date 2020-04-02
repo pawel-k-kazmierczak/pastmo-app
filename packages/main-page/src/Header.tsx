@@ -10,31 +10,32 @@ const Header = () => {
     return (
         <header
             className="App-header"
-            css={css` 
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            font-size: calc(10px + 2vmin);
-            padding-top:70px;
+            css={css`
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                font-size: calc(10px + 2vmin);
+                padding-top: 70px;
 
-            background-color: $ {
-                theme.backgroundColor
-            }
+                background-color: ${theme.backgroundColor};
 
-            ;
+                @media only print {
+                    padding-top: 0;
+                }
             `}
         >
             <div
-                css={css` color: $ {
-                theme.textColor
-            }
+                css={css`
+                    color: ${theme.textColor};
 
-            ;
-            text-align: center;
-            `}
+                    @media only print {
+                        text-align: center;
+                    }
+                `}
             >
-                <h1>mgr inż. Paweł Rymsza</h1> <div>Full Stack Developer</div>
+                <h1>mgr inż. Paweł Rymsza</h1>
+                <div>Full Stack Developer</div>
             </div>
             <img
                 src={pr}
@@ -56,16 +57,17 @@ const Header = () => {
                     }
                 `}
             >
-                <p>
-                    <span>
-                        Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.
-                    </span>
-                    <br />
-                    <span>
-                        Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które
-                        szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu
-                        projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.
-                    </span>
+                <p>Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej. </p>
+                <p
+                    css={css`
+                        @media (min-width: 1011px) {
+                            display: inline;
+                        }
+                    `}
+                >
+                    Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które
+                    szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu
+                    projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.
                 </p>
                 <p>
                     Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów,

@@ -200,7 +200,7 @@ const Technology = () => {
                     text-align: center;
 
                     @media (max-width: 700px) {
-                        flex-wrap: wrap;
+                        flex-direction: column;
                     }
                 `}
             >
