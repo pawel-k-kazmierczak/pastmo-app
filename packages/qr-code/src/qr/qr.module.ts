@@ -10,4 +10,4 @@ import { QrReadComponent } from './qr-read/qr-read.component';
     imports: [CommonModule, ZXingScannerModule, NgxKjuaModule],
     exports: [QrReadComponent, QrDisplayComponent]
 })
-export class QcModule {}
+export class QrModule {}

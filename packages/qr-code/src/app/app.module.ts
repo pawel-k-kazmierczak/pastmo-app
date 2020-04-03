@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { QcModule } from '../qc/qc.module';
+import { QrModule } from '../qr/qr.module';
 import { AppComponent } from './app.component';
 import { DisplayComponent } from './display/display.component';
 import { ReadComponent } from './read/read.component';
@@ -12,7 +12,7 @@ import { ReadComponent } from './read/read.component';
     imports: [
         BrowserModule,
         FormsModule,
-        QcModule,
+        QrModule,
         RouterModule.forRoot([
             { path: 'read', component: ReadComponent },
             { path: 'display', component: DisplayComponent }
