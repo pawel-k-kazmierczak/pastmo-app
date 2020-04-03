@@ -1,13 +1,23 @@
 import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { QcModule } from '../qc/qc.module';
-import { QrReadComponent } from '../qc/qr-read/qr-read.component';
 import { AppComponent } from './app.component';
+import { DisplayComponent } from './display/display.component';
+import { ReadComponent } from './read/read.component';
 
 @NgModule({
-    declarations: [AppComponent],
-    imports: [BrowserModule, QcModule, RouterModule.forRoot([{ path: '', component: QrReadComponent }])],
+    declarations: [AppComponent, ReadComponent, DisplayComponent],
+    imports: [
+        BrowserModule,
+        FormsModule,
+        QcModule,
+        RouterModule.forRoot([
+            { path: 'read', component: ReadComponent },
+            { path: 'display', component: DisplayComponent }
+        ])
+    ],
     providers: [],
     bootstrap: [AppComponent]
 })

@@ -1,4 +1,4 @@
-<style></style>
+<div><a [routerLink]="['read']" routerLinkActive="read">read</a></div>
+<div><a [routerLink]="['display']" routerLinkActive="display">display</a></div>
 
-<div>Result: {{ scanResult }}</div>
-<div><app-qr-read (scanSuccess)="onScanSuccess($event)"></app-qr-read></div>
+<router-outlet></router-outlet>

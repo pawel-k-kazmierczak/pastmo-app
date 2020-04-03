@@ -5,10 +5,4 @@ import { Component } from '@angular/core';
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css']
 })
-export class AppComponent {
-    scanResult = '-';
-
-    onScanSuccess(kode: string) {
-        this.scanResult = kode;
-    }
-}
+export class AppComponent {}
