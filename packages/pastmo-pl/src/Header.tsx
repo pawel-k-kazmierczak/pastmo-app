@@ -35,6 +35,26 @@ const Header = () => {
                 {' '}
                 Profesjonalne usługi IT
             </div>
+            <div
+                css={css`
+                    position: absolute;
+                    bottom: 5px;
+                `}
+            >
+                <a
+                    css={css`
+                        color: ${theme.TEXT_COLOR};
+                        text-decoration: none;
+
+                        &:hover {
+                            color: ${theme.ACTIVE_COLOR};
+                        }
+                    `}
+                    href="http://pr.pastmo.pl/"
+                >
+                    portfolio
+                </a>
+            </div>
         </header>
     );
 };
