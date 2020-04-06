@@ -133,7 +133,7 @@ const Experience = () => {
                 role: 'FullStack Developer',
                 mainTechnology:
                     'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
-                description: t('Tworzenie dedykowanego systemu CRM/ERP, zarządzanie pracą zespołu programistów')
+                description: t('Tworzenie dedykowanego systemu CRM/ERP dla firmy produkcyjnej')
             },
             {
                 date: '09.2015 - 02.2016',
@@ -207,3 +207,4 @@ const Experience = () => {
 };
 
 export { Experience };
+
