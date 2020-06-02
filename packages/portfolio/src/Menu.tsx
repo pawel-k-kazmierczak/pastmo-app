@@ -21,6 +21,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const { t, i18n } = useTranslation();
 
     const header = useRef(null);
+    const education = useRef(null);
     const projects = useRef(null);
     const technology = useRef(null);
     const experience = useRef(null);
@@ -106,6 +107,9 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 >
                     <a ref={header} href="#header" onClick={() => scrollToRef(header)}>
                         {t('O mnie')}
+                    </a>
+                    <a ref={education} href="#education" onClick={() => scrollToRef(education)}>
+                        {t('Edukacja')}
                     </a>
                     <a ref={technology} href="#technology" onClick={() => scrollToRef(technology)}>
                         {t('Technologie')}
@@ -225,3 +229,4 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
 };
 
 export { Menu };
+

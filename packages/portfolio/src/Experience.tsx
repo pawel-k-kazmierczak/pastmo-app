@@ -169,7 +169,7 @@ const Experience = () => {
                 description: t('Tworzenie systemu bankowości elektronicznej')
             },
             {
-                date: '07.2013 - 11.2014',
+                date: '05.2012 - 03.2013',
                 company: 'SensorTech SA',
                 logo: sensortech,
                 role: t('Projektant Układów Elektroniki'),

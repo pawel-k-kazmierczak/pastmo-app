@@ -13,6 +13,8 @@
     "Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i code review": "Implementation of received designs, taking care of code quality by creating tests and code review",
     "Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar": "Implementation of new functionalities in accordance with business requirements, maintaining existing code. Integration with Microsoft Graph and Google Calendar",
     "Programista PHP": "PHP Developer",
+    "Senior PHP Developer": "Senior PHP Developer",
+    "Tworzenie dedykowanych systemów CRM": "Creating dedicated CRM systems",
     "Grupa Glasso": "Glasso Group",
     "Tworzenie dedykowanego systemu CRM/ERP dla firmy produkcyjnej": "Creating a dedicated CRM/ERP system for a production company",
     "Programista PHP/JavaScript": "PHP/JavaScript developer",
@@ -28,5 +30,13 @@
     "Hasło": "Password",
     "Konto demo": "Demo account",
     "hasło": "password",
-    "Tel.": "Phone"
+    "Tel.": "Phone",
+    "Edukacja": "Education",
+    "Politechnika Wrocławska": "Wrocław University of Technology",
+    "Studia magisterskie": "Master's studies",
+    "Wydział Elektroniki": "Faculty of Electronics",
+    "Kierunek informatyka": "IT degree course",
+    "Studia inżynierskie": "Engineering studies",
+    "Wydział Elektroniki Mikrosystemów i Fotoniki": "Faculty of Microsystem Electronics and Photonics",
+    "Kierunek Elektronika i Telekomunikacja": "Electronics and Telecomunication degree course"
 }

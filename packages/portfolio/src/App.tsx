@@ -4,6 +4,7 @@ import 'animate.css/animate.min.css';
 import { createContext, useState } from 'react';
 import './App.css';
 import { Contact } from './Contact';
+import { Education } from './Education';
 import { Experience } from './Experience';
 import { Header } from './Header';
 import { Menu } from './Menu';
@@ -23,6 +24,9 @@ const App = () => {
                 <Menu setTheme={setTheme} />
                 <Page selector="header" marginBottom="70px">
                     <Header />
+                </Page>
+                <Page selector="education">
+                    <Education />
                 </Page>
                 <Page selector="technology">
                     <Technology />
