@@ -21,7 +21,7 @@ const PrintComponent = () => {
             <PagePrint newLineAfter={false}>
                 <Education />
             </PagePrint>
-            <PagePrint newLineAfter={false}>
+            <PagePrint>
                 <Experience />
             </PagePrint>
             <PagePrint newLineAfter={false}>
