@@ -5,7 +5,6 @@ import arubico from './assets/experience/arubico.jpg';
 import betterit from './assets/experience/betterit.png';
 import glasso from './assets/experience/glasso.png';
 import livespace from './assets/experience/livespace.svg';
-import pastmo from './assets/experience/pastmo.png';
 import sensortech from './assets/experience/sensortech.png';
 import sygnity from './assets/experience/sygnity.svg';
 import talentAlpha from './assets/experience/talent-alpha.svg';
@@ -132,14 +131,6 @@ const Experience = () => {
         ],
         [
             {
-                date: '02.2019 - ',
-                company: 'Pastmo',
-                logo: pastmo,
-                role: t('Senior PHP/JS Developer'),
-                mainTechnology: 'PHP7, JQuery, Angular, PostgreSQL, MySQL, Redis, Vagrant, Docker',
-                description: t('Tworzenie dedykowanych systemów CRM'),
-            },
-            {
                 date: '05.2016 - 04-2020',
                 company: t('Grupa Glasso'),
                 logo: glasso,
@@ -171,8 +162,6 @@ const Experience = () => {
                 mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
                 description: t('Tworzenie stron opartych na Wordpressie. Integracja systemów SuiteCRM, Redmine'),
             },
-        ],
-        [
             {
                 date: '07.2013 - 11.2014',
                 company: 'Sygnity',
@@ -181,6 +170,8 @@ const Experience = () => {
                 mainTechnology: t('JEE, PrimeFace, Weblogic, SVN'),
                 description: t('Tworzenie systemu bankowości elektronicznej'),
             },
+        ],
+        [
             {
                 date: '05.2012 - 03.2013',
                 company: 'SensorTech SA',
