@@ -25,11 +25,11 @@ const App = () => {
                 <Page selector="header" marginBottom="70px">
                     <Header />
                 </Page>
-                <Page selector="education">
-                    <Education />
-                </Page>
                 <Page selector="technology">
                     <Technology />
+                </Page>
+                <Page selector="education">
+                    <Education />
                 </Page>
                 <Page selector="experience">
                     <Experience />

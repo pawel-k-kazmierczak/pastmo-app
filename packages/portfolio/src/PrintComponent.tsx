@@ -1,6 +1,7 @@
 import React from 'react';
 import { Contact } from './Contact';
 import { DisplayMode } from './DisplayMode';
+import { Education } from './Education';
 import { Experience } from './Experience';
 import { Header } from './Header';
 import { PagePrint } from './PagePrint';
@@ -18,6 +19,9 @@ const PrintComponent = () => {
                 <Technology />
             </PagePrint>
             <PagePrint>
+                <Education />
+            </PagePrint>
+            <PagePrint>
                 <Experience />
             </PagePrint>
             <PagePrint newLineAfter={false}>
@@ -31,3 +35,4 @@ const PrintComponent = () => {
 };
 
 export { PrintComponent };
+

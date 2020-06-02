@@ -109,7 +109,7 @@ const Experience = () => {
     const expData: ExpType[][] = [
         [
             {
-                date: '06.2019 -',
+                date: '06.2019 - 04.2020',
                 company: 'Talent Alpha Sp. z o.o.',
                 logo: talentAlpha,
                 role: 'Frontend Developer',
@@ -127,7 +127,7 @@ const Experience = () => {
                 )
             },
             {
-                date: '05.2016 -',
+                date: '05.2016 - 04-2020',
                 company: t('Grupa Glasso'),
                 logo: glasso,
                 role: 'FullStack Developer',
