@@ -19,7 +19,7 @@ interface ExpType {
 }
 
 const printPage = (pageData: ExpType[]) =>
-    pageData.map(exp => (
+    pageData.map((exp) => (
         <div
             css={css`
                 display: flex;
@@ -114,7 +114,9 @@ const Experience = () => {
                 logo: talentAlpha,
                 role: 'Frontend Developer',
                 mainTechnology: 'Angular, React',
-                description: t('Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i code review')
+                description: t(
+                    'Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i code review'
+                ),
             },
             {
                 date: '08.2018 - 08.2019',
@@ -124,8 +126,10 @@ const Experience = () => {
                 mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
                 description: t(
                     'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar'
-                )
+                ),
             },
+        ],
+        [
             {
                 date: '05.2016 - 04-2020',
                 company: t('Grupa Glasso'),
@@ -133,7 +137,7 @@ const Experience = () => {
                 role: 'FullStack Developer',
                 mainTechnology:
                     'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
-                description: t('Tworzenie dedykowanego systemu CRM/ERP dla firmy produkcyjnej')
+                description: t('Tworzenie dedykowanego systemu CRM/ERP dla firmy produkcyjnej'),
             },
             {
                 date: '09.2015 - 02.2016',
@@ -141,16 +145,14 @@ const Experience = () => {
                 logo: arubico,
                 role: t('Programista PHP/JavaScript'),
                 mainTechnology: 'JavaScript, PHP, Virtualbox',
-                description: t('Tworzenie aplikacji ERP w technologii php/javascript')
-            }
-        ],
-        [
+                description: t('Tworzenie aplikacji ERP w technologii php/javascript'),
+            },
             {
                 date: '06.2015 - 09.2016',
                 company: 'Mediatech Sp. z o.o.',
                 role: t('Programista PHP/JavaScript'),
                 mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop',
-                description: t('Tworzenie gry przeglądarkowej')
+                description: t('Tworzenie gry przeglądarkowej'),
             },
             {
                 date: '03.2015 - 07.2015',
@@ -158,7 +160,7 @@ const Experience = () => {
                 logo: betterit,
                 role: t('Programista PHP/JavaScript'),
                 mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
-                description: t('Tworzenie stron opartych na Wordpressie. Integracja systemów SuiteCRM, Redmine')
+                description: t('Tworzenie stron opartych na Wordpressie. Integracja systemów SuiteCRM, Redmine'),
             },
             {
                 date: '07.2013 - 11.2014',
@@ -166,8 +168,10 @@ const Experience = () => {
                 logo: sygnity,
                 role: 'Programista JEE',
                 mainTechnology: t('JEE, PrimeFace, Weblogic, SVN'),
-                description: t('Tworzenie systemu bankowości elektronicznej')
+                description: t('Tworzenie systemu bankowości elektronicznej'),
             },
+        ],
+        [
             {
                 date: '05.2012 - 03.2013',
                 company: 'SensorTech SA',
@@ -176,12 +180,12 @@ const Experience = () => {
                 mainTechnology: 'C, C++, Eagle',
                 description: t(
                     'Tworzenie aplikacji na sterowniki cyfrowe. Tworzenie aplikacji desktopowych wspomagających działanie produkcji. Tworzenie makiet testowych'
-                )
-            }
-        ]
+                ),
+            },
+        ],
     ];
 
-    const data1 = expData.map(page => (
+    const data1 = expData.map((page) => (
         <div
             css={css`
                 display: flex;
