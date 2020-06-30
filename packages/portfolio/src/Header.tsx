@@ -3,7 +3,8 @@ import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ThemeContext } from './App';
-import pr from './assets/pr.png';
+import pr from './assets/pr2020.jpg';
+
 
 const Header = () => {
     const theme = useContext(ThemeContext);
@@ -45,7 +46,7 @@ const Header = () => {
                     width: 55vmin;
                     height: 55vmin;
                     object-fit: cover;
-                    object-position: 0 10%;
+                    object-position: 0 28%;
                     border-radius: 50%;
                 `}
             />
@@ -85,3 +86,4 @@ const Header = () => {
 };
 
 export { Header };
+

@@ -3,6 +3,7 @@ import { css, jsx } from '@emotion/core';
 import { useTranslation } from 'react-i18next';
 import arubico from './assets/experience/arubico.jpg';
 import betterit from './assets/experience/betterit.png';
+import bnyMellon from './assets/experience/bny-mellon.svg';
 import glasso from './assets/experience/glasso.png';
 import livespace from './assets/experience/livespace.svg';
 import sensortech from './assets/experience/sensortech.png';
@@ -109,6 +110,14 @@ const Experience = () => {
     const expData: ExpType[][] = [
         [
             {
+                date: '06.2020 -',
+                company: 'BNY Mellon',
+                logo: bnyMellon,
+                role: 'Senior Frontend Developer',
+                mainTechnology: 'Angular',
+                description: '',
+            },  
+            {
                 date: '06.2019 - 04.2020',
                 company: 'Talent Alpha Sp. z o.o.',
                 logo: talentAlpha,
@@ -131,7 +140,7 @@ const Experience = () => {
         ],
         [
             {
-                date: '05.2016 - 04-2020',
+                date: '05.2016 - 03.2020',
                 company: t('Grupa Glasso'),
                 logo: glasso,
                 role: 'FullStack Developer',
