@@ -7,7 +7,7 @@ const PagePrint = ({ children, newLineAfter = true }: { children: any; newLineAf
             css={css`
                 display: flex;
                 position: relative;
-                page-break-after: ${newLineAfter ? 'always' : 'never'};
+                page-break-after: ${newLineAfter ? 'always' : 'avoid'};
 
                 hr {
                     margin-bottom: 50px;

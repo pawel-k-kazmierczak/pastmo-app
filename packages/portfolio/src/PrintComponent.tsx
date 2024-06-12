@@ -16,7 +16,7 @@ const PrintComponent = () => {
             </PagePrint>
 
             <PagePrint>
-                <Technology />
+                <Technology  isPrint={true} />
             </PagePrint>
             <PagePrint newLineAfter={false}>
                 <Education />

@@ -9,6 +9,7 @@ import livespace from './assets/experience/livespace.svg';
 import sensortech from './assets/experience/sensortech.png';
 import sygnity from './assets/experience/sygnity.svg';
 import talentAlpha from './assets/experience/talent-alpha.svg';
+import hsbc from './assets/experience/hsbc-logo.svg';
 
 interface ExpType {
     date: string;
@@ -25,7 +26,7 @@ const printPage = (pageData: ExpType[]) =>
             css={css`
                 display: flex;
                 @media print {
-                    page-break-after: always;
+                    page-break-after: avoid;
                 }
             `}
             key={exp.company}
@@ -110,13 +111,25 @@ const Experience = () => {
     const expData: ExpType[][] = [
         [
             {
-                date: '06.2020 -',
+                date: '12.2021 - ',
+                company: 'HSBC',
+                logo: hsbc,
+                role: 'Senior Frontend Developer',
+                mainTechnology: 'Angular, GCP, Jenkins, Balsamiq Wireframes',
+                description: t(
+                    'Tworzenie monorepo w NX, migracja starych aplikacji do nowej technologii, konsultacja wymagań biznesowych i tworzenie designów, tworzenie pipeline`ów za pomocą Jenkinsa'
+                ),
+            },
+            {
+                date: '06.2020 - 11.2021',
                 company: 'BNY Mellon',
                 logo: bnyMellon,
                 role: 'Senior Frontend Developer',
                 mainTechnology: 'Angular',
-                description: '',
-            },  
+                description: t(
+                    'Tworzenie biblioteki dla Aplikacji angularowych, tworzenie aplikacji do wyświetlania Mikrofrondenów, testowanie aplikacji'
+                ),
+            },
             {
                 date: '06.2019 - 04.2020',
                 company: 'Talent Alpha Sp. z o.o.',
@@ -211,7 +224,11 @@ const Experience = () => {
     ));
     const data2 = printPage(expData[1]);
     return (
-        <div>
+        <div
+            css={css`
+                page-break-after: always;
+            `}
+        >
             <h1 className="section-title">{t('Doświadczenie')}</h1>
             <hr />
             {data1}
@@ -220,4 +237,3 @@ const Experience = () => {
 };
 
 export { Experience };
-

@@ -19,7 +19,7 @@ const printPage = (pageData: EduType[]) =>
             css={css`
                 display: flex;
                 @media print {
-                    page-break-after: always;
+                    page-break-after: avoid;
                 }
             `}
             key={exp.faculcy}
@@ -132,7 +132,6 @@ const Education = () => {
 
                 @media only print {
                     margin-top: 40px;
-                    page-break-after: always;
                 }
             `}
         >
@@ -141,7 +140,11 @@ const Education = () => {
     ));
 
     return (
-        <div>
+        <div
+            css={css`
+                page-break-after: always;
+            `}
+        >
             <h1 className="section-title">{t('Edukacja')}</h1>
             <hr />
             {data1}
@@ -150,4 +153,3 @@ const Education = () => {
 };
 
 export { Education };
-

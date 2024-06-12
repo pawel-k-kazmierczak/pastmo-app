@@ -10,6 +10,11 @@ const Header = () => {
     const theme = useContext(ThemeContext);
     const { t, i18n } = useTranslation();
 
+    const dateStart = new Date('01-05-2012');
+    const now = new Date();
+
+    const years = Math.floor((now.getTime() - dateStart.getTime()) / (1000 * 60 * 60 * 24 * 365));
+
     return (
         <header
             className="App-header"
@@ -38,7 +43,7 @@ const Header = () => {
                 `}
             >
                 <h1>{t('mgr inż.')} Paweł Rymsza</h1>
-                <div>Full Stack Developer</div>
+                <div>Senior Frontend Developer</div>
             </div>
             <img
                 src={pr}
@@ -70,16 +75,19 @@ const Header = () => {
                         }
                     `}
                 >
+                    {t('Od ')}
+                    {years}
                     {t(
-                        'Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.'
+                        ' lat zajmuję się wytwarzaniem oprogramowania. Pracowałem przy tworzeniu aplikacjach bankowych,'+
+                        ' systemów CRM/ERP i innych typach projektów, od prostych stron internetowych aż do duże aplikacje biznesowe.'
                     )}
-                </p>
+                {t(' Brałem udział w konsultowaniu wymagań biznesowych i tworzyłem na ich podstawie designy.')}</p>
                 <p>
                     {t(
                         'Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów, które wprowadzam w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych testów w przeglądarce.'
                     )}
                 </p>
-                <p>{t('Pracowałem zarówno samodzielnie jak i w zespołach- maksymalnie kilkudziesięcioosobowych.')}.</p>
+                <p>{t('Pracowałem zarówno samodzielnie jak i w zespołach- maksymalnie kilkudziesięcioosobowych.')}</p>
             </div>
         </header>
     );

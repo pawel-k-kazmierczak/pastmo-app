@@ -20,7 +20,9 @@ import redis from './assets/technology/redis.svg';
 import redux from './assets/technology/redux.svg';
 import symfony from './assets/technology/symfony_black_03.svg';
 import zend from './assets/technology/zf-logo-mark.png';
+import gcp from './assets/technology/Google_Cloud.svg';
 import { StandarSectionMaxWith } from './Page';
+import StarRatings from 'react-star-ratings';
 
 interface TechnologyItem {
     name: string;
@@ -28,10 +30,11 @@ interface TechnologyItem {
     img?: string;
     showChild?: boolean;
     hideText?: boolean;
+    rating?: number;
     children?: TechnologyItem[];
 }
 
-const Technology = () => {
+const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
     const theme = useContext(ThemeContext);
     const { t, i18n } = useTranslation();
 
@@ -41,39 +44,45 @@ const Technology = () => {
             children: [
                 {
                     name: 'PHP',
-                    img: phpIcon
+                    img: phpIcon,
+                    rating: 4,
                 },
-                { name: 'Zend Framework', img: zend },
-                { name: 'Symfony', img: symfony },
-                { name: 'MySQL', img: mysql },
-                { name: 'PostgreSQL', img: postgresql },
-                { name: 'Redis', img: redis },
-                { name: 'Git', img: git },
-                { name: 'Docker', img: docker }
-            ]
+                { name: 'Zend', img: zend, rating: 4 },
+                { name: 'Symfony', img: symfony, rating: 3 },
+                { name: 'MySQL', img: mysql, rating: 4 },
+                { name: 'PostgreSQL', img: postgresql, rating: 4 },
+                { name: 'Redis', img: redis, rating: 3 },
+                { name: 'Git', img: git, rating: 4 },
+                { name: 'Docker', img: docker, rating: 4 },
+                { name: 'GCP', img: gcp, rating: 3 },
+            ],
         },
         {
             name: 'Frontend',
             children: [
                 {
+                    name: 'Angular',
+                    img: angular,
+                    rating: 5,
+                },
+                {
                     name: 'Javascript/Typescript',
-                    img: jsTs
+                    img: jsTs,
+                    rating: 5,
                 },
                 {
                     name: 'React',
-                    img: react
-                },
-                {
-                    name: 'Angular',
-                    img: angular
+                    img: react,
+                    rating: 3,
                 },
                 {
                     name: 'Redux',
-                    img: redux
+                    img: redux,
+                    rating: 3,
                 },
 
-                { name: 'JQuery', img: jquery }
-            ]
+                { name: 'JQuery', img: jquery, rating: 3 },
+            ],
         },
 
         {
@@ -82,13 +91,14 @@ const Technology = () => {
                 {
                     name: 'PHPUnit',
                     img: phpunit,
-                    hideText: true
+                    hideText: true,
+                    rating: 4,
                 },
-                { name: 'Karma', img: karma },
-                { name: 'Jasmine', img: jasmine },
-                { name: 'Cypress', img: cypress }
-            ]
-        }
+                { name: 'Karma', img: karma, rating: 4 },
+                { name: 'Jasmine', img: jasmine, rating: 4 },
+                { name: 'Cypress', img: cypress, rating: 3 },
+            ],
+        },
     ];
 
     const printTechnology = (item: TechnologyItem, key: number) => {
@@ -119,7 +129,7 @@ const Technology = () => {
                             padding: 0px 15px;
                             text-transform: uppercase;
                             font-size: 23px;
-                        `
+                        `,
                     ]}
                 >
                     {item.name}
@@ -131,6 +141,7 @@ const Technology = () => {
                         flex-wrap: wrap;
                         margin-top: 45px;
                         height: 77%;
+                        column-gap: 14px;
 
                         justify-content: space-around;
                     `}
@@ -150,16 +161,25 @@ const Technology = () => {
                 css={css`
                     display: flex;
                     flex-direction: column;
+                    page-break-inside: avoid;
+                    align-items: center;
                 `}
             >
                 <img
                     css={css`
                         margin: 11px;
                         height: 75px;
-                        max-width: calc(100% - 10px);
+                        max-width: calc(100% - 22px);
                     `}
                     src={item.img}
                     title={item.name}
+                />
+                <StarRatings
+                    rating={item.rating}
+                    starRatedColor={isPrint ? 'black' : '#ffd700'}
+                    numberOfStars={5}
+                    name="rating"
+                    starDimension="12px"
                 />
                 {!item.hideText && <span>{item.name}</span>}
             </div>

@@ -26,7 +26,7 @@ const App = () => {
                     <Header />
                 </Page>
                 <Page selector="technology">
-                    <Technology />
+                    <Technology isPrint={false} />
                 </Page>
                 <Page selector="education">
                     <Education />

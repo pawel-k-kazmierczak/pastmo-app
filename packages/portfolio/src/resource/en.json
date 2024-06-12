@@ -1,6 +1,6 @@
 {
     "Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.": "I am a graduate of Master's studies at the Faculty of Electronics of the Wrocław University of Technology.",
-    "Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.": "For 7 years I have been dealing with programming, and mainly creating CRM / ERP systems that are of particular interest to me. Nevertheless, I also participated in the implementation of other types of projects, from simple websites to large business applications.",
+    "Od 7 lat zajmuję się programowaniem, a w głównej mierze tworzeniem systemów CRM/ERP, które szczególnie mnie interesują. Niemniej jednak uczestniczyłem również w realizacji innego typu projektów, od prostych stron internetowych aż do dużych aplikacji biznesowych.": "For a few years I have been dealing with programming, and mainly creating CRM / ERP systems that are of particular interest to me. Nevertheless, I also participated in the implementation of other types of projects, from simple websites to large business applications.",
     "Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów, które wprowadzam w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych testów w przeglądarce.": "I put a lot of emphasis on the quality of the code. To reach it I try to create the optimal number of tests that I introduce in each layer of the application- from methods based on the database to clickable tests in the browser.",
     "Pracowałem zarówno samodzielnie jak i w zespołach- maksymalnie kilkudziesięcioosobowych.": "I worked independently and in teams- up to several dozen people.",
     "O mnie": "About me",
@@ -38,5 +38,8 @@
     "Kierunek informatyka": "IT degree course",
     "Studia inżynierskie": "Engineering studies",
     "Wydział Elektroniki Mikrosystemów i Fotoniki": "Faculty of Microsystem Electronics and Photonics",
-    "Kierunek Elektronika i Telekomunikacja": "Electronics and Telecomunication degree course"
+    "Kierunek Elektronika i Telekomunikacja": "Electronics and Telecomunication degree course",
+    "Tworzenie biblioteki dla Aplikacji angularowych, tworzenie aplikacji do wyświetlania Mikrofrondenów, testowanie aplikacji": "Creating library for Angular applications, reating shell application to load Microfrondends, Testing",
+    "Tworzenie monorepo w NX, migracja starych aplikacji do nowej technologii, konsultacja wymagań biznesowych i tworzenie designów, tworzenie pipeline`ów za pomocą Jenkinsa":
+    "Migration of old applications into modern stack. Making frontend’s monorepo. Consulting requirement with Business, preparing designs. Preparing frontend’s pipeline in Jenkins"
 }
