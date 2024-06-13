@@ -2,27 +2,34 @@
 import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
+import StarRatings from 'react-star-ratings';
 import { ThemeContext } from './App';
-import angular from './assets/technology/angular.svg';
-import cypress from './assets/technology/cypress.svg';
-import docker from './assets/technology/docker-logo-svg-vector.svg';
-import git from './assets/technology/git.svg';
-import jasmine from './assets/technology/jasmine.svg';
-import jquery from './assets/technology/jquery-icon.svg';
-import jsTs from './assets/technology/js-ts.svg';
-import karma from './assets/technology/karma.svg';
-import mysql from './assets/technology/mysql.svg';
+import { StandarSectionMaxWith } from './Page';
+import gcp from './assets/technology/Google_Cloud.svg';
 import phpIcon from './assets/technology/PHP-logo.svg';
 import phpunit from './assets/technology/PHPUnit_Logo.svg';
 import postgresql from './assets/technology/Postgresql_elephant.svg';
 import react from './assets/technology/React.svg';
+import angular from './assets/technology/angular.svg';
+import angularMaterial from './assets/technology/angular-material-logo.svg';
+import agGrid from './assets/technology/logo-bright-theme-black-writing.svg';
+import cypress from './assets/technology/cypress.svg';
+import docker from './assets/technology/docker-logo-svg-vector.svg';
+import git from './assets/technology/git.svg';
+import jasmine from './assets/technology/jasmine.svg';
+import java from './assets/technology/java.svg';
+import jenkins from './assets/technology/jenkins.svg';
+import jquery from './assets/technology/jquery-icon.svg';
+import jsTs from './assets/technology/js-ts.svg';
+import karma from './assets/technology/karma.svg';
+import mysql from './assets/technology/mysql.svg';
+import nx from './assets/technology/nx.svg';
+import python from './assets/technology/python-logo-only.svg';
 import redis from './assets/technology/redis.svg';
 import redux from './assets/technology/redux.svg';
+import spring from './assets/technology/spring-icon.svg';
 import symfony from './assets/technology/symfony_black_03.svg';
 import zend from './assets/technology/zf-logo-mark.png';
-import gcp from './assets/technology/Google_Cloud.svg';
-import { StandarSectionMaxWith } from './Page';
-import StarRatings from 'react-star-ratings';
 
 interface TechnologyItem {
     name: string;
@@ -36,67 +43,53 @@ interface TechnologyItem {
 
 const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
     const theme = useContext(ThemeContext);
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
 
     const technologies: TechnologyItem[] = [
         {
-            name: 'Backend',
-            children: [
-                {
-                    name: 'PHP',
-                    img: phpIcon,
-                    rating: 4,
-                },
-                { name: 'Zend', img: zend, rating: 4 },
-                { name: 'Symfony', img: symfony, rating: 3 },
-                { name: 'MySQL', img: mysql, rating: 4 },
-                { name: 'PostgreSQL', img: postgresql, rating: 4 },
-                { name: 'Redis', img: redis, rating: 3 },
-                { name: 'Git', img: git, rating: 4 },
-                { name: 'Docker', img: docker, rating: 4 },
-                { name: 'GCP', img: gcp, rating: 3 },
-            ],
-        },
-        {
             name: 'Frontend',
             children: [
-                {
-                    name: 'Angular',
-                    img: angular,
-                    rating: 5,
-                },
-                {
-                    name: 'Javascript/Typescript',
-                    img: jsTs,
-                    rating: 5,
-                },
-                {
-                    name: 'React',
-                    img: react,
-                    rating: 3,
-                },
-                {
-                    name: 'Redux',
-                    img: redux,
-                    rating: 3,
-                },
+                { name: 'Angular', img: angular, rating: 5 },
+                { name: 'Angular Material', img: angularMaterial, rating: 5 },
+                { name: 'Ag Grid', img: agGrid, rating: 4, hideText: true },
+                { name: 'Javascript/Typescript', img: jsTs, rating: 5 },
+                { name: 'React', img: react, rating: 3 },
+                { name: 'Redux', img: redux, rating: 3 },
 
                 { name: 'JQuery', img: jquery, rating: 3 },
             ],
         },
-
+        {
+            name: 'Backend',
+            children: [
+                { name: 'PHP', img: phpIcon, rating: 4 },
+                { name: 'Zend Framework', img: zend, rating: 4 },
+                { name: 'Symfony', img: symfony, rating: 3 },
+                { name: 'Java', img: java, rating: 2 },
+                { name: 'Spring', img: spring, rating: 1 },
+                { name: 'Python', img: python, rating: 2 },
+                { name: 'MySQL', img: mysql, rating: 4 },
+                { name: 'PostgreSQL', img: postgresql, rating: 4 },
+                { name: 'Redis', img: redis, rating: 2 },
+            ],
+        },
+        {
+            name: t('Narzędzia'),
+            children: [
+                { name: 'Git', img: git, rating: 4 },
+                { name: 'Docker', img: docker, rating: 4 },
+                { name: 'NX', img: nx, rating: 3 },
+                { name: 'GCP', img: gcp, rating: 2 },
+                { name: 'Jenkins', img: jenkins, rating: 2 },
+            ],
+        },
         {
             name: t('Testy'),
             children: [
-                {
-                    name: 'PHPUnit',
-                    img: phpunit,
-                    hideText: true,
-                    rating: 4,
-                },
                 { name: 'Karma', img: karma, rating: 4 },
                 { name: 'Jasmine', img: jasmine, rating: 4 },
                 { name: 'Cypress', img: cypress, rating: 3 },
+                { name: 'PHPUnit', img: phpunit, hideText: true, rating: 4 },
             ],
         },
     ];
@@ -117,7 +110,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     -webkit-box-shadow: 0px 0px 6px -1px black;
                     box-shadow: 0px 0px 6px -1px black;
 
-                    @media print{
+                    @media print {
                         -moz-box-shadow: none;
                         -webkit-box-shadow: none;
                         box-shadow: none;
@@ -149,7 +142,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                         flex-wrap: wrap;
                         margin-top: 45px;
                         height: 77%;
-                        column-gap: 14px;
+                        column-gap: 24px;
 
                         justify-content: space-around;
                     `}
@@ -177,7 +170,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     css={css`
                         margin: 11px;
                         height: 75px;
-                        max-width: calc(100% - 22px);
+                        max-width: 170px;
                     `}
                     src={item.img}
                     title={item.name}
@@ -228,10 +221,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     justify-content: space-around;
                     align-items: stretch !important;
                     text-align: center;
-
-
                     flex-direction: column;
-
                 `}
             >
                 {techItems}
