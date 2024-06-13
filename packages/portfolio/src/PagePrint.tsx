@@ -15,9 +15,13 @@ const PagePrint = ({ children, newLineAfter = true }: { children: any; newLineAf
 
                 & > * {
                     width: 100%;
-                    padding: 20px 50px;
+                    padding: 0px 50px;
                     margin: 0 auto;
                     min-height: ${newLineAfter ? 'calc(100vh - 70px)' : 'none'};
+                }
+
+                h1{
+                    margin-top: 0;
                 }
             `}
         >

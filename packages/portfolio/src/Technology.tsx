@@ -117,6 +117,14 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     -webkit-box-shadow: 0px 0px 6px -1px black;
                     box-shadow: 0px 0px 6px -1px black;
 
+                    @media print{
+                        -moz-box-shadow: none;
+                        -webkit-box-shadow: none;
+                        box-shadow: none;
+                    }
+
+                    page-break-inside: avoid;
+
                     @media (max-width: 700px) {
                         padding: 20px;
                     }
@@ -221,9 +229,9 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     align-items: stretch !important;
                     text-align: center;
 
-                    @media (max-width: 700px) {
-                        flex-direction: column;
-                    }
+
+                    flex-direction: column;
+
                 `}
             >
                 {techItems}
