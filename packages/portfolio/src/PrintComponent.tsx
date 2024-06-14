@@ -24,7 +24,7 @@ const PrintComponent = () => {
             <PagePrint newLineAfter={false}>
                 <Experience />
             </PagePrint>
-            <PagePrint newLineAfter={false}>
+            <PagePrint newLineAfter={true}>
                 <Projects mode={DisplayMode.Print} />
             </PagePrint>
             <PagePrint newLineAfter={false}>

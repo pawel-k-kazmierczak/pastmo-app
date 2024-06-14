@@ -12,16 +12,21 @@ import creminiZlecenia from './assets/projects/cremini-zleceniab.png';
 import podejmijdecyzje3 from './assets/projects/podejmijdecyzje-opis.png';
 import podejmijdecyzje2 from './assets/projects/podejmijdecyzje-z wynikiem.png';
 import podejmijdecyzje from './assets/projects/podejmijdecyzje.png';
+import robocker1 from './assets/projects/robocker1.png';
+import robocker2 from './assets/projects/robocker2.png';
+import portfolio from './assets/projects/portfolio.png';
 import { DisplayMode } from './DisplayMode';
 
 interface ProjectType {
     imgs: string[];
     name: string;
+    descritpion: string;
+    developmentDates: string;
     technology: string;
     repoLink?: string;
-    demoLink: string;
-    login: string;
-    password: string;
+    demoLinks: string[];
+    login?: string;
+    password?: string;
 }
 
 const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
@@ -29,32 +34,63 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const { t, i18n } = useTranslation();
 
     const projectsData: ProjectType[] = [
+
+        {
+            name: 'Robocker',
+            descritpion: t('Gra mająca na celu ułatwienie nauki programowania.'),
+            developmentDates: '2021-',
+            technology: 'WebGl, BabylonJS, Java, Spring Boot',
+            imgs: [robocker1, robocker2],
+            repoLink: 'https://github.com/robocker/game',
+            demoLinks: ['https://www.youtube.com/@RobockerEN', 'https://www.youtube.com/@RobockerPL'],
+        },
+        {
+            name: 'Portfolio',
+            descritpion: t('CV w formie strony internetowej.'),
+            developmentDates: '2020-',
+            technology: 'React',
+            imgs: [portfolio],
+            repoLink: 'https://bitbucket.org/pastmo/pastmo-app/src/master/packages/portfolio/',
+            demoLinks: ['http://pr.pastmo.pl/'],
+        },
         {
             name: t('Podejmij Decyzje'),
+            descritpion: t('Jeden z modułów Cremini, funkcjonujący również jako osobna aplikacja.'),
+            developmentDates: '2018',
             technology: 'PHP, Zend3, JQuery',
             imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
             repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
-            demoLink: 'http://podejmijdecyzje.pastmo.pl/',
+            demoLinks: ['http://podejmijdecyzje.pastmo.pl/'],
             login: 'test@pastmo.pl',
-            password: 'testoweKonto654!'
+            password: 'testoweKonto654!',
         },
-
         {
             name: 'Cremini',
+            descritpion: t('System CRM'),
+            developmentDates: '2017',
             technology: 'PHP, Zend3, JQuery',
             imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
             repoLink: 'https://bitbucket.org/pastmo/cremini',
-            demoLink: 'http://cremini.pastmo.pl/',
+            demoLinks: ['http://cremini.pastmo.pl/'],
             login: 'test@pastmo.pl',
-            password: 'testoweKonto76!'
-        }
+            password: 'testoweKonto76!',
+        },
     ];
 
-    const projects = projectsData.map(data => {
-        const images = data.imgs.map(img => ({
+    const projects = projectsData.map((data) => {
+        const images = data.imgs.map((img) => ({
             original: img,
-            thumbnail: img
+            thumbnail: img,
         }));
+
+        const links = data.demoLinks.map((link: string) => {
+            return (
+                <a href={link} target="_blank">
+                    {' '}
+                    {link}
+                </a>
+            );
+        });
 
         return (
             <div>
@@ -65,40 +101,24 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                             display: flex;
                             flex-direction: column;
 
-                            margin-top: 120px;
+                            margin-top: 70px;
+                            padding: 10px;
 
-                            &:first-of-type {
-                                margin-bottom: 100px;
-                            }
+                            -moz-box-shadow: 0px 0px 6px -1px black;
+                            -webkit-box-shadow: 0px 0px 6px -1px black;
+                            box-shadow: 0px 0px 6px -1px black;
                         `}
                     >
-                        {' '}
-                        <div
+                        <span
                             css={css`
-                                margin-bottom: 30px;
-                                display: flex;
-                                justify-content: center;
+                                text-align: center;
+                                padding: 0px 15px;
+                                text-transform: uppercase;
+                                font-size: 23px;
                             `}
                         >
-                            {' '}
-                            <span>
-                                <a href={data.demoLink} target="_blank">
-                                    {' '}
-                                    {data.demoLink}
-                                </a>
-                                <small
-                                    css={css`
-                                        font-size: 12px;
-                                    `}
-                                >
-                                    ({t('Konto demo')}: login: {data.login} {t('hasło')}: {data.password})
-                                </small>
-                                <a href={data.repoLink} target="_blank">
-                                    {' '}
-                                    {t('Repozytorium')}
-                                </a>
-                            </span>{' '}
-                        </div>{' '}
+                            {data.name}
+                        </span>
                         <div
                             css={css`
                                 @media (min-width: 1200px) {
@@ -125,6 +145,59 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                                 <ImageGallery items={images} showThumbnails={false} />{' '}
                             </div>
                         </div>{' '}
+                        <div
+                            css={css`
+                            display: flex;
+                            flex-direction: column;
+                            margin-bottom: 30px;
+
+                            .project-row {
+                                display: flex;
+
+                                .label {
+                                    flex: 0.3;
+                                }
+
+                                .value {
+                                    flex: 0.7;
+                                }
+                            }
+                            `}
+                        >
+                            {' '}
+                            <div className="project-row">
+                                <div className="label">{t('Opis')}:</div>
+                                <div className="value">{data.descritpion}</div>
+                            </div>
+                            <div className="project-row">
+                                <div className="label">{t('Lata aktywności')}:</div>
+                                <div className="value">{data.developmentDates}</div>
+                            </div>
+                            <div className="project-row">
+                                <div className="label">{t('Repozytorium')}:</div>
+                                <div className="value">
+                                    <a href={data.repoLink} target="_blank">
+                                        {data.repoLink}
+                                    </a>
+                                </div>
+                            </div>
+                            <div className="project-row">
+                                <div className="label">URL:</div>
+                                <div className="value">{links}</div>
+                            </div>
+                            {data.login && (
+                                <div className="project-row">
+                                    <div className="label">Login:</div>
+                                    <div className="value">{data.login}</div>
+                                </div>
+                            )}
+                            {data.password && (
+                                <div className="project-row">
+                                    <div className="label">{t('Hasło')}:</div>
+                                    <div className="value">{data.password}</div>
+                                </div>
+                            )}
+                        </div>{' '}
                     </div>
                 ) : (
                     <div
@@ -149,6 +222,14 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     >
                         <h4>{data.name}</h4>
                         <div className="project-row">
+                            <div className="label">{t('Opis')}:</div>
+                            <div className="value">{data.descritpion}</div>
+                        </div>
+                        <div className="project-row">
+                            <div className="label">{t('Lata aktywności')}:</div>
+                            <div className="value">{data.developmentDates}</div>
+                        </div>
+                        <div className="project-row">
                             <div className="label">{t('Repozytorium')}:</div>
                             <div className="value">
                                 <a href={data.repoLink} target="_blank">
@@ -157,21 +238,21 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                             </div>
                         </div>
                         <div className="project-row">
-                            <div className="label">Demo:</div>
-                            <div className="value">
-                                <a href={data.demoLink} target="_blank">
-                                    {data.demoLink}
-                                </a>
+                            <div className="label">URL:</div>
+                            <div className="value">{links}</div>
+                        </div>
+                        {data.login && (
+                            <div className="project-row">
+                                <div className="label">Login:</div>
+                                <div className="value">{data.login}</div>
                             </div>
-                        </div>
-                        <div className="project-row">
-                            <div className="label">Login:</div>
-                            <div className="value">{data.login}</div>
-                        </div>
-                        <div className="project-row">
-                            <div className="label">{t('Hasło')}:</div>
-                            <div className="value">{data.password}</div>
-                        </div>
+                        )}
+                        {data.password && (
+                            <div className="project-row">
+                                <div className="label">{t('Hasło')}:</div>
+                                <div className="value">{data.password}</div>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>
