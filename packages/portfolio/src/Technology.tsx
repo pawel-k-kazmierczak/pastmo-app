@@ -25,6 +25,7 @@ import karma from './assets/technology/karma.svg';
 import mysql from './assets/technology/mysql.svg';
 import nx from './assets/technology/nx.svg';
 import python from './assets/technology/python-logo-only.svg';
+import node from './assets/technology/nodejs.svg';
 import redis from './assets/technology/redis.svg';
 import redux from './assets/technology/redux.svg';
 import spring from './assets/technology/spring-icon.svg';
@@ -65,6 +66,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'PHP', img: phpIcon, rating: 4 },
                 { name: 'Zend Framework', img: zend, rating: 4 },
                 { name: 'Symfony', img: symfony, rating: 3 },
+                { name: 'NodeJs', img: node, rating: 3, hideText: true },
                 { name: 'Java', img: java, rating: 2 },
                 { name: 'Spring', img: spring, rating: 1 },
                 { name: 'Python', img: python, rating: 2 },
