@@ -101,43 +101,26 @@ const printPage = (pageData: EduType[]) =>
 const Education = () => {
     const { t, i18n } = useTranslation();
 
-    const expData: EduType[][] = [
-        [
-            {
-                date: '2012 - 2013',
-                company: t('Politechnika Wrocławska'),
-                logo: pwr,
-                faculcy: 'weka',
-                degree: t('Studia magisterskie'),
-                description: t('Wydział Elektroniki'),
-                degreCourse: t('Kierunek informatyka'),
-            },
-            {
-                date: '2007 - 2012',
-                company: t('Politechnika Wrocławska'),
-                logo: pwr,
-                faculcy: 'wemif',
-                degree: t('Studia inżynierskie'),
-                description: t('Wydział Elektroniki Mikrosystemów i Fotoniki'),
-                degreCourse: t('Kierunek Elektronika i Telekomunikacja'),
-            },
-        ],
+    const expData: EduType[] = [
+        {
+            date: '2012 - 2013',
+            company: t('Politechnika Wrocławska'),
+            logo: pwr,
+            faculcy: 'weka',
+            degree: t('Studia magisterskie'),
+            description: t('Wydział Elektroniki'),
+            degreCourse: t('Kierunek informatyka'),
+        },
+        {
+            date: '2007 - 2012',
+            company: t('Politechnika Wrocławska'),
+            logo: pwr,
+            faculcy: 'wemif',
+            degree: t('Studia inżynierskie'),
+            description: t('Wydział Elektroniki Mikrosystemów i Fotoniki'),
+            degreCourse: t('Kierunek Elektronika i Telekomunikacja'),
+        },
     ];
-
-    const data1 = expData.map((page) => (
-        <div
-            css={css`
-                display: flex;
-                flex-direction: column;
-
-                @media only print {
-                    margin-top: 40px;
-                }
-            `}
-        >
-            {printPage(page)}
-        </div>
-    ));
 
     return (
         <div
@@ -147,7 +130,18 @@ const Education = () => {
         >
             <h1 className="section-title">{t('Edukacja')}</h1>
             <hr />
-            {data1}
+            <div
+                css={css`
+                    display: flex;
+                    flex-direction: column;
+
+                    @media only print {
+                        margin-top: 40px;
+                    }
+                `}
+            >
+                {printPage(expData)}
+            </div>
         </div>
     );
 };

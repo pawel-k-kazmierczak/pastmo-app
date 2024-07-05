@@ -34,7 +34,6 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const { t, i18n } = useTranslation();
 
     const projectsData: ProjectType[] = [
-
         {
             name: 'Robocker',
             descritpion: t('Gra mająca na celu ułatwienie nauki programowania.'),
@@ -85,7 +84,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
 
         const links = data.demoLinks.map((link: string) => {
             return (
-                <a href={link} target="_blank">
+                <a href={link} target="_blank" key={link}>
                     {' '}
                     {link}
                 </a>
@@ -93,10 +92,10 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         });
 
         return (
-            <div>
+            <div key={data.name}>
                 {!isPrinting ? (
                     <div
-                        key={data.name}
+
                         css={css`
                             display: flex;
                             flex-direction: column;
@@ -147,21 +146,21 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         </div>{' '}
                         <div
                             css={css`
-                            display: flex;
-                            flex-direction: column;
-                            margin-bottom: 30px;
-
-                            .project-row {
                                 display: flex;
+                                flex-direction: column;
+                                margin-bottom: 30px;
 
-                                .label {
-                                    flex: 0.3;
-                                }
+                                .project-row {
+                                    display: flex;
 
-                                .value {
-                                    flex: 0.7;
+                                    .label {
+                                        flex: 0.3;
+                                    }
+
+                                    .value {
+                                        flex: 0.7;
+                                    }
                                 }
-                            }
                             `}
                         >
                             {' '}
@@ -201,7 +200,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     </div>
                 ) : (
                     <div
-                        key={data.name}
+
                         css={css`
                             display: flex;
                             flex-direction: column;

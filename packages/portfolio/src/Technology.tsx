@@ -30,6 +30,7 @@ import redis from './assets/technology/redis.svg';
 import redux from './assets/technology/redux.svg';
 import spring from './assets/technology/spring-icon.svg';
 import symfony from './assets/technology/symfony_black_03.svg';
+import jest from './assets/technology/jest-logo-svg-vector.svg';
 import zend from './assets/technology/zf-logo-mark.png';
 
 interface TechnologyItem {
@@ -54,7 +55,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'Angular Material', img: angularMaterial, rating: 5 },
                 { name: 'Ag Grid', img: agGrid, rating: 4, hideText: true },
                 { name: 'Javascript/Typescript', img: jsTs, rating: 5 },
-                { name: 'React', img: react, rating: 3 },
+                { name: 'React', img: react, rating: 4 },
                 { name: 'Redux', img: redux, rating: 3 },
 
                 { name: 'JQuery', img: jquery, rating: 3 },
@@ -88,6 +89,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
         {
             name: t('Testy'),
             children: [
+                { name: 'Jest', img: jest, rating: 4 },
                 { name: 'Karma', img: karma, rating: 4 },
                 { name: 'Jasmine', img: jasmine, rating: 4 },
                 { name: 'Cypress', img: cypress, rating: 3 },

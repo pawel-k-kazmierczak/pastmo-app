@@ -1,16 +1,19 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
 import { useTranslation } from 'react-i18next';
-import linkedinIcon from './assets/contact/Linkedin_icon.svg';
+import { useSearchParams } from 'react-router-dom';
 import { DisplayMode } from './DisplayMode';
+import linkedinIcon from './assets/contact/Linkedin_icon.svg';
 
 const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
 
     const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
     const email = 'pr@pastmo.pl';
-
+    const [searchParams, setSearchParams] = useSearchParams();
     const { t, i18n } = useTranslation();
+
+    const phone = searchParams.get('phone');
 
     return (
         <div
@@ -56,6 +59,12 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                             {' '}
                             Email: <a href={'mailto:' + email}>{email}</a>
                         </div>
+                        {phone && (
+                            <div>
+                                {' '}
+                                {t('Tel.')}: +48 {phone}
+                            </div>
+                        )}
                     </div>
                 </div>
             ) : (
@@ -78,6 +87,12 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         }
                     `}
                 >
+                    {phone && (
+                        <div className="project-row">
+                            <div className="label">{t('Tel.')}:</div>
+                            <div className="value"> +48 {phone}</div>
+                        </div>
+                    )}
                     <div className="project-row">
                         <div className="label">Email:</div>
                         <div className="value">
@@ -98,4 +113,3 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     );
 };
 export { Contact };
-

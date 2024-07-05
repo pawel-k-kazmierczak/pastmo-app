@@ -207,8 +207,9 @@ const Experience = () => {
         ],
     ];
 
-    const data1 = expData.map((page) => (
+    const data1 = expData.map((page, index) => (
         <div
+            key={index}
             css={css`
                 display: flex;
                 flex-direction: column;
@@ -222,7 +223,7 @@ const Experience = () => {
             {printPage(page)}
         </div>
     ));
-    const data2 = printPage(expData[1]);
+
     return (
         <div
             css={css`

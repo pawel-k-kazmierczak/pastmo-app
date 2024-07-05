@@ -12,6 +12,7 @@ import { Page } from './Page';
 import { Projects } from './Projects';
 import { COLORS } from './Style';
 import { Technology } from './Technology';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 export const ThemeContext = createContext(COLORS.dark);
 
@@ -20,27 +21,36 @@ const App = () => {
 
     return (
         <ThemeContext.Provider value={theme}>
-            <div className="App">
-                <Menu setTheme={setTheme} />
-                <Page selector="header" marginBottom="70px">
-                    <Header />
-                </Page>
-                <Page selector="technology">
-                    <Technology isPrint={false} />
-                </Page>
-                <Page selector="education">
-                    <Education />
-                </Page>
-                <Page selector="experience">
-                    <Experience />
-                </Page>
-                <Page selector="projects">
-                    <Projects />
-                </Page>
-                <Page selector="contact">
-                    <Contact />
-                </Page>
-            </div>
+            <BrowserRouter>
+                <Routes>
+                    <Route
+                        path="/"
+                        element={
+                            <div className="App">
+                                <Menu setTheme={setTheme} />
+                                <Page selector="header" marginBottom="70px">
+                                    <Header />
+                                </Page>
+                                <Page selector="technology">
+                                    <Technology isPrint={false} />
+                                </Page>
+                                <Page selector="education">
+                                    <Education />
+                                </Page>
+                                <Page selector="experience">
+                                    <Experience />
+                                </Page>
+                                <Page selector="projects">
+                                    <Projects />
+                                </Page>
+                                <Page selector="contact">
+                                    <Contact />
+                                </Page>
+                            </div>
+                        }
+                    ></Route>
+                </Routes>
+            </BrowserRouter>
         </ThemeContext.Provider>
     );
 };
