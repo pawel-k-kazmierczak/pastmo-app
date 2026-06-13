@@ -32,11 +32,16 @@ import spring from './assets/technology/spring-icon.svg';
 import symfony from './assets/technology/symfony_black_03.svg';
 import jest from './assets/technology/jest-logo-svg-vector.svg';
 import zend from './assets/technology/zf-logo-mark.png';
+import openApi from './assets/technology/openai-svgrepo-com.svg';
+import polish from './assets/technology/polish.svg';
+import english from './assets/technology/english.svg';
+import german from './assets/technology/german.svg';
 
 interface TechnologyItem {
     name: string;
     link?: string;
     img?: string;
+    imgBorder?: boolean;
     showChild?: boolean;
     hideText?: boolean;
     rating?: number;
@@ -71,6 +76,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'Java', img: java, rating: 2 },
                 { name: 'Spring', img: spring, rating: 1 },
                 { name: 'Python', img: python, rating: 2 },
+                { name: 'OpenAI Python API lib', img: openApi, rating: 3 },
                 { name: 'MySQL', img: mysql, rating: 4 },
                 { name: 'PostgreSQL', img: postgresql, rating: 4 },
                 { name: 'Redis', img: redis, rating: 2 },
@@ -94,6 +100,14 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'Jasmine', img: jasmine, rating: 4 },
                 { name: 'Cypress', img: cypress, rating: 3 },
                 { name: 'PHPUnit', img: phpunit, hideText: true, rating: 4 },
+            ],
+        },
+        {
+            name: t('Języki'),
+            children: [
+                { name: t('Polski'), img: polish, rating: 5, imgBorder: true },
+                { name: t('Angielski'), img: english, rating: 4 },
+                { name: t('Niemiecki'), img: german, rating: 1 },
             ],
         },
     ];
@@ -175,6 +189,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                         margin: 11px;
                         height: 75px;
                         max-width: 170px;
+                        ${item.imgBorder ? 'border: 1px solid rgba(0, 0, 0, 0.2);' : ''}
                     `}
                     src={item.img}
                     title={item.name}
@@ -210,7 +225,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     margin-right: auto;
                 `}
             >
-                {t('Technologie')}
+                {t('Technologie/Umiejętności')}
             </h1>
             <hr
                 css={css`

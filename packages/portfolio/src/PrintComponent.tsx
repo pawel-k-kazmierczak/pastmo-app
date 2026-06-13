@@ -7,6 +7,7 @@ import { Header } from './Header';
 import { PagePrint } from './PagePrint';
 import { Projects } from './Projects';
 import { Technology } from './Technology';
+import { Certificates } from './Certificates';
 
 const PrintComponent = () => {
     return (
@@ -16,7 +17,7 @@ const PrintComponent = () => {
             </PagePrint>
 
             <PagePrint>
-                <Technology  isPrint={true} />
+                <Technology isPrint={true} />
             </PagePrint>
             <PagePrint newLineAfter={false}>
                 <Education />
@@ -25,7 +26,7 @@ const PrintComponent = () => {
                 <Experience />
             </PagePrint>
             <PagePrint newLineAfter={true}>
-                <Projects mode={DisplayMode.Print} />
+                <Certificates mode={DisplayMode.Print} />
             </PagePrint>
             <PagePrint newLineAfter={false}>
                 <Contact mode={DisplayMode.Print} />
@@ -35,4 +36,3 @@ const PrintComponent = () => {
 };
 
 export { PrintComponent };
-

@@ -25,6 +25,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const projects = useRef(null);
     const technology = useRef(null);
     const experience = useRef(null);
+    const certificates = useRef(null);
     const contact = useRef(null);
     const printRef = useRef(null);
 
@@ -109,7 +110,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                         {t('O mnie')}
                     </a>
                     <a ref={technology} href="#technology" onClick={() => scrollToRef(technology)}>
-                        {t('Technologie')}
+                        {t('Umiejętności')}
                     </a>
                     <a ref={education} href="#education" onClick={() => scrollToRef(education)}>
                         {t('Edukacja')}
@@ -117,8 +118,8 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     <a ref={experience} href="#experience" onClick={() => scrollToRef(experience)}>
                         {t('Doświadczenie')}
                     </a>
-                    <a ref={projects} href="#projects" onClick={() => scrollToRef(projects)}>
-                        {t('Przykładowe Projekty')}
+                    <a ref={certificates} href="#certificates" onClick={() => scrollToRef(certificates)}>
+                        {t('Certyfikaty')}
                     </a>
                     <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
                         {t('Kontakt')}
@@ -201,7 +202,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                                 @media (min-width: ${smartMenu}px) {
                                     display: none;
                                 }
-                            `
+                            `,
                         ]}
                         onClick={() => {
                             setExpanded(false);
@@ -229,4 +230,3 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
 };
 
 export { Menu };
-

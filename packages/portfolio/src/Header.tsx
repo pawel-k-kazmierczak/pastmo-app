@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { ThemeContext } from './App';
 import pr from './assets/pr2020.jpg';
 
-
 const Header = () => {
     const theme = useContext(ThemeContext);
     const { t, i18n } = useTranslation();
@@ -66,7 +65,9 @@ const Header = () => {
                 `}
             >
                 <p>
-                    {t('Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.')}{' '}
+                    {t(
+                        'Jestem absolwentem studiów magisterskich na wydziale Elektroniki Politechniki Wrocławskiej.',
+                    )}{' '}
                 </p>
                 <p
                     css={css`
@@ -78,20 +79,24 @@ const Header = () => {
                     {t('Od ')}
                     {years}
                     {t(
-                        ' lat zajmuję się wytwarzaniem oprogramowania. Pracowałem przy tworzeniu aplikacjach bankowych,'+
-                        ' systemów CRM/ERP i innych typach projektów, od prostych stron internetowych aż do duże aplikacje biznesowe.'
+                        ' lat zajmuję się wytwarzaniem oprogramowania. Pracowałem przy tworzeniu aplikacjach bankowych,' +
+                            ' systemów CRM/ERP i innych typach projektów, od prostych stron internetowych aż do duże aplikacje biznesowe.',
                     )}
-                {t(' Brałem udział w konsultowaniu wymagań biznesowych i tworzyłem na ich podstawie designy.')}</p>
+                    {t(' Brałem udział w konsultowaniu wymagań biznesowych i tworzyłem na ich podstawie designy.')}
+                </p>
                 <p>
                     {t(
-                        'Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów, które wprowadzam w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych testów w przeglądarce.'
+                        'Staram się kłaść duży nacisk na jakość kodu w czym pomaga mi tworzenie optymalnej ilości testów, które wprowadzam w każdej warstwie aplikacji- od metod działających na bazie danych do klikalnych testów w przeglądarce.',
                     )}
                 </p>
-                <p>{t('Pracowałem zarówno samodzielnie jak i w zespołach- maksymalnie kilkudziesięcioosobowych.')}</p>
+                <p>
+                    {t(
+                        'Lubię pracować z ludźmi, zarówno z Biznesem (umawianie wymagań, konsultacje designów) jak i z innymi inżynierami (code review, pair programming, mentoring). Lubię inspirować innych i sprawia mi dużo satysfakcji kiedy widzę rozwój u osób, którym pomagam.',
+                    )}
+                </p>
             </div>
         </header>
     );
 };
 
 export { Header };
-

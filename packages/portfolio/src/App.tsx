@@ -9,10 +9,10 @@ import { Experience } from './Experience';
 import { Header } from './Header';
 import { Menu } from './Menu';
 import { Page } from './Page';
-import { Projects } from './Projects';
 import { COLORS } from './Style';
 import { Technology } from './Technology';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Certificates } from './Certificates';
 
 export const ThemeContext = createContext(COLORS.dark);
 
@@ -40,8 +40,8 @@ const App = () => {
                                 <Page selector="experience">
                                     <Experience />
                                 </Page>
-                                <Page selector="projects">
-                                    <Projects />
+                                <Page selector="certificates">
+                                    <Certificates />
                                 </Page>
                                 <Page selector="contact">
                                     <Contact />
