@@ -32,6 +32,8 @@ import spring from './assets/technology/spring-icon.svg';
 import symfony from './assets/technology/symfony_black_03.svg';
 import jest from './assets/technology/jest-logo-svg-vector.svg';
 import zend from './assets/technology/zf-logo-mark.png';
+import cursor from './assets/technology/cursor.svg';
+import copilot from './assets/technology/github_copilot-icon.svg';
 import openApi from './assets/technology/openai-svgrepo-com.svg';
 import polish from './assets/technology/polish.svg';
 import english from './assets/technology/english.svg';
@@ -88,6 +90,8 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'Git', img: git, rating: 4 },
                 { name: 'Docker', img: docker, rating: 4 },
                 { name: 'NX', img: nx, rating: 3 },
+                { name: 'Cursor', img: cursor, rating: 3 },
+                { name: 'Github Copilot', img: copilot, rating: 3 },
                 { name: 'GCP', img: gcp, rating: 2 },
                 { name: 'Jenkins', img: jenkins, rating: 2 },
             ],
