@@ -9,6 +9,7 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
 
     const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
+    const portfolio = 'http://pr.pastmo.pl';
     const email = 'pr@pastmo.pl';
     const [searchParams, setSearchParams] = useSearchParams();
     const { t, i18n } = useTranslation();
@@ -104,6 +105,14 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         <div className="value">
                             <a href={linkedin} target="_blank">
                                 {linkedin}
+                            </a>
+                        </div>
+                    </div>
+                    <div className="project-row">
+                        <div className="label">Portfolio:</div>
+                        <div className="value">
+                            <a href={portfolio} target="_blank">
+                                {portfolio}
                             </a>
                         </div>
                     </div>
