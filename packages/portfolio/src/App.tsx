@@ -13,6 +13,7 @@ import { COLORS } from './Style';
 import { Technology } from './Technology';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Certificates } from './Certificates';
+import { Projects } from './Projects';
 
 export const ThemeContext = createContext(COLORS.dark);
 
@@ -42,6 +43,9 @@ const App = () => {
                                 </Page>
                                 <Page selector="certificates">
                                     <Certificates />
+                                </Page>
+                                <Page selector="projects">
+                                    <Projects />
                                 </Page>
                                 <Page selector="contact">
                                     <Contact />

@@ -28,6 +28,9 @@ const PrintComponent = () => {
             <PagePrint newLineAfter={true}>
                 <Certificates mode={DisplayMode.Print} />
             </PagePrint>
+            <PagePrint newLineAfter={true}>
+                <Projects mode={DisplayMode.Print} />
+            </PagePrint>
             <PagePrint newLineAfter={false}>
                 <Contact mode={DisplayMode.Print} />
             </PagePrint>

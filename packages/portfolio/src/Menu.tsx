@@ -121,6 +121,9 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     <a ref={certificates} href="#certificates" onClick={() => scrollToRef(certificates)}>
                         {t('Certyfikaty')}
                     </a>
+                    <a ref={projects} href="#projects" onClick={() => scrollToRef(projects)}>
+                        {t('Projekty')}
+                    </a>
                     <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
                         {t('Kontakt')}
                     </a>

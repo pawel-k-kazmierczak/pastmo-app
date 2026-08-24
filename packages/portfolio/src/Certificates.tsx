@@ -6,6 +6,8 @@ import ImageGallery from 'react-image-gallery';
 import llm from './assets/certificates/llm.png';
 import dwthon from './assets/certificates/dwothon-2026.png';
 import agenticAI from './assets/certificates/agentic-ai.png';
+import dwthonMemory from './assets/certificates/dwthon-memory.png';
+import dwthonTools from './assets/certificates/dwthon-tools.png';
 import { DisplayMode } from './DisplayMode';
 
 interface ProjectType {
@@ -20,6 +22,22 @@ const Certificates = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => 
     const { t, i18n } = useTranslation();
 
     const CertificatesData: ProjectType[] = [
+        {
+            name: 'DWthon | Software 3.0 (Agent Tools)',
+            description: t(
+                'Projektowanie godnych zaufania agentów AI wykraczających poza podpowiedzi i demonstracje MCP.',
+            ),
+            imgs: [dwthonTools],
+            pdfLink: ['dwthon-tools_08-2026.pdf'],
+        },
+        {
+            name: 'DWthon | Software 3.0 (Agent Memory)',
+            description: t(
+                'DWthon obejmujący projektowanie i budowanie gotowych produkcyjnie agentów AI z pamięcią trwałą.',
+            ),
+            imgs: [dwthonMemory],
+            pdfLink: ['dwthon-memory_07-2026.pdf'],
+        },
         {
             name: 'Agentic AI',
             description: t(

@@ -15,6 +15,9 @@ import podejmijdecyzje from './assets/projects/podejmijdecyzje.png';
 import robocker1 from './assets/projects/robocker1.png';
 import robocker2 from './assets/projects/robocker2.png';
 import portfolio from './assets/projects/portfolio.png';
+import chinapp1 from './assets/projects/chinapp1.png';
+import chinapp2 from './assets/projects/chinapp2.png';
+import chinapp3 from './assets/projects/chinapp3.png';
 import { DisplayMode } from './DisplayMode';
 
 interface ProjectType {
@@ -35,9 +38,20 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
 
     const projectsData: ProjectType[] = [
         {
+            name: 'ChinApp',
+            descritpion: t(
+                'Aplikacja do nauki języka chińskiego, wykorzystująca LLM do generowania spersonalizowanych materiałów edukacyjnych.',
+            ),
+            developmentDates: '2026-',
+            technology: 'LLM, React, Python, Elevenlabs, ChatGPT, Gemini, Cursor',
+            imgs: [chinapp1, chinapp2, chinapp3],
+            repoLink: '-',
+            demoLinks: ['-'],
+        },
+        {
             name: 'Robocker',
             descritpion: t('Gra mająca na celu ułatwienie nauki programowania.'),
-            developmentDates: '2021-',
+            developmentDates: '2021-2024',
             technology: 'WebGl, BabylonJS, Java, Spring Boot',
             imgs: [robocker1, robocker2],
             repoLink: 'https://github.com/robocker/game',
@@ -52,28 +66,28 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
             repoLink: 'https://bitbucket.org/pastmo/pastmo-app/src/master/packages/portfolio/',
             demoLinks: ['http://pr.pastmo.pl/'],
         },
-        {
-            name: t('Podejmij Decyzje'),
-            descritpion: t('Jeden z modułów Cremini, funkcjonujący również jako osobna aplikacja.'),
-            developmentDates: '2018',
-            technology: 'PHP, Zend3, JQuery',
-            imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
-            repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
-            demoLinks: ['http://podejmijdecyzje.pastmo.pl/'],
-            login: 'test@pastmo.pl',
-            password: 'testoweKonto654!',
-        },
-        {
-            name: 'Cremini',
-            descritpion: t('System CRM'),
-            developmentDates: '2017',
-            technology: 'PHP, Zend3, JQuery',
-            imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
-            repoLink: 'https://bitbucket.org/pastmo/cremini',
-            demoLinks: ['http://cremini.pastmo.pl/'],
-            login: 'test@pastmo.pl',
-            password: 'testoweKonto76!',
-        },
+        // {
+        //     name: t('Podejmij Decyzje'),
+        //     descritpion: t('Jeden z modułów Cremini, funkcjonujący również jako osobna aplikacja.'),
+        //     developmentDates: '2018',
+        //     technology: 'PHP, Zend3, JQuery',
+        //     imgs: [podejmijdecyzje, podejmijdecyzje2, podejmijdecyzje3],
+        //     repoLink: 'https://bitbucket.org/pastmo/podejmij-decyzje',
+        //     demoLinks: ['http://podejmijdecyzje.pastmo.pl/'],
+        //     login: 'test@pastmo.pl',
+        //     password: 'testoweKonto654!',
+        // },
+        // {
+        //     name: 'Cremini',
+        //     descritpion: t('System CRM'),
+        //     developmentDates: '2017',
+        //     technology: 'PHP, Zend3, JQuery',
+        //     imgs: [creminiPulpit, creminiPoczta, creminiKalendarz, creminiZlecenia, creminiKlienci, creminiFaktury],
+        //     repoLink: 'https://bitbucket.org/pastmo/cremini',
+        //     demoLinks: ['http://cremini.pastmo.pl/'],
+        //     login: 'test@pastmo.pl',
+        //     password: 'testoweKonto76!',
+        // },
     ];
 
     const projects = projectsData.map((data) => {
@@ -95,7 +109,6 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
             <div key={data.name}>
                 {!isPrinting ? (
                     <div
-
                         css={css`
                             display: flex;
                             flex-direction: column;
@@ -200,7 +213,6 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     </div>
                 ) : (
                     <div
-
                         css={css`
                             display: flex;
                             flex-direction: column;

@@ -10,6 +10,7 @@
     "Technologie/Umiejętności": "Skills",
     "Certyfikaty": "Certificates",
     "Doświadczenie": "Experience",
+    "Projekty": "Projects",
     "Przykładowe Projekty": "Sample projects",
     "Kontakt": "Contact",
     "mgr inż.": "MSc.",
@@ -25,6 +26,7 @@
     "System CRM": "CRM system",
     "Jeden z modułów Cremini, funkcjonujący również jako osobna aplikacja.": "One of the Cremini modules, also functioning as a standalone application.",
     "Gra mająca na celu ułatwienie nauki programowania.": "A game aimed at facilitating the learning of programming.",
+    "Aplikacja do nauki języka chińskiego, wykorzystująca LLM do generowania spersonalizowanych materiałów edukacyjnych.": "A Chinese language learning app that uses LLM to generate personalized learning materials.",
     "Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i code review": "Implementation of received designs, taking care of code quality by creating tests and code review",
     "Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar": "Implementation of new functionalities in accordance with business requirements, maintaining existing code. Integration with Microsoft Graph and Google Calendar",
     "Programista PHP": "PHP Developer",
@@ -59,5 +61,6 @@
     "Zaawansowany kurs dotyczący tworzenia agentów AI, którzy mogą wykonywać złożone zadania autonomicznie. Kurs obejmuje projektowanie, implementację i optymalizację agentów AI, a także tworzenie Leader Boardów umożliwiających porównywanie wyników różnych modeli LLM.": "Advanced course on creating AI agents that can perform complex tasks autonomously. The course covers designing, implementing, and optimizing AI agents, as well as creating Leader Boards to compare the performance of different LLM models.",
     "DWthon miał na celu użycie modelu Bielik w kontekście inżynierii oprogramowania 3.0.": "DWthon aimed to use the Bielik model in the context of Software 3.0 engineering.",
     "Praktyczny kurs dotyczący modeli językowych (LLM), koncentrujący się na ich zastosowaniach w rzeczywistych scenariuszach. Kurs obejmował komunikację poprzez API, Structured Output, RAG i integrację z ML.": "Practical course on language models (LLM), focusing on their applications in real-world scenarios. The course covered communication via API, Structured Output, RAG, and integration with ML.",
+    "Projektowanie godnych zaufania agentów AI wykraczających poza podpowiedzi i demonstracje MCP.": "Designing trustworthy AI agents that go beyond prompts and MCP demonstrations.",
     "Customizacja bibliotek Backbase, tworzenie nowych komponentów, konsultacja wymagań biznesowych.": "Customization of Backbase libraries, creating new components, consulting business requirements."
 }
