@@ -3,7 +3,7 @@ import { css, jsx } from '@emotion/core';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ThemeContext } from './App';
-import pr from './assets/pr2020.jpg';
+import pr from './assets/pr2020sm.png';
 
 const Header = () => {
     const theme = useContext(ThemeContext);

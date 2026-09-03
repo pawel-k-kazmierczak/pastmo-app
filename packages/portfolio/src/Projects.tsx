@@ -182,6 +182,10 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                                 <div className="value">{data.descritpion}</div>
                             </div>
                             <div className="project-row">
+                                <div className="label">{t('Technologie')}:</div>
+                                <div className="value">{data.technology}</div>
+                            </div>
+                            <div className="project-row">
                                 <div className="label">{t('Lata aktywności')}:</div>
                                 <div className="value">{data.developmentDates}</div>
                             </div>

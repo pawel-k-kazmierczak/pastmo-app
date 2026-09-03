@@ -201,7 +201,7 @@ const Experience = () => {
                 date: '07.2013 - 11.2014',
                 company: 'Sygnity',
                 logo: sygnity,
-                role: 'Programista JEE',
+                role: t('Programista JEE'),
                 mainTechnology: t('JEE, PrimeFace, Weblogic, SVN'),
                 description: t('Tworzenie systemu bankowości elektronicznej'),
             },
