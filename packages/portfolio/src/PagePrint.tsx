@@ -5,9 +5,13 @@ const PagePrint = ({ children, newLineAfter = true }: { children: any; newLineAf
     return (
         <section
             css={css`
-                display: flex;
+                display: block;
                 position: relative;
-                page-break-after: ${newLineAfter ? 'always' : 'avoid'};
+
+                padding-bottom: 24px;
+                page-break-after: ${newLineAfter ? 'always' : 'auto'};
+                break-inside: auto;
+                page-break-inside: auto;
 
                 hr {
                     margin-bottom: 50px;
@@ -15,7 +19,6 @@ const PagePrint = ({ children, newLineAfter = true }: { children: any; newLineAf
 
                 & > * {
                     width: 100%;
-                    padding: 0px 50px;
                     margin: 0 auto;
                     min-height: ${newLineAfter ? 'calc(100vh - 70px)' : 'none'};
                 }

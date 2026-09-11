@@ -4,7 +4,10 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import StarRatings from 'react-star-ratings';
 import { ThemeContext } from './App';
+import { DisplayMode } from './DisplayMode';
 import { StandarSectionMaxWith } from './Page';
+import { SidebarHeader } from './SidebarHeader';
+import { FiCode } from 'react-icons/fi';
 import gcp from './assets/technology/Google_Cloud.svg';
 import phpIcon from './assets/technology/PHP-logo.svg';
 import phpunit from './assets/technology/PHPUnit_Logo.svg';
@@ -35,9 +38,6 @@ import zend from './assets/technology/zf-logo-mark.png';
 import cursor from './assets/technology/cursor.svg';
 import copilot from './assets/technology/github_copilot-icon.svg';
 import openApi from './assets/technology/openai-svgrepo-com.svg';
-import polish from './assets/technology/polish.svg';
-import english from './assets/technology/english.svg';
-import german from './assets/technology/german.svg';
 
 interface TechnologyItem {
     name: string;
@@ -50,7 +50,8 @@ interface TechnologyItem {
     children?: TechnologyItem[];
 }
 
-const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
+const Technology = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
+    const isPrinting = mode === DisplayMode.Print;
     const theme = useContext(ThemeContext);
     const { t } = useTranslation();
 
@@ -61,24 +62,20 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'Angular', img: angular, rating: 5 },
                 { name: 'Angular Material', img: angularMaterial, rating: 5 },
                 { name: 'Ag Grid', img: agGrid, rating: 4, hideText: true },
-                { name: 'Javascript/Typescript', img: jsTs, rating: 5 },
                 { name: 'React', img: react, rating: 4 },
                 { name: 'Redux', img: redux, rating: 3 },
-
-                { name: 'JQuery', img: jquery, rating: 3 },
             ],
         },
         {
             name: 'Backend',
             children: [
                 { name: 'PHP', img: phpIcon, rating: 4 },
-                { name: 'Zend Framework', img: zend, rating: 4 },
                 { name: 'Symfony', img: symfony, rating: 3 },
                 { name: 'NodeJs', img: node, rating: 3, hideText: true },
                 { name: 'Java', img: java, rating: 2 },
                 { name: 'Spring', img: spring, rating: 1 },
                 { name: 'Python', img: python, rating: 2 },
-                { name: 'OpenAI Python API lib', img: openApi, rating: 3 },
+                { name: 'LLM by API', img: openApi, rating: 3 },
                 { name: 'MySQL', img: mysql, rating: 4 },
                 { name: 'PostgreSQL', img: postgresql, rating: 4 },
                 { name: 'Redis', img: redis, rating: 2 },
@@ -104,14 +101,6 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 { name: 'Jasmine', img: jasmine, rating: 4 },
                 { name: 'Cypress', img: cypress, rating: 3 },
                 { name: 'PHPUnit', img: phpunit, hideText: true, rating: 4 },
-            ],
-        },
-        {
-            name: t('Języki'),
-            children: [
-                { name: t('Polski'), img: polish, rating: 5, imgBorder: true },
-                { name: t('Angielski'), img: english, rating: 4 },
-                { name: t('Niemiecki'), img: german, rating: 1 },
             ],
         },
     ];
@@ -200,7 +189,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                 />
                 <StarRatings
                     rating={item.rating}
-                    starRatedColor={isPrint ? 'black' : '#ffd700'}
+                    starRatedColor={isPrinting ? 'black' : '#ffd700'}
                     numberOfStars={5}
                     name="rating"
                     starDimension="12px"
@@ -211,6 +200,53 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
     };
 
     const techItems = technologies.map(printTechnology);
+
+    if (isPrinting) {
+        return (
+            <div
+                css={css`
+                    display: block;
+                    margin-bottom: 30px;
+                    break-inside: auto;
+                    page-break-inside: auto;
+                `}
+            >
+                <SidebarHeader>
+                    <FiCode />
+                    {t('Tech-skills and Tools')}
+                </SidebarHeader>
+                {technologies.map((group) => (
+                    <div
+                        key={group.name}
+                        css={css`
+                            margin-bottom: 14px;
+                            break-inside: avoid;
+                            page-break-inside: avoid;
+                        `}
+                    >
+                        <div
+                            css={css`
+                                font-weight: 700;
+                                font-size: 14px;
+                                margin: 10px 0 4px;
+                            `}
+                        >
+                            {group.name}
+                        </div>
+                        <div
+                            css={css`
+                                font-size: 14px;
+                                line-height: 1.4;
+                                word-break: break-word;
+                            `}
+                        >
+                            {group.children?.map((item) => item.name).join(', ')}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    }
 
     return (
         <div
@@ -229,7 +265,7 @@ const Technology = ({ isPrint = false }: { isPrint: boolean }) => {
                     margin-right: auto;
                 `}
             >
-                {t('Technologie/Umiejętności')}
+                {t('Tech-skills and Tools')}
             </h1>
             <hr
                 css={css`

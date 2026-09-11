@@ -18,6 +18,7 @@ i18n.use(initReactI18next) // passes i18n down to react-i18next
         lng: DEFAULT_LANG,
 
         keySeparator: false, // we do not use keys in form messages.welcome
+        nsSeparator: false, // keys are full Polish sentences and may contain ':'
 
         interpolation: {
             escapeValue: false // react already safes from xss

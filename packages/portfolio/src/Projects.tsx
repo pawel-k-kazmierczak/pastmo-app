@@ -19,6 +19,8 @@ import chinapp1 from './assets/projects/chinapp1.png';
 import chinapp2 from './assets/projects/chinapp2.png';
 import chinapp3 from './assets/projects/chinapp3.png';
 import { DisplayMode } from './DisplayMode';
+import { FiFolder } from 'react-icons/fi';
+import { SectionHeader } from './SectionHeader';
 
 interface ProjectType {
     imgs: string[];
@@ -50,7 +52,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         },
         {
             name: 'Robocker',
-            descritpion: t('Gra mająca na celu ułatwienie nauki programowania.'),
+            descritpion: t('Gra mająca na celu ułatwienie nauki programowania. Prezentowanie jej podczas konferencji w HSBC i Alten'),
             developmentDates: '2021-2024',
             technology: 'WebGl, BabylonJS, Java, Spring Boot',
             imgs: [robocker1, robocker2],
@@ -90,6 +92,97 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         // },
     ];
 
+    const isRealLink = (link?: string) => Boolean(link && link !== '-');
+
+    if (isPrinting) {
+        return (
+            <div>
+                <SectionHeader>
+                    <FiFolder />
+                    {t('Przykładowe Projekty')}
+                </SectionHeader>
+                <ul
+                    css={css`
+                        margin: 0;
+                        padding-left: 18px;
+                        list-style-type: square;
+                        font-size: 15px;
+                        line-height: 1.45;
+
+                        > li {
+                            margin-bottom: 14px;
+                        }
+
+                        ul {
+                            margin: 6px 0 0;
+                            padding-left: 22px;
+                            list-style-type: circle;
+                        }
+
+                        ul ul {
+                            list-style: none;
+                            padding-left: 16px;
+                        }
+
+                        ul ul li {
+                            position: relative;
+                            margin-bottom: 2px;
+                        }
+
+                        ul ul li::before {
+                            content: '-';
+                            position: absolute;
+                            left: -14px;
+                        }
+                    `}
+                >
+                    {projectsData.map((data) => {
+                        const details: string[] = [data.descritpion];
+                        if (isRealLink(data.repoLink) && data.repoLink) {
+                            details.push(data.repoLink);
+                        }
+                        details.push(...data.demoLinks.filter(isRealLink));
+                        if (data.login) {
+                            details.push(`Login: ${data.login}`);
+                        }
+                        if (data.password) {
+                            details.push(`${t('Hasło')}: ${data.password}`);
+                        }
+
+                        return (
+                            <li key={data.name}>
+                                <strong>
+                                    {data.name} ({data.developmentDates})
+                                </strong>
+                                <ul>
+                                    <li>
+                                        {data.technology}
+                                        {details.length > 0 ? ':' : ''}
+                                        {details.length > 0 && (
+                                            <ul>
+                                                {details.map((item) =>
+                                                    item.startsWith('http') ? (
+                                                        <li key={item}>
+                                                            <a href={item} target="_blank" rel="noopener noreferrer">
+                                                                {item}
+                                                            </a>
+                                                        </li>
+                                                    ) : (
+                                                        <li key={item}>{item}</li>
+                                                    ),
+                                                )}
+                                            </ul>
+                                        )}
+                                    </li>
+                                </ul>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        );
+    }
+
     const projects = projectsData.map((data) => {
         const images = data.imgs.map((img) => ({
             original: img,
@@ -107,115 +200,55 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
 
         return (
             <div key={data.name}>
-                {!isPrinting ? (
-                    <div
+                <div
+                    css={css`
+                        display: flex;
+                        flex-direction: column;
+
+                        margin-top: 70px;
+                        padding: 10px;
+
+                        -moz-box-shadow: 0px 0px 6px -1px black;
+                        -webkit-box-shadow: 0px 0px 6px -1px black;
+                        box-shadow: 0px 0px 6px -1px black;
+                    `}
+                >
+                    <span
                         css={css`
-                            display: flex;
-                            flex-direction: column;
-
-                            margin-top: 70px;
-                            padding: 10px;
-
-                            -moz-box-shadow: 0px 0px 6px -1px black;
-                            -webkit-box-shadow: 0px 0px 6px -1px black;
-                            box-shadow: 0px 0px 6px -1px black;
+                            text-align: center;
+                            padding: 0px 15px;
+                            text-transform: uppercase;
+                            font-size: 23px;
                         `}
                     >
-                        <span
-                            css={css`
-                                text-align: center;
-                                padding: 0px 15px;
-                                text-transform: uppercase;
-                                font-size: 23px;
-                            `}
-                        >
-                            {data.name}
-                        </span>
+                        {data.name}
+                    </span>
+                    <div
+                        css={css`
+                            @media (min-width: 1200px) {
+                                .image-gallery-left-nav {
+                                    left: -80px;
+                                }
+
+                                .image-gallery-right-nav {
+                                    right: -80px;
+                                }
+                            }
+                        `}
+                    >
                         <div
                             css={css`
-                                @media (min-width: 1200px) {
-                                    .image-gallery-left-nav {
-                                        left: -80px;
-                                    }
+                                width: 80%;
+                                margin: 0 auto;
 
-                                    .image-gallery-right-nav {
-                                        right: -80px;
-                                    }
+                                @media (max-width: 400px) {
+                                    width: 100%;
                                 }
                             `}
                         >
-                            <div
-                                css={css`
-                                    width: 80%;
-                                    margin: 0 auto;
-
-                                    @media (max-width: 400px) {
-                                        width: 100%;
-                                    }
-                                `}
-                            >
-                                <ImageGallery items={images} showThumbnails={false} />{' '}
-                            </div>
-                        </div>{' '}
-                        <div
-                            css={css`
-                                display: flex;
-                                flex-direction: column;
-                                margin-bottom: 30px;
-
-                                .project-row {
-                                    display: flex;
-
-                                    .label {
-                                        flex: 0.3;
-                                    }
-
-                                    .value {
-                                        flex: 0.7;
-                                    }
-                                }
-                            `}
-                        >
-                            {' '}
-                            <div className="project-row">
-                                <div className="label">{t('Opis')}:</div>
-                                <div className="value">{data.descritpion}</div>
-                            </div>
-                            <div className="project-row">
-                                <div className="label">{t('Technologie')}:</div>
-                                <div className="value">{data.technology}</div>
-                            </div>
-                            <div className="project-row">
-                                <div className="label">{t('Lata aktywności')}:</div>
-                                <div className="value">{data.developmentDates}</div>
-                            </div>
-                            <div className="project-row">
-                                <div className="label">{t('Repozytorium')}:</div>
-                                <div className="value">
-                                    <a href={data.repoLink} target="_blank">
-                                        {data.repoLink}
-                                    </a>
-                                </div>
-                            </div>
-                            <div className="project-row">
-                                <div className="label">URL:</div>
-                                <div className="value">{links}</div>
-                            </div>
-                            {data.login && (
-                                <div className="project-row">
-                                    <div className="label">Login:</div>
-                                    <div className="value">{data.login}</div>
-                                </div>
-                            )}
-                            {data.password && (
-                                <div className="project-row">
-                                    <div className="label">{t('Hasło')}:</div>
-                                    <div className="value">{data.password}</div>
-                                </div>
-                            )}
-                        </div>{' '}
-                    </div>
-                ) : (
+                            <ImageGallery items={images} showThumbnails={false} />{' '}
+                        </div>
+                    </div>{' '}
                     <div
                         css={css`
                             display: flex;
@@ -235,10 +268,14 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                             }
                         `}
                     >
-                        <h4>{data.name}</h4>
+                        {' '}
                         <div className="project-row">
                             <div className="label">{t('Opis')}:</div>
                             <div className="value">{data.descritpion}</div>
+                        </div>
+                        <div className="project-row">
+                            <div className="label">{t('Technologie')}:</div>
+                            <div className="value">{data.technology}</div>
                         </div>
                         <div className="project-row">
                             <div className="label">{t('Lata aktywności')}:</div>
@@ -268,17 +305,18 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                                 <div className="value">{data.password}</div>
                             </div>
                         )}
-                    </div>
-                )}
+                    </div>{' '}
+                </div>
             </div>
         );
     });
 
     return (
         <div>
-            {' '}
-            <h1 className="section-title">{t('Przykładowe Projekty')}</h1>
-            <hr />
+            <div>
+                <h1 className="section-title">{t('Przykładowe Projekty')}</h1>
+                <hr />
+            </div>
             <div> {projects}</div>
         </div>
     );

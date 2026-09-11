@@ -14,8 +14,13 @@ const ColorsVariable = {
     lightBlue: '#bbbff3',
     yellow: '#fbff00',
     blue: '#61dafb',
-    darkGreen: '#384245'
+    darkGreen: '#384245',
+    sidebar: '#c8d1d4',
+    sidebarText: '#163445',
 };
+
+const SIDEBAR_WIDTH = '32%';
+const SIDEBAR_BREAKPOINT = '900px';
 
 const COLORS = {
     light: {
@@ -36,4 +41,4 @@ const COLORS = {
     } as Theme
 };
 
-export { COLORS };
+export { COLORS, ColorsVariable, SIDEBAR_WIDTH, SIDEBAR_BREAKPOINT };

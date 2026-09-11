@@ -1,6 +1,7 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
 import { useTranslation } from 'react-i18next';
+import { FiBriefcase } from 'react-icons/fi';
 import arubico from './assets/experience/arubico.jpg';
 import betterit from './assets/experience/betterit.png';
 import backbase from './assets/experience/backbase.svg';
@@ -11,6 +12,8 @@ import sensortech from './assets/experience/sensortech.png';
 import sygnity from './assets/experience/sygnity.svg';
 import talentAlpha from './assets/experience/talent-alpha.svg';
 import hsbc from './assets/experience/hsbc-logo.svg';
+import { DisplayMode } from './DisplayMode';
+import { SectionHeader } from './SectionHeader';
 
 interface ExpType {
     date: string;
@@ -18,7 +21,7 @@ interface ExpType {
     logo?: string;
     mainTechnology: string;
     role: string;
-    description: string;
+    description: string[];
 }
 
 const printPage = (pageData: ExpType[]) =>
@@ -94,42 +97,55 @@ const printPage = (pageData: ExpType[]) =>
                     >
                         {exp.mainTechnology}
                     </p>
-                    <p
-                        css={css`
-                            max-width: 600px;
-                        `}
-                    >
-                        {exp.description}
-                    </p>
+                    {exp.description.length > 0 && (
+                        <ul
+                            css={css`
+                                max-width: 600px;
+                                margin: 8px 0 0;
+                                padding-left: 20px;
+                            `}
+                        >
+                            {exp.description.map((item, index) => (
+                                <li key={index}>{item}</li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
             </div>
         </div>
     ));
 
-const Experience = () => {
-    const { t, i18n } = useTranslation();
+const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
+    const isPrinting = mode === DisplayMode.Print;
+    const { t } = useTranslation();
 
     const expData: ExpType[][] = [
         [
             {
-                date: '08.2024 - ',
+                date: '08.2024 - 08-2026',
                 company: 'Backbase',
                 logo: backbase,
                 role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, Backbase Libraries, Figma',
-                description: t(
-                    'Customizacja bibliotek Backbase, tworzenie nowych komponentów, konsultacja wymagań biznesowych.',
-                ),
+                mainTechnology: 'Angular, Backbase Libraries, Github Copilot, Cursor, Figma',
+                description: [
+                    t('Realizowałem projekty w międzynarodowych zespołach'),
+                    t('Konsultowałem wymagania biznesowe z przedstawicielami klienta z USA i Angoli'),
+                    t('Przygotowałem PoC użycia feature flag w celu uniknięcia konfliktów przy mergowaniu dwóch branchy rozwijanych równolegle'),
+                    t('Byłem doceniany przez przedstawicieli klienta za dokładność i zaangażowanie w rozwiązywanie problemów'),
+                ],
             },
             {
                 date: '12.2021 - 07.2024',
                 company: 'HSBC',
                 logo: hsbc,
                 role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, GCP, Jenkins, Balsamiq Wireframes',
-                description: t(
-                    'Tworzenie monorepo w NX, migracja starych aplikacji do nowej technologii, konsultacja wymagań biznesowych i tworzenie designów, tworzenie pipeline`ów za pomocą Jenkinsa',
-                ),
+                mainTechnology: 'Angular, GCP, Java, Spring, Jenkins, Balsamiq Wireframes',
+                description: [
+                    t('Wdrożyłem testy automatyczne i skonfigurowałem CI/CD'),
+                    t('Migrowałem stare aplikacje do nowej technologii'),
+                    t('Pracowałem w międzynarodowym zespole'),
+                    t('Podjąłem własną inicjatywę żeby zebrać wymagania biznesowe i rozrysowałem propozycję rozwiązania dla klienta, zapraszając Biznes do dyskusji. Zakończyło to trwające rok dywagacje na temat jak dana funkcjonalność ma wyglądać i pozwoliło ją zaimplementować w ciągu dwóch miesięcy.'),
+                ],
             },
             {
                 date: '06.2020 - 11.2021',
@@ -137,9 +153,11 @@ const Experience = () => {
                 logo: bnyMellon,
                 role: 'Senior Frontend Developer',
                 mainTechnology: 'Angular, AngularJS, SystemJS, Microfrontends',
-                description: t(
-                    'Tworzenie biblioteki dla Aplikacji angularowych, tworzenie aplikacji do wyświetlania Mikrofrondenów, testowanie aplikacji',
-                ),
+                description: [
+                    t('Utworzyłem strategię migracji starej aplikacji hybrydowej (AngularJS/Angular) na nowszą z wykorzystaniem Mikrofrondu'),
+                    t('Tworzyłem bibliotekę dla aplikacji angularowych'),
+                    t('Pracowałem w międzynarodowym zespole'),
+                ],
             },
             {
                 date: '06.2019 - 04.2020',
@@ -147,9 +165,9 @@ const Experience = () => {
                 logo: talentAlpha,
                 role: 'Frontend Developer',
                 mainTechnology: 'Angular, React',
-                description: t(
-                    'Implementacja otrzymanych designów, dbanie o jakość kodu z pomocą testów i code review',
-                ),
+                description: [
+                    t('Pracowałem w międzynarodowym zespole'),
+                ],
             },
         ],
         [
@@ -159,9 +177,10 @@ const Experience = () => {
                 logo: livespace,
                 role: t('Programista PHP'),
                 mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
-                description: t(
-                    'Implementacja nowych funkcjonalności zgodnie z wymaganiami biznesowymi, utrzymywanie istniejącego kodu. Integracja z Microsoft Graph i Google Calendar',
-                ),
+                description: [
+                    t('Wdrożyłem testy automatyczne w projekcie'),
+                    t('Zintegrowałem aplikację z Microsoft Graph i Google Calendar'),
+                ],
             },
             {
                 date: '05.2016 - 03.2020',
@@ -170,7 +189,12 @@ const Experience = () => {
                 role: 'FullStack Developer',
                 mainTechnology:
                     'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
-                description: t('Tworzenie dedykowanego systemu CRM/ERP dla firmy produkcyjnej'),
+                description: [
+                    t('Przepisałem częściowo zaimplementowany projekt'),
+                    t('Umożliwiłem sprawne zarządzanie stanami magazynowymi'),
+                    t('Zbudowałem własny zespół'),
+                    t('Zoptymalizowałem działanie aplikacji — 10-krotne przyspieszenie działania stanów magazynowych'),
+                ],
             },
             {
                 date: '09.2015 - 02.2016',
@@ -178,14 +202,18 @@ const Experience = () => {
                 logo: arubico,
                 role: t('Programista PHP/JavaScript'),
                 mainTechnology: 'JavaScript, PHP, Virtualbox',
-                description: t('Tworzenie aplikacji ERP w technologii php/javascript'),
+                description: [
+                    t('Utrzymywałem istniejącą aplikację dodając nowe funkcjonalności i poprawiając błędy'),
+                ],
             },
             {
                 date: '06.2015 - 09.2016',
                 company: 'Mediatech Sp. z o.o.',
                 role: t('Programista PHP/JavaScript'),
-                mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop',
-                description: t('Tworzenie gry przeglądarkowej'),
+                mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop, Wordpress',
+                description: [
+                    t('Utworzyłem grę polegającą na zaznaczaniu punktów na obrazku wraz z obsługą płatności i panelem administratora'),
+                ],
             },
             {
                 date: '03.2015 - 07.2015',
@@ -193,7 +221,7 @@ const Experience = () => {
                 logo: betterit,
                 role: t('Programista PHP/JavaScript'),
                 mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
-                description: t('Tworzenie stron opartych na Wordpressie. Integracja systemów SuiteCRM, Redmine'),
+                description:[ t('Tworzyłem strony oparte na Wordpressie. Instalowałem systemy SuiteCRM, Redmine na infrastrukturze klienta')],
             },
         ],
         [
@@ -203,7 +231,7 @@ const Experience = () => {
                 logo: sygnity,
                 role: t('Programista JEE'),
                 mainTechnology: t('JEE, PrimeFace, Weblogic, SVN'),
-                description: t('Tworzenie systemu bankowości elektronicznej'),
+                description: [t('Tworzyłem system bankowości elektronicznej dla Narodowego Banku Polskiego')],
             },
             {
                 date: '05.2012 - 03.2013',
@@ -211,12 +239,83 @@ const Experience = () => {
                 logo: sensortech,
                 role: t('Projektant Układów Elektroniki'),
                 mainTechnology: 'C, C++, Eagle',
-                description: t(
-                    'Tworzenie aplikacji na sterowniki cyfrowe. Tworzenie aplikacji desktopowych wspomagających działanie produkcji. Tworzenie makiet testowych',
-                ),
+                description: [
+                    t('Tworzyłem aplikację sterownika klimatyzacji'),
+                    t('Tworzyłem aplikacje desktopowe wspomagające działanie produkcji'),
+                    t('Tworzyłem makiety przyspieszające wgrywanie programu na mikrosterowniki'),
+                ],
             },
         ],
     ];
+
+    if (isPrinting) {
+        const allExperience = expData.flat();
+
+        return (
+            <div>
+                <SectionHeader>
+                    <FiBriefcase />
+                    {t('Doświadczenie')}
+                </SectionHeader>
+                <ul
+                    css={css`
+                        margin: 0;
+                        padding-left: 18px;
+                        list-style-type: square;
+                        font-size: 15px;
+                        line-height: 1.45;
+
+                        > li {
+                            margin-bottom: 14px;
+                        }
+
+                        ul {
+                            margin: 6px 0 0;
+                            padding-left: 22px;
+                            list-style-type: circle;
+                        }
+
+                        ul ul {
+                            list-style: none;
+                            padding-left: 16px;
+                        }
+
+                        ul ul li {
+                            position: relative;
+                            margin-bottom: 2px;
+                        }
+
+                        ul ul li::before {
+                            content: '-';
+                            position: absolute;
+                            left: -14px;
+                        }
+                    `}
+                >
+                    {allExperience.map((exp) => (
+                        <li key={`${exp.company}-${exp.date}`}>
+                            <strong>
+                                {exp.role} ({exp.date}) - {exp.company}
+                            </strong>
+                            <ul>
+                                <li>
+                                    {exp.mainTechnology}
+                                    {exp.description.length > 0 ? ':' : ''}
+                                    {exp.description.length > 0 && (
+                                        <ul>
+                                            {exp.description.map((item, index) => (
+                                                <li key={index}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </li>
+                            </ul>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    }
 
     const data1 = expData.map((page, index) => (
         <div

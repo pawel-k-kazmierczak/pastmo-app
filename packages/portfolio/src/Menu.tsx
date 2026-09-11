@@ -9,7 +9,7 @@ import ReactToPrint from 'react-to-print';
 import { ThemeContext } from './App';
 import { DEFAULT_LANG } from './i18n';
 import { PrintComponent } from './PrintComponent';
-import { Theme } from './Style';
+import { SIDEBAR_BREAKPOINT, SIDEBAR_WIDTH, Theme } from './Style';
 
 const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
@@ -29,15 +29,13 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const contact = useRef(null);
     const printRef = useRef(null);
 
-    const smartMenu = 832;
+    const smartMenu = 1280;
 
     const buttonStyle = `
         text-align: center;
-        padding: 6px 16px;
-        text-align: center;
-        padding: 18px 16px;
+        padding: 18px 10px;
         text-decoration: none;
-        font-size: 20px;
+        font-size: 16px;
         cursor:pointer;
 
         &:hover {
@@ -74,7 +72,8 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
 
                 position: fixed;
                 z-index: 10;
-                width: 100vw;
+                left: ${SIDEBAR_WIDTH};
+                width: calc(100% - ${SIDEBAR_WIDTH});
                 display: flex;
                 justify-content: center;
                 background: ${theme.backgroundColor};
@@ -82,7 +81,11 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                 border-bottom: ${isOnTop ? 'none' : '1px solid rgba(0, 0, 0, 0.2)'};
 
                 ${!isOnTop ? boxShadow : ''}
-            }
+
+                @media (max-width: ${SIDEBAR_BREAKPOINT}) {
+                    left: 0;
+                    width: 100%;
+                }
 
                 @media (max-width: ${smartMenu}px) {
                     height: auto;
@@ -139,6 +142,30 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                             </span>
                         )}
                         content={() => printRef.current}
+                        pageStyle={`
+                            @page {
+                                margin: 16mm 10mm;
+                            }
+                            @media print {
+                                html, body {
+                                    -webkit-print-color-adjust: exact;
+                                    print-color-adjust: exact;
+                                    background: transparent;
+                                }
+                                html::before {
+                                    content: '';
+                                    position: fixed;
+                                    top: 0;
+                                    bottom: 0;
+                                    left: 0;
+                                    width: 32%;
+                                    background-color: #c8d1d4;
+                                    z-index: -1;
+                                    -webkit-print-color-adjust: exact;
+                                    print-color-adjust: exact;
+                                }
+                            }
+                        `}
                     />
 
                     <div
@@ -161,7 +188,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                             span {
                                 font-size: 20px;
                                 cursor: pointer;
-                                padding: 17px 16px;
+                                padding: 17px 10px;
 
                                 &:hover {
                                     color: ${theme.backgroundColor};
