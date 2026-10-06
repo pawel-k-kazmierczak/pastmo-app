@@ -44,7 +44,7 @@ const Summary = () => {
                 </p>
                 <p>
                     {t(
-                        'Empatyczny Strateg. Fireman w projektach kryzysowych. Po pracy: hodowca grzybów i winiarz.',
+                        'Empatyczny Strateg. Fireman w projektach kryzysowych.',
                     )}
                 </p>
             </div>

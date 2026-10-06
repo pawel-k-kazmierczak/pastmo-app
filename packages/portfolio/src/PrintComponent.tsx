@@ -13,6 +13,7 @@ import { SoftSkills } from './SoftSkills';
 import { AditionalSkills } from './AditionalSkills';
 import { Certificates } from './Certificates';
 import { Summary } from './Summary';
+import { Hobby } from './Hobby';
 
 const PrintComponent = () => {
     return (
@@ -44,7 +45,7 @@ const PrintComponent = () => {
                     <AditionalSkills mode={DisplayMode.Print} />
                     <Technology mode={DisplayMode.Print} />
                     <SoftSkills mode={DisplayMode.Print} />
-        
+                    <Hobby />
 
             </Sidebar>
             <div

@@ -19,6 +19,7 @@ import { Certificates } from './Certificates';
 import { Projects } from './Projects';
 import { PrintComponent } from './PrintComponent';
 import { Summary } from './Summary';
+import { Hobby } from './Hobby';
 
 export const ThemeContext = createContext(COLORS.dark);
 
@@ -55,6 +56,7 @@ const App = () => {
                                     <Page selector="header" marginBottom="70px">
                                             <Header />
                                         </Page>
+                                        <Hobby />
                                     </Sidebar>
                                     <div
                                         css={css`

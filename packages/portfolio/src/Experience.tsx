@@ -12,6 +12,7 @@ import sensortech from './assets/experience/sensortech.png';
 import sygnity from './assets/experience/sygnity.svg';
 import talentAlpha from './assets/experience/talent-alpha.svg';
 import hsbc from './assets/experience/hsbc-logo.svg';
+import devqube from './assets/experience/devqube.svg';
 import { DisplayMode } from './DisplayMode';
 import { SectionHeader } from './SectionHeader';
 
@@ -122,16 +123,31 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const expData: ExpType[][] = [
         [
             {
+                date: '09.2026 -',
+                company: 'Devqube Sp. z o.o.',
+                logo: devqube,
+                role: 'Senior Frontend Developer',
+                mainTechnology: 'Angular, RxJS, Cursor, Figma',
+                description: [
+                    t('Projekt dla sektora publicznego'),
+                    t('Konsultowałem wymagania biznesowe z przedstawicielami klienta'),
+                    t('Utworzyłem standard działania formularzy'),
+                    t('Ulepszyłem deployment aplikacji'),
+                ],
+            },
+            {
                 date: '08.2024 - 08-2026',
                 company: 'Backbase',
                 logo: backbase,
                 role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, Backbase Libraries, Github Copilot, Cursor, Figma',
+                mainTechnology: 'Angular, RxJS, Backbase Libraries, Github Copilot, Cursor, Figma',
                 description: [
-                    t('Realizowałem projekty w międzynarodowych zespołach'),
+                    t('Realizowałem projekty w międzynarodowych zespołach z ludźmi z USA, Kanady, Meksyku, Holandii, Kolumbii, Polski, Ukrainy, Indii, Angoli i Zimbabwe'),
+                    t('Zespół liczył ok 30 osób: BE, FE, QA, PM, BA, UX plus osoby po stronie klienta'),
                     t('Konsultowałem wymagania biznesowe z przedstawicielami klienta z USA i Angoli'),
                     t('Przygotowałem PoC użycia feature flag w celu uniknięcia konfliktów przy mergowaniu dwóch branchy rozwijanych równolegle'),
                     t('Byłem doceniany przez przedstawicieli klienta za dokładność i zaangażowanie w rozwiązywanie problemów'),
+                    t('Dwa projekty wdrożone zgodnie z harmonogramem'),
                 ],
             },
             {
@@ -139,12 +155,14 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 company: 'HSBC',
                 logo: hsbc,
                 role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, GCP, Java, Spring, Jenkins, Balsamiq Wireframes',
+                mainTechnology: 'Angular, RxJS, GCP, Java, Spring, Jenkins, Balsamiq Wireframes',
                 description: [
                     t('Wdrożyłem testy automatyczne i skonfigurowałem CI/CD'),
-                    t('Migrowałem stare aplikacje do nowej technologii'),
-                    t('Pracowałem w międzynarodowym zespole'),
-                    t('Podjąłem własną inicjatywę żeby zebrać wymagania biznesowe i rozrysowałem propozycję rozwiązania dla klienta, zapraszając Biznes do dyskusji. Zakończyło to trwające rok dywagacje na temat jak dana funkcjonalność ma wyglądać i pozwoliło ją zaimplementować w ciągu dwóch miesięcy.'),
+                    t('Migrowałem stare aplikacje w COBOLu do Java/Angular'),
+                    t('Brałem udział w tworzeniu systemu do obsługi GDPR, umożliwiającym Bankowi zarządzanie danymi klientów w różnych wewnętrznych systemach'),
+                    t('Pracowałem w międzynarodowym zespole z ludźmi z Polski, Indii i Niemiec'),
+                    t('Zespół liczył ok 6 osób: BE, FE, BA, Scrum Master'),
+                    t('Z mojej inicjatywy zebrałem wymagania biznesowe i wdrożyłem z zespołem konkretne rozwiązanie w ciągu 2 miesięcy'),
                 ],
             },
             {
@@ -152,11 +170,12 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 company: 'BNY Mellon',
                 logo: bnyMellon,
                 role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, AngularJS, SystemJS, Microfrontends',
+                mainTechnology: 'Angular, AngularJS, SystemJS, RxJS, Webpack, NgRx, Microfrontends',
                 description: [
                     t('Utworzyłem strategię migracji starej aplikacji hybrydowej (AngularJS/Angular) na nowszą z wykorzystaniem Mikrofrondu'),
                     t('Tworzyłem bibliotekę dla aplikacji angularowych'),
-                    t('Pracowałem w międzynarodowym zespole'),
+                    t('Pracowałem w międzynarodowym zespole z ludźmi z Polski, Ukrainy, Indii i USA'),
+                    t('Zespół liczył ok 2-3 osoby: FE plus BA'),
                 ],
             },
             {
@@ -164,9 +183,10 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 company: 'Talent Alpha Sp. z o.o.',
                 logo: talentAlpha,
                 role: 'Frontend Developer',
-                mainTechnology: 'Angular, React',
+                mainTechnology: 'Angular, RxJS, Webpack, NgRx, React',
                 description: [
-                    t('Pracowałem w międzynarodowym zespole'),
+                    t('Pracowałem w międzynarodowym zespole z ludźmi z Polski i Anglii'),
+                    t('Zespół liczył ok 7 osób: BE, FE, UX, PM, BA'),
                 ],
             },
         ],
@@ -178,8 +198,9 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 role: t('Programista PHP'),
                 mainTechnology: 'PHP7, Zend Framework 1/3, JQuery, PostgreSQL, Redis, Vagrant, Docker',
                 description: [
-                    t('Wdrożyłem testy automatyczne w projekcie'),
+                    t('Wdrożyłem testy automatyczne w projekcie, co pozwoliło szybciej wykrywać błędy i zabezpieczyć się przed powrotem istniejących.'),
                     t('Zintegrowałem aplikację z Microsoft Graph i Google Calendar'),
+                    t('Zespół liczył ok 8 osób: BE, PM, BA'),
                 ],
             },
             {
@@ -192,8 +213,9 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 description: [
                     t('Przepisałem częściowo zaimplementowany projekt'),
                     t('Umożliwiłem sprawne zarządzanie stanami magazynowymi'),
-                    t('Zbudowałem własny zespół'),
+                    t('Zbudowałem własny zespół liczący maksymalnie 3 osoby'),
                     t('Zoptymalizowałem działanie aplikacji — 10-krotne przyspieszenie działania stanów magazynowych'),
+                    t('Aplikacja posiadała ok 1500 testów po stronie BE, co pozwoliło naszybkie wykrywanie błędów i odważne refaktoryzowanie kodu, plus np. zmianę bazy danych z MySQL na PostgreSQL'),
                 ],
             },
             {
@@ -204,6 +226,7 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 mainTechnology: 'JavaScript, PHP, Virtualbox',
                 description: [
                     t('Utrzymywałem istniejącą aplikację dodając nowe funkcjonalności i poprawiając błędy'),
+                    t('Pracowałem samodzielnie, konsultując się z właścicielem firmy'),
                 ],
             },
             {
@@ -213,6 +236,7 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML, Github, Photoshop, Wordpress',
                 description: [
                     t('Utworzyłem grę polegającą na zaznaczaniu punktów na obrazku wraz z obsługą płatności i panelem administratora'),
+                    t('Pracowałem samodzielnie, konsultując się z przedstawicielem firmy'),
                 ],
             },
             {
@@ -221,7 +245,9 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 logo: betterit,
                 role: t('Programista PHP/JavaScript'),
                 mainTechnology: 'PHP, JavaScript, JQurey, CSS, HTML',
-                description:[ t('Tworzyłem strony oparte na Wordpressie. Instalowałem systemy SuiteCRM, Redmine na infrastrukturze klienta')],
+                description:[ 
+                    t('Tworzyłem strony oparte na Wordpressie. Instalowałem systemy SuiteCRM, Redmine na infrastrukturze klienta'),
+                    t('Pracowałem samodzielnie, konsultując się z właścicielem firmy'),],
             },
         ],
         [
@@ -231,7 +257,10 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 logo: sygnity,
                 role: t('Programista JEE'),
                 mainTechnology: t('JEE, PrimeFace, Weblogic, SVN'),
-                description: [t('Tworzyłem system bankowości elektronicznej dla Narodowego Banku Polskiego')],
+                description: [
+                    t('Tworzyłem system bankowości elektronicznej dla Narodowego Banku Polskiego'),
+                    t('Zespół liczył ok 40 osób: BE, PM, BA, QA'),
+                ],
             },
             {
                 date: '05.2012 - 03.2013',
@@ -243,6 +272,7 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     t('Tworzyłem aplikację sterownika klimatyzacji'),
                     t('Tworzyłem aplikacje desktopowe wspomagające działanie produkcji'),
                     t('Tworzyłem makiety przyspieszające wgrywanie programu na mikrosterowniki'),
+                    t('Zespół liczył ok 5 osób'),
                 ],
             },
         ],

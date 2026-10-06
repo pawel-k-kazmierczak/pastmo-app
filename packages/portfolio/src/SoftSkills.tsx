@@ -14,13 +14,13 @@ const SoftSkills = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const { t } = useTranslation();
 
     const skills = [
-        t('Mentoring juniorów'),
-        t('Rekrutacja'),
-        t('Dzielenie się wiedzą'),
-        t('Projekty w międzynarodowych zespołach'),
-        t('Budowa własnego zespołu'),
-        t('Rozwiązywanie sytuacji kryzysowych'),
-        t('Empatyczna komunikacja'),
+        t('Mentor juniorów'),
+        t('Rekruter'),
+        t('Osoba dzieląca się wiedzą'),
+        t('Współpracownik międzynarodowych zespołów'),
+        t('Budowniczy własnego zespołu'),
+        t('Fireman w sytuacjach kryzysowych'),
+        t('Empatyczny rozmówca'),
         t('Innowator i wizjoner'),
     ];
 

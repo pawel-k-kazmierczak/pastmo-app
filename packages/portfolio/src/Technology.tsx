@@ -62,8 +62,11 @@ const Technology = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 { name: 'Angular', img: angular, rating: 5 },
                 { name: 'Angular Material', img: angularMaterial, rating: 5 },
                 { name: 'Ag Grid', img: agGrid, rating: 4, hideText: true },
+                { name: 'RxJS', img: agGrid, rating: 4, hideText: true },
+                { name: 'NgRx', img: agGrid, rating: 3, hideText: true },
                 { name: 'React', img: react, rating: 4 },
                 { name: 'Redux', img: redux, rating: 3 },
+                { name: 'Webpack', img: redux, rating: 3 },
             ],
         },
         {
@@ -91,6 +94,7 @@ const Technology = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 { name: 'Github Copilot', img: copilot, rating: 3 },
                 { name: 'GCP', img: gcp, rating: 2 },
                 { name: 'Jenkins', img: jenkins, rating: 2 },
+                { name: 'Agile/Scrum', img: jenkins, rating: 4 },
             ],
         },
         {
