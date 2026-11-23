@@ -3,7 +3,7 @@ import { css, jsx } from '@emotion/core';
 import 'animate.css/animate.min.css';
 import { createContext, useState } from 'react';
 import './App.css';
-import { Contact } from './Contact';
+import { ContactSection } from './Contact';
 import { Education } from './Education';
 import { Experience } from './Experience';
 import { Header } from './Header';
@@ -85,9 +85,7 @@ const App = () => {
                                         <Page selector="projects">
                                             <Projects />
                                         </Page>
-                                        <Page selector="contact">
-                                            <Contact />
-                                        </Page>
+                                        <ContactSection />
                                     </div>
                                 </div>
                             </div>

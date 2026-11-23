@@ -21,6 +21,7 @@ import chinapp3 from './assets/projects/chinapp3.png';
 import { DisplayMode } from './DisplayMode';
 import { FiFolder } from 'react-icons/fi';
 import { SectionHeader } from './SectionHeader';
+import { useAnonymous } from './useAnonymous';
 
 interface ProjectType {
     imgs: string[];
@@ -36,6 +37,7 @@ interface ProjectType {
 
 const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
+    const anonymous = useAnonymous();
     const { t, i18n } = useTranslation();
 
     const projectsData: ProjectType[] = [
@@ -138,10 +140,12 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 >
                     {projectsData.map((data) => {
                         const details: string[] = [data.descritpion];
-                        if (isRealLink(data.repoLink) && data.repoLink) {
+                        if (!anonymous && isRealLink(data.repoLink) && data.repoLink) {
                             details.push(data.repoLink);
                         }
-                        details.push(...data.demoLinks.filter(isRealLink));
+                        if (!anonymous) {
+                            details.push(...data.demoLinks.filter(isRealLink));
+                        }
                         if (data.login) {
                             details.push(`Login: ${data.login}`);
                         }
@@ -281,18 +285,22 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                             <div className="label">{t('Lata aktywności')}:</div>
                             <div className="value">{data.developmentDates}</div>
                         </div>
-                        <div className="project-row">
-                            <div className="label">{t('Repozytorium')}:</div>
-                            <div className="value">
-                                <a href={data.repoLink} target="_blank">
-                                    {data.repoLink}
-                                </a>
+                        {!anonymous && (
+                            <div className="project-row">
+                                <div className="label">{t('Repozytorium')}:</div>
+                                <div className="value">
+                                    <a href={data.repoLink} target="_blank">
+                                        {data.repoLink}
+                                    </a>
+                                </div>
                             </div>
-                        </div>
-                        <div className="project-row">
-                            <div className="label">URL:</div>
-                            <div className="value">{links}</div>
-                        </div>
+                        )}
+                        {!anonymous && (
+                            <div className="project-row">
+                                <div className="label">URL:</div>
+                                <div className="value">{links}</div>
+                            </div>
+                        )}
                         {data.login && (
                             <div className="project-row">
                                 <div className="label">Login:</div>

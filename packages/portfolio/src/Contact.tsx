@@ -10,17 +10,24 @@ import { ColorsVariable } from './Style';
 import { FiGlobe, FiMail, FiPhone } from 'react-icons/fi';
 import { FaLinkedin } from 'react-icons/fa';
 import { SidebarHeader } from './SidebarHeader';
+import { Page } from './Page';
+import { useAnonymous } from './useAnonymous';
 
 const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
+    const anonymous = useAnonymous();
 
     const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
     const portfolio = 'http://pr.pastmo.pl';
     const email = 'pr@pastmo.pl';
-    const [searchParams, setSearchParams] = useSearchParams();
-    const { t, i18n } = useTranslation();
+    const [searchParams] = useSearchParams();
+    const { t } = useTranslation();
 
     const phone = searchParams.get('phone');
+
+    if (anonymous) {
+        return null;
+    }
 
     const contactRow = css`
     display: flex;
@@ -143,4 +150,19 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         </div>
     );
 };
-export { Contact };
+
+const ContactSection = () => {
+    const anonymous = useAnonymous();
+
+    if (anonymous) {
+        return null;
+    }
+
+    return (
+        <Page selector="contact">
+            <Contact />
+        </Page>
+    );
+};
+
+export { Contact, ContactSection };

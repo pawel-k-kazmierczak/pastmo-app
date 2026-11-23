@@ -11,6 +11,7 @@ import dwthonTools from './assets/certificates/dwthon-tools.png';
 import { DisplayMode } from './DisplayMode';
 import { FiAward } from 'react-icons/fi';
 import { SectionHeader } from './SectionHeader';
+import { useAnonymous } from './useAnonymous';
 
 interface ProjectType {
     imgs: string[];
@@ -21,6 +22,7 @@ interface ProjectType {
 
 const Certificates = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
+    const anonymous = useAnonymous();
     const { t, i18n } = useTranslation();
 
     const CertificatesData: ProjectType[] = [
@@ -98,8 +100,8 @@ const Certificates = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => 
                             <ul>
                                 <li>
                                     {data.description}
-                                    {data.pdfLink.length > 0 ? ':' : ''}
-                                    {data.pdfLink.length > 0 && (
+                                    {!anonymous && data.pdfLink.length > 0 ? ':' : ''}
+                                    {!anonymous && data.pdfLink.length > 0 && (
                                         <ul>
                                             {data.pdfLink.map((link) => (
                                                 <li key={link}>
@@ -209,10 +211,12 @@ const Certificates = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => 
                             <div className="label">{t('Opis')}:</div>
                             <div className="value">{data.description}</div>
                         </div>
-                        <div className="project-row">
-                            <div className="label">Download URL:</div>
-                            <div className="value">{links}</div>
-                        </div>
+                        {!anonymous && (
+                            <div className="project-row">
+                                <div className="label">Download URL:</div>
+                                <div className="value">{links}</div>
+                            </div>
+                        )}
                     </div>{' '}
                 </div>
             </div>

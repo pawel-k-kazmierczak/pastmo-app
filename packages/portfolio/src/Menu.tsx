@@ -10,6 +10,7 @@ import { ThemeContext } from './App';
 import { DEFAULT_LANG } from './i18n';
 import { PrintComponent } from './PrintComponent';
 import { SIDEBAR_BREAKPOINT, SIDEBAR_WIDTH, Theme } from './Style';
+import { useAnonymous } from './useAnonymous';
 
 const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const theme = useContext(ThemeContext);
@@ -19,6 +20,7 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
     const [lang, setLang] = useState(DEFAULT_LANG);
 
     const { t, i18n } = useTranslation();
+    const anonymous = useAnonymous();
 
     const header = useRef(null);
     const education = useRef(null);
@@ -127,9 +129,11 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                     <a ref={projects} href="#projects" onClick={() => scrollToRef(projects)}>
                         {t('Projekty')}
                     </a>
-                    <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
-                        {t('Kontakt')}
-                    </a>
+                    {!anonymous && (
+                        <a ref={contact} href="#contact" onClick={() => scrollToRef(contact)}>
+                            {t('Kontakt')}
+                        </a>
+                    )}
                     <ReactToPrint
                         trigger={() => (
                             <span

@@ -1,23 +1,29 @@
 /** @jsx jsx */
 import { css, jsx } from '@emotion/core';
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ThemeContext } from './App';
-import { Summary } from './Summary';
 import { FiUser } from 'react-icons/fi';
 import pr from './assets/pr2026.jpeg';
 import { DisplayMode } from './DisplayMode';
 import { SidebarHeader } from './SidebarHeader';
+import { getDisplayName, useAnonymous } from './useAnonymous';
 const Header = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
+    const anonymous = useAnonymous();
+    const name = getDisplayName(anonymous);
 
     const theme = useContext(ThemeContext);
     const { t } = useTranslation();
+
+    useEffect(() => {
+        document.title = name;
+    }, [name]);
     return (
         (isPrinting ? (<div>
             <img
                     src={pr}
-                    alt="Paweł Rymsza"
+                    alt={name}
                     css={css`
                         width: 85%;
                         max-width: 240px;
@@ -34,7 +40,7 @@ const Header = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     <FiUser />
                     {t('Dane osobowe')}
                 </SidebarHeader>
-                <div>{t('mgr inż.')} Paweł Rymsza</div>
+                <div>{t('mgr inż.')} {name}</div>
                 <div
                     css={css`
                         font-size: 14px;
@@ -68,7 +74,7 @@ const Header = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         margin-bottom: 8px;
                     `}
                 >
-                    {t('mgr inż.')} Paweł Rymsza
+                    {t('mgr inż.')} {name}
                 </h1>
                 <div
                     css={css`
