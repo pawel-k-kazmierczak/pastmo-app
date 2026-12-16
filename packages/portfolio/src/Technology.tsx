@@ -90,7 +90,7 @@ const Technology = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 { name: 'Git', img: git, rating: 4 },
                 { name: 'Docker', img: docker, rating: 4 },
                 { name: 'NX', img: nx, rating: 3 },
-                { name: 'Cursor', img: cursor, rating: 3 },
+                { name: 'Cursor/Grok Build', img: cursor, rating: 3 },
                 { name: 'Github Copilot', img: copilot, rating: 3 },
                 { name: 'GCP', img: gcp, rating: 2 },
                 { name: 'Jenkins', img: jenkins, rating: 2 },

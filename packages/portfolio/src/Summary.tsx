@@ -47,7 +47,9 @@ const Summary = () => {
                     {t('Full-Stack Developer zorientowany na architekturę i innowacje produktowe.')}{' '}
                     <span>
                         {years}
-                        {t(' lat w software. Łączę pragmatyzm techniczny z biznesowym spojrzeniem na produkt.')}
+                        {t(' lat w software.')}
+                        <br />
+                        {t('Łączę pragmatyzm techniczny z biznesowym spojrzeniem na produkt.')}
                     </span>
                 </p>
                 <p>

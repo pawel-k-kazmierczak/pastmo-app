@@ -126,8 +126,8 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 date: '09.2026 -',
                 company: 'Devqube Sp. z o.o.',
                 logo: devqube,
-                role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, RxJS, Cursor, Figma',
+                role: 'Senior Fullstack Developer',
+                mainTechnology: 'Angular, Signal Forms, RxJS, PHP, Symfony, Docker, Cursor/Grok Build, Figma',
                 description: [
                     t('Projekt dla sektora publicznego'),
                     t('Konsultowałem wymagania biznesowe z przedstawicielami klienta'),
@@ -136,11 +136,11 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 ],
             },
             {
-                date: '08.2024 - 08-2026',
+                date: '08.2024 - 08.2026',
                 company: 'Backbase',
                 logo: backbase,
                 role: 'Senior Frontend Developer',
-                mainTechnology: 'Angular, RxJS, Backbase Libraries, Github Copilot, Cursor, Figma',
+                mainTechnology: 'Angular, RxJS, Backbase Libraries, Github Copilot, Cursor/Grok Build, Figma',
                 description: [
                     t('Realizowałem projekty w międzynarodowych zespołach z ludźmi z USA, Kanady, Meksyku, Holandii, Kolumbii, Polski, Ukrainy, Indii, Angoli i Zimbabwe'),
                     t('Zespół liczył ok 30 osób: BE, FE, QA, PM, BA, UX plus osoby po stronie klienta'),
@@ -209,7 +209,7 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 logo: glasso,
                 role: 'FullStack Developer',
                 mainTechnology:
-                    'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, Jquery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
+                    'Angular7, PHP5/7, Zend Framework2/3, PostgreSQL, MySQL JavaScript, JQuery, Jasmine, Bootstrap, Karma, Git, Bitbucket, Redis',
                 description: [
                     t('Przepisałem częściowo zaimplementowany projekt'),
                     t('Umożliwiłem sprawne zarządzanie stanami magazynowymi'),

@@ -23,13 +23,13 @@ const PrintComponent = () => {
         <div
             css={css`
                 font-size: 12px;
-                line-height: 1;
+                line-height: 1.1;
                 padding: 0;
                 max-width: none;
 
                 @media print {
                     font-size: 12px;
-                    line-height: 1;
+                    line-height: 1.1;
                     -webkit-print-color-adjust: exact;
                     print-color-adjust: exact;
                 }
@@ -83,7 +83,8 @@ const PrintComponent = () => {
 
                     <div
                         css={css`
-                            margin-top: 16px;
+                            position:absolute;
+                            bottom:-68pc;
                             padding: 8px 0 0;
                             border-top: 1px solid rgba(0, 0, 0, 0.15);
                             font-size: 9px;

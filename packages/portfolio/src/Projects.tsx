@@ -47,7 +47,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 'Aplikacja do nauki języka chińskiego, wykorzystująca LLM do generowania spersonalizowanych materiałów edukacyjnych.',
             ),
             developmentDates: '2026-',
-            technology: 'LLM, React, Python, Elevenlabs, ChatGPT, Gemini, Cursor',
+            technology: 'LLM, React, Python, Elevenlabs, ChatGPT, Gemini, Cursor/Grok Build',
             imgs: [chinapp1, chinapp2, chinapp3],
             repoLink: '-',
             demoLinks: ['-'],

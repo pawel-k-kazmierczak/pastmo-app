@@ -1,6 +1,7 @@
 {
     "Full-Stack Developer zorientowany na architekturę i innowacje produktowe.": "Full-Stack Developer focused on architecture and product innovation.",
-    " lat w software. Łączę pragmatyzm techniczny z biznesowym spojrzeniem na produkt.": " years in software. I combine technical pragmatism with a business-oriented view of the product.",
+    " lat w software.": " years in software.",
+    "Łączę pragmatyzm techniczny z biznesowym spojrzeniem na produkt.": "I combine technical pragmatism with a business-oriented view of the product.",
     "Bankowość i CRM/ERP produkcyjny: skala enterprise. Aplikacje oparte o LLM. Rekrutacja i mentoring juniorów — dzielenie się wiedzą w zespole (prezentacje, strony Confluence).": "Banking and CRM/ERP: enterprise scale. LLM-based apps. Hiring and mentoring juniors — sharing knowledge in the team (presentations, Confluence pages).",
     "Specjalizuję się w projektowaniu systemów od zera, optymalizacji wąskich gardeł oraz szybkim prototypowaniu (PoC). Równocześnie buduję solidne, otestowane rozwiązania. ": "I specialize in designing systems from scratch, optimizing bottlenecks, and rapid prototyping (PoC). At the same time, I build solid, well-tested solutions. ",
     "Empatyczny Strateg. Fireman w projektach kryzysowych.": "Empathic Strategist. Fireman in crisis projects.",
@@ -87,6 +88,7 @@
     "Konsultowałem wymagania biznesowe i tworzyłem designy": "I consulted on business requirements and prepared designs",
     "Tworzenie pipeline`ów za pomocą Jenkinsa": "Preparing frontend pipelines in Jenkins",
     "Zaawansowany kurs dotyczący tworzenia agentów AI, którzy mogą wykonywać złożone zadania autonomicznie. Kurs obejmuje projektowanie, implementację i optymalizację agentów AI, a także tworzenie Leader Boardów umożliwiających porównywanie wyników różnych modeli LLM.": "Advanced course on creating AI agents that can perform complex tasks autonomously. The course covers designing, implementing, and optimizing AI agents, as well as creating Leader Boards to compare the performance of different LLM models.",
+    "DWthon | Software 3.0- seria kilkudniowych eventów": "DWthon | Software 3.0 - a series of multi-day events",
     "Program Software 3.0: LLM Engineering (model Bielik), Agent Memory (produkcyjne agenty z pamięcią trwałą) oraz Agent Tools (godni zaufania agenci AI poza promptami i demonstracjami MCP).": "Software 3.0 program: LLM Engineering (Bielik model), Agent Memory (production-ready agents with persistent memory), and Agent Tools (trustworthy AI agents beyond prompts and MCP demos).",
     "Praktyczny kurs dotyczący modeli językowych (LLM), koncentrujący się na ich zastosowaniach w rzeczywistych scenariuszach. Kurs obejmował komunikację poprzez API, Structured Output, RAG i integrację z ML.": "Practical course on language models (LLM), focusing on their applications in real-world scenarios. The course covered communication via API, Structured Output, RAG, and integration with ML.",
     "Customizacja bibliotek Backbase": "Customization of Backbase libraries",

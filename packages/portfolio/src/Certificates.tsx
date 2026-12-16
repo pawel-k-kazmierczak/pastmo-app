@@ -43,7 +43,7 @@ const Certificates = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => 
             pdfLink: ['llm.pdf'],
         },
         {
-            name: 'DWthon | Software 3.0- seria kilkudniowych eventów',
+            name: t('DWthon | Software 3.0- seria kilkudniowych eventów'),
             description: t(
                 'Program Software 3.0: LLM Engineering (model Bielik), Agent Memory (produkcyjne agenty z pamięcią trwałą) oraz Agent Tools (godni zaufania agenci AI poza promptami i demonstracjami MCP).',
             ),
