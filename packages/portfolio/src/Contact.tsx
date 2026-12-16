@@ -17,7 +17,7 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     const isPrinting = mode === DisplayMode.Print;
     const anonymous = useAnonymous();
 
-    const linkedin = 'https://www.linkedin.com/in/pawe%C5%82-rymsza-a8aa3844/';
+    const linkedin = 'https://www.linkedin.com/in/pawel-rymsza/';
     const portfolio = 'http://pr.pastmo.pl';
     const email = 'pr@pastmo.pl';
     const [searchParams] = useSearchParams();
@@ -46,6 +46,27 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         flex-shrink: 0;
         margin-top: 2px;
     }
+`;
+
+const rowColumn = css`
+flex-direction: column;
+
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin: 10px 0;
+font-size: 14px;
+line-height: 1.4;
+word-break: break-word;
+
+a {
+    color: ${ColorsVariable.sidebarText};
+}
+
+svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
 `;
 
     return (
@@ -133,11 +154,13 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         <FiMail />
                         <a href={'mailto:' + email}>{email}</a>
                     </div>
-                    <div css={contactRow}>
+                    <div css={rowColumn}>
                         <FaLinkedin />
+                       
                         <a href={linkedin} target="_blank" rel="noopener noreferrer">
-                            LinkedIn
+                        {linkedin}
                         </a>
+                       
                     </div>
                     <div css={contactRow}>
                         <FiGlobe />
