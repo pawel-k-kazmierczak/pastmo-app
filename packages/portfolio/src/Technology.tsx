@@ -231,16 +231,17 @@ const Technology = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         <div
                             css={css`
                                 font-weight: 700;
-                                font-size: 14px;
-                                margin: 10px 0 4px;
+                                font-size: 12px;
+                                line-height: 1;
+                                margin: 8px 0 2px;
                             `}
                         >
                             {group.name}
                         </div>
                         <div
                             css={css`
-                                font-size: 14px;
-                                line-height: 1.4;
+                                font-size: 12px;
+                                line-height: 1;
                                 word-break: break-word;
                             `}
                         >

@@ -46,6 +46,11 @@ const AditionalSkills = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) 
             <div
                 css={css`
                     display: block;
+
+                    ul {
+                        font-size: 12px;
+                        line-height: 1;
+                    }
                 `}
             >
                 <SidebarHeader>

@@ -18,6 +18,11 @@ const Hobby = () => {
                     margin: 0;
                     font-size: 14px;
                     line-height: 1.6;
+
+                    @media print {
+                        font-size: 12px;
+                        line-height: 1;
+                    }
                 `}
             >
                 {t(

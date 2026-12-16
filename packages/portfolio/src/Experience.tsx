@@ -239,6 +239,9 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     t('Pracowałem samodzielnie, konsultując się z przedstawicielem firmy'),
                 ],
             },
+            
+        ],
+        [
             {
                 date: '03.2015 - 07.2015',
                 company: 'BetterIT',
@@ -249,8 +252,6 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     t('Tworzyłem strony oparte na Wordpressie. Instalowałem systemy SuiteCRM, Redmine na infrastrukturze klienta'),
                     t('Pracowałem samodzielnie, konsultując się z właścicielem firmy'),],
             },
-        ],
-        [
             {
                 date: '07.2013 - 11.2014',
                 company: 'Sygnity',
@@ -292,15 +293,17 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         margin: 0;
                         padding-left: 18px;
                         list-style-type: square;
-                        font-size: 15px;
-                        line-height: 1.45;
+                        font-size: 12px;
+                        line-height: 1;
 
                         > li {
-                            margin-bottom: 14px;
+                            margin-bottom: 6px;
+                            break-inside: avoid;
+                            page-break-inside: avoid;
                         }
 
                         ul {
-                            margin: 6px 0 0;
+                            margin: 2px 0 0;
                             padding-left: 22px;
                             list-style-type: circle;
                         }
@@ -312,7 +315,7 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
 
                         ul ul li {
                             position: relative;
-                            margin-bottom: 2px;
+                            margin-bottom: 0;
                         }
 
                         ul ul li::before {
@@ -323,7 +326,16 @@ const Experience = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     `}
                 >
                     {allExperience.map((exp) => (
-                        <li key={`${exp.company}-${exp.date}`}>
+                        <li
+                            key={`${exp.company}-${exp.date}`}
+                            css={
+                                exp.company === 'BetterIT'
+                                    ? css`
+                                          padding-top: 20px;
+                                      `
+                                    : undefined
+                            }
+                        >
                             <strong>
                                 {exp.role} ({exp.date}) - {exp.company}
                             </strong>

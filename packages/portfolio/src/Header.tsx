@@ -20,7 +20,12 @@ const Header = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
         document.title = name;
     }, [name]);
     return (
-        (isPrinting ? (<div>
+        (isPrinting ? (<div
+            css={css`
+                font-size: 12px;
+                line-height: 1;
+            `}
+        >
             <img
                     src={pr}
                     alt={name}
@@ -43,7 +48,8 @@ const Header = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                 <div>{t('mgr inż.')} {name}</div>
                 <div
                     css={css`
-                        font-size: 14px;
+                        font-size: 12px;
+                        line-height: 1;
                         margin-top: 4px;
                     `}
                 >

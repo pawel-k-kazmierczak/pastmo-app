@@ -16,6 +16,12 @@ const SectionHeader = ({ children }: { children: ReactNode }) => {
                 margin-bottom: 20px;
                 font-size: 22px;
                 box-sizing: border-box;
+
+                @media print {
+                    margin-bottom: 8px;
+                    font-size: 14px;
+                    line-height: 1;
+                }
             `}
         >
             {children}

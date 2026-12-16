@@ -7,8 +7,17 @@ const Sidebar = ({ isPrint = false, children }: { isPrint?: boolean, children?: 
     return (
         <aside
             css={css`
+                ${isPrint
+                    ? `
+                width: 100%;
+                min-width: 0;
+                overflow: hidden;
+                isolation: isolate;
+                `
+                    : `
                 flex: 0 0 ${SIDEBAR_WIDTH};
                 width: ${SIDEBAR_WIDTH};
+                `}
                 background-color: ${ColorsVariable.sidebar};
                 color: ${ColorsVariable.sidebarText};
                 box-sizing: border-box;
@@ -18,18 +27,15 @@ const Sidebar = ({ isPrint = false, children }: { isPrint?: boolean, children?: 
                 }
 
                 @media print {
-                    float: left;
-                    flex: none;
-                    width: 32%;
-                    overflow: visible;
+                    width: 100%;
+                    min-width: 0;
+                    overflow: hidden;
                     break-inside: auto;
                     page-break-inside: auto;
                     background-color: transparent;
                     border: none;
                     outline: none;
                     box-shadow: none;
-                    -webkit-box-decoration-break: clone;
-                    box-decoration-break: clone;
                 }
             `}
         >
@@ -55,10 +61,10 @@ const Sidebar = ({ isPrint = false, children }: { isPrint?: boolean, children?: 
                     @media print {
                         position: static;
                         height: auto;
-                        overflow: visible;
+                        overflow: hidden;
                         padding: 24px 18px;
-                        -webkit-box-decoration-break: clone;
-                        box-decoration-break: clone;
+                        font-size: 12px;
+                        line-height: 1;
                     }
                 `}
             >

@@ -33,9 +33,9 @@ const Contact = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    margin: 10px 0;
-    font-size: 14px;
-    line-height: 1.4;
+    margin: 4px 0;
+    font-size: 12px;
+    line-height: 1;
     word-break: break-word;
 
     a {

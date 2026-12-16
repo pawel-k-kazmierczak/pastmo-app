@@ -67,7 +67,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
             developmentDates: '2020-',
             technology: 'React',
             imgs: [portfolio],
-            repoLink: 'https://bitbucket.org/pastmo/pastmo-app/src/master/packages/portfolio/',
+            repoLink: 'https://github.com/pawel-k-kazmierczak/pastmo-app/tree/main/packages/portfolio',
             demoLinks: ['http://pr.pastmo.pl/'],
         },
         // {
@@ -108,15 +108,15 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                         margin: 0;
                         padding-left: 18px;
                         list-style-type: square;
-                        font-size: 15px;
-                        line-height: 1.45;
+                        font-size: 12px;
+                        line-height: 1;
 
                         > li {
-                            margin-bottom: 14px;
+                            margin-bottom: 6px;
                         }
 
                         ul {
-                            margin: 6px 0 0;
+                            margin: 2px 0 0;
                             padding-left: 22px;
                             list-style-type: circle;
                         }
@@ -128,7 +128,7 @@ const Projects = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
 
                         ul ul li {
                             position: relative;
-                            margin-bottom: 2px;
+                            margin-bottom: 0;
                         }
 
                         ul ul li::before {

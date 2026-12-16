@@ -47,6 +47,11 @@ const SoftSkills = ({ mode = DisplayMode.Normal }: { mode?: DisplayMode }) => {
                     margin-bottom: 30px;
                     break-inside: auto;
                     page-break-inside: auto;
+
+                    ul {
+                        font-size: 12px;
+                        line-height: 1;
+                    }
                 `}
             >
                 <SidebarHeader>

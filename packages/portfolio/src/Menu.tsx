@@ -9,6 +9,7 @@ import ReactToPrint from 'react-to-print';
 import { ThemeContext } from './App';
 import { DEFAULT_LANG } from './i18n';
 import { PrintComponent } from './PrintComponent';
+import { PRINT_PAGE_MARGIN_X_MM, PRINT_PAGE_MARGIN_Y_MM } from './printPage';
 import { SIDEBAR_BREAKPOINT, SIDEBAR_WIDTH, Theme } from './Style';
 import { useAnonymous } from './useAnonymous';
 
@@ -148,10 +149,12 @@ const Menu = ({ setTheme }: { setTheme: (theme: Theme) => void }) => {
                         content={() => printRef.current}
                         pageStyle={`
                             @page {
-                                margin: 16mm 10mm;
+                                margin: ${PRINT_PAGE_MARGIN_Y_MM}mm ${PRINT_PAGE_MARGIN_X_MM}mm;
                             }
                             @media print {
                                 html, body {
+                                    font-size: 12px;
+                                    line-height: 1.1;
                                     -webkit-print-color-adjust: exact;
                                     print-color-adjust: exact;
                                     background: transparent;
